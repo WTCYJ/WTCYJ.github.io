@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>인공지능 수학 기말 문제집</title>
+<meta name="claude:search" content="인공지능 수학 기말고사 대비 문제집이다. 편미분과 경사 하강법, 확률분포, 상관분석과 회귀분석, 머신러닝 성능 지표를 다루는 문제가 1부에 모여 있고, 단계별 풀이와 정답은 2부에 따로 있다. 문제와 풀이 사이를 링크로 오가며 스스로 채점하는 연습지 형식이다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{ /* layout: sticky chapter bar on top, one reading column, callouts by role */
+  --bg:#f6f7f4; --surface:#ffffff; --ink:#1c2430; --muted:#5d6878; --line:#d9ded6;
+  --accent:#1f6f5c; --accent-soft:#e3f1ec; --warn:#a4491c; --warn-soft:#fbeee4;
+  --how:#2b4f8f; --how-soft:#e8eef9;
+  --display:"Noto Serif KR","Nanum Myeongjo",serif; --body:"IBM Plex Sans KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ color-scheme:dark;
+  --bg:#12171c; --surface:#1a2128; --ink:#e6eaee; --muted:#9aa6b3; --line:#2c363f;
+  --accent:#6fd0b4; --accent-soft:#18322c; --warn:#f0a070; --warn-soft:#3a2518; --how:#93b4f0; --how-soft:#1c2a44; } }
+:root[data-theme="dark"]{ color-scheme:dark;
+  --bg:#12171c; --surface:#1a2128; --ink:#e6eaee; --muted:#9aa6b3; --line:#2c363f;
+  --accent:#6fd0b4; --accent-soft:#18322c; --warn:#f0a070; --warn-soft:#3a2518; --how:#93b4f0; --how-soft:#1c2a44; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4rem}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.75}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);
+  display:flex;gap:.25rem;flex-wrap:wrap;padding:.5rem 1rem;align-items:center}
+nav.bar b{font-family:var(--display);margin-right:.75rem}
+nav.bar a{color:var(--muted);text-decoration:none;padding:.2rem .6rem;border-radius:999px;font-size:.9rem}
+nav.bar a:hover,nav.bar a:focus-visible{background:var(--accent-soft);color:var(--accent);outline:none}
+main{max-width:48rem;margin:0 auto;padding:1.5rem 1rem 5rem}
+header.top h1{font-family:var(--display);font-size:2rem;line-height:1.3;margin:1rem 0 .25rem;text-wrap:balance}
+header.top p{color:var(--muted);margin:.25rem 0 1.5rem}
+h2{font-family:var(--display);font-size:1.6rem;margin:3.5rem 0 1rem;padding-bottom:.4rem;border-bottom:2px solid var(--accent);text-wrap:balance}
+h3{font-family:var(--display);font-size:1.25rem;margin:2.5rem 0 .75rem;color:var(--accent);text-wrap:balance}
+h4{font-size:1.02rem;margin:1.6rem 0 .4rem}
+p{margin:.6rem 0}
+ul,ol{padding-left:1.4rem;margin:.5rem 0}
+li{margin:.45rem 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--accent-soft);padding:.1em .35em;border-radius:4px}
+.tw{overflow-x:auto;margin:.9rem 0}
+table{border-collapse:collapse;width:100%;background:var(--surface);font-size:.95rem}
+th,td{border:1px solid var(--line);padding:.45rem .65rem;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:600}
+.dm{overflow-x:auto;padding:.3rem 0;margin:.5rem 0}
+.co{border-left:4px solid var(--accent);background:var(--accent-soft);padding:.6rem .9rem;margin:.8rem 0;border-radius:0 6px 6px 0}
+.co>b:first-child{display:block;font-size:.8rem;letter-spacing:.04em;color:var(--accent)}
+.co.how{border-color:var(--how);background:var(--how-soft)} .co.how>b:first-child{color:var(--how)}
+.co.warn{border-color:var(--warn);background:var(--warn-soft)} .co.warn>b:first-child{color:var(--warn)}
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.8rem 1.1rem;margin:1.1rem 0}
+.ex>.t{font-weight:700;color:var(--how);margin-bottom:.3rem}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.8rem 1.1rem;margin:1rem 0}
+.q .hd{display:flex;gap:.6rem;flex-wrap:wrap;align-items:baseline;margin-bottom:.2rem}
+.q .no{font-family:var(--display);font-weight:700;font-size:1.1rem;color:var(--accent)}
+.q .tp{font-size:.82rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 .6rem}
+.q .st{font-size:.82rem;color:var(--warn);font-variant-numeric:tabular-nums}
+.q .jump{margin-left:auto;font-size:.85rem}
+a{color:var(--accent)}
+.part{font-family:var(--display);font-size:1.9rem;margin:4rem 0 0;padding:1rem;background:var(--accent);color:var(--bg);border-radius:8px}
+.final{color:var(--accent);font-weight:700}
+@media print{nav.bar{display:none}.part{break-before:page}.q,.ex{break-inside:avoid}}
+</style></head><body>
+<nav class="bar" aria-label="목차"><b>문제집</b><a href="#part1">1부 문제</a><a href="#q-c0">9장</a><a href="#q-c1">10장</a><a href="#q-c2">11장</a><a href="#q-c3">12장</a><a href="#part2">2부 풀이</a><a href="#a-c0">9장 풀이</a><a href="#a-c1">10장 풀이</a><a href="#a-c2">11장 풀이</a><a href="#a-c3">12장 풀이</a><a href="index.html">개념 정리 →</a></nav>
+<main><header class="top"><h1>인공지능 수학 기말 문제집</h1><p>9·10·11장과 12장 머신러닝 기본 개념. 문제와 풀이를 1부와 2부로 나눴다. 개념과 공식은 <a href="index.html">개념 정리</a>를 본다.</p></header>
+<div class="co how"><b>사용법</b>1부에서 답을 가리고 푼 뒤 2부에서 채점한다. 문제 오른쪽의 「풀이 보기」를 누르면 그 문제의 풀이로 이동하고, 풀이의 「문제로」를 누르면 돌아온다. 난이도는 ★ 기본 계산, ★★ 표준 시험 수준, ★★★ 여러 개념 결합이다. 정규분포 확률은 강의 슬라이드처럼 68%–95%–99% 규칙만으로 풀 수 있게 만들었다.</div><div class="part" id="part1">1부 문제 (72문항)</div><h2 id="q-c0">9 편미분과 경사 하강법</h2>
+<div class="q" id="q-9-1"><div class="hd"><span class="no">문제 9-1</span><span class="tp">정의역과 치역</span><span class="st">★</span><a class="jump" href="#a-9-1">풀이 보기 →</a></div><p>다음 함수의 정의역과 치역을 구하라.</p>
+<p>(a) $f(x,y)=\sqrt{9-x^2-y^2}$</p>
+<p>(b) $f(x,y)=\ln(x+y)$</p>
+<p>(c) $f(x,y)=\dfrac{1}{x^2+y^2}$</p></div>
+<div class="q" id="q-9-2"><div class="hd"><span class="no">문제 9-2</span><span class="tp">레벨집합</span><span class="st">★</span><a class="jump" href="#a-9-2">풀이 보기 →</a></div><p>(a) $f(x,y)=x^2+y^2$의 $k=0,1,4$에 대한 레벨집합을 구하라.</p>
+<p>(b) $f(x,y)=2x+y$의 $k=0,2$에 대한 레벨집합을 구하라.</p></div>
+<div class="q" id="q-9-3"><div class="hd"><span class="no">문제 9-3</span><span class="tp">극한의 증명</span><span class="st">★★</span><a class="jump" href="#a-9-3">풀이 보기 →</a></div><p>$\displaystyle\lim_{(x,y)\to(0,0)}\frac{x^2y}{x^2+y^2}=0$임을 보여라.</p></div>
+<div class="q" id="q-9-4"><div class="hd"><span class="no">문제 9-4</span><span class="tp">극한이 없는 경우</span><span class="st">★★</span><a class="jump" href="#a-9-4">풀이 보기 →</a></div><p>$\displaystyle\lim_{(x,y)\to(0,0)}\frac{xy}{x^2+y^2}$가 존재하지 않음을 보여라.</p></div>
+<div class="q" id="q-9-5"><div class="hd"><span class="no">문제 9-5</span><span class="tp">연속</span><span class="st">★★</span><a class="jump" href="#a-9-5">풀이 보기 →</a></div><p>$f(x,y)=\dfrac{x^2y}{x^2+y^2}$ ($(x,y)\ne(0,0)$), $f(0,0)=0$이 모든 점에서 연속임을 보여라.</p></div>
+<div class="q" id="q-9-6"><div class="hd"><span class="no">문제 9-6</span><span class="tp">편도함수</span><span class="st">★</span><a class="jump" href="#a-9-6">풀이 보기 →</a></div><p>$f(x,y,z)=x^3y^2+e^{xy}+\sin(yz)$의 편도함수 $f_x,f_y,f_z$를 구하라.</p></div>
+<div class="q" id="q-9-7"><div class="hd"><span class="no">문제 9-7</span><span class="tp">정의로 편미분</span><span class="st">★★</span><a class="jump" href="#a-9-7">풀이 보기 →</a></div><p>$f(x,y)=x^2y$에 대해 편도함수의 정의(극한)를 이용하여 $f_x(1,2)$를 구하라.</p></div>
+<div class="q" id="q-9-8"><div class="hd"><span class="no">문제 9-8</span><span class="tp">그래디언트</span><span class="st">★</span><a class="jump" href="#a-9-8">풀이 보기 →</a></div><p>$f(x,y,z)=x^2y+yz^3$의 그래디언트를 구하고 점 $(1,2,-1)$에서의 값을 구하라.</p></div>
+<div class="q" id="q-9-9"><div class="hd"><span class="no">문제 9-9</span><span class="tp">방향도함수</span><span class="st">★★</span><a class="jump" href="#a-9-9">풀이 보기 →</a></div><p>$f(x,y)=x^2+3xy$의 점 $(1,2)$에서 벡터 $\mathbf{v}=(3,4)$ 방향으로의 방향도함수를 구하라.</p></div>
+<div class="q" id="q-9-10"><div class="hd"><span class="no">문제 9-10</span><span class="tp">정의로 방향도함수</span><span class="st">★★</span><a class="jump" href="#a-9-10">풀이 보기 →</a></div><p>$f(x,y)=x^2+y^2$, $\mathbf{u}=\left(\tfrac{1}{\sqrt2},\tfrac{1}{\sqrt2}\right)$일 때 정의를 이용해 $D_{\mathbf{u}}f(1,1)$을 구하고 정리 9-3의 결과와 비교하라.</p></div>
+<div class="q" id="q-9-11"><div class="hd"><span class="no">문제 9-11</span><span class="tp">방향도함수의 최대와 최소</span><span class="st">★★</span><a class="jump" href="#a-9-11">풀이 보기 →</a></div><p>$f(x,y)=x^2y+y^2$과 점 $(2,1)$에 대해 $D_{\mathbf{u}}f(2,1)$의 최댓값과 최솟값, 그때의 단위벡터 $\mathbf{u}$를 구하라.</p></div>
+<div class="q" id="q-9-12"><div class="hd"><span class="no">문제 9-12</span><span class="tp">연쇄법칙 1</span><span class="st">★★</span><a class="jump" href="#a-9-12">풀이 보기 →</a></div><p>$z=x^2y$, $x=\cos t$, $y=\sin t$일 때 $\dfrac{dz}{dt}$를 구하라.</p></div>
+<div class="q" id="q-9-13"><div class="hd"><span class="no">문제 9-13</span><span class="tp">연쇄법칙 1 (변수 3개)</span><span class="st">★★</span><a class="jump" href="#a-9-13">풀이 보기 →</a></div><p>$w=xy+yz^2$, $x=t$, $y=t^2$, $z=2t$일 때 $\dfrac{dw}{dt}$를 구하라.</p></div>
+<div class="q" id="q-9-14"><div class="hd"><span class="no">문제 9-14</span><span class="tp">연쇄법칙 2</span><span class="st">★★</span><a class="jump" href="#a-9-14">풀이 보기 →</a></div><p>$z=x^2+y^2$, $x=uv$, $y=u-v$일 때 $\dfrac{\partial z}{\partial u}$, $\dfrac{\partial z}{\partial v}$를 구하라.</p></div>
+<div class="q" id="q-9-15"><div class="hd"><span class="no">문제 9-15</span><span class="tp">연쇄법칙 2 (지수와 로그)</span><span class="st">★★★</span><a class="jump" href="#a-9-15">풀이 보기 →</a></div><p>$z=e^x\ln y$, $x=2u+v$, $y=uv$일 때 $\dfrac{\partial z}{\partial u}$, $\dfrac{\partial z}{\partial v}$를 구하라.</p></div>
+<div class="q" id="q-9-16"><div class="hd"><span class="no">문제 9-16</span><span class="tp">경사 하강법 한 걸음</span><span class="st">★★</span><a class="jump" href="#a-9-16">풀이 보기 →</a></div><p>$f(x,y)=x^2+2y^2$, 시작점 $(2,1)$, 학습률 $\eta=0.1$로 경사 하강법을 두 번 적용하라. 각 단계에서 함숫값이 줄어드는지 확인하라.</p></div>
+<div class="q" id="q-9-17"><div class="hd"><span class="no">문제 9-17</span><span class="tp">라그랑주 승수법 (직선 제약)</span><span class="st">★★</span><a class="jump" href="#a-9-17">풀이 보기 →</a></div><p>$x+y=10$일 때 $f(x,y)=xy$의 최댓값과 그때의 $(x,y)$를 라그랑주 승수법으로 구하라.</p></div>
+<div class="q" id="q-9-18"><div class="hd"><span class="no">문제 9-18</span><span class="tp">라그랑주 승수법 (원 제약)</span><span class="st">★★</span><a class="jump" href="#a-9-18">풀이 보기 →</a></div><p>$x^2+y^2=5$일 때 $f(x,y)=x+2y$의 최댓값과 최솟값, 그때의 점을 구하라.</p></div>
+<div class="q" id="q-9-19"><div class="hd"><span class="no">문제 9-19</span><span class="tp">라그랑주 승수법 (경우 나누기)</span><span class="st">★★★</span><a class="jump" href="#a-9-19">풀이 보기 →</a></div><p>$2x^2+3y^2=6$일 때 $f(x,y)=x^2+y^2$의 최댓값과 최솟값, 그때의 점을 구하라.</p></div>
+<div class="q" id="q-9-20"><div class="hd"><span class="no">문제 9-20</span><span class="tp">시그모이드의 미분</span><span class="st">★</span><a class="jump" href="#a-9-20">풀이 보기 →</a></div><p>$\sigma(x)=\dfrac{1}{1+e^{-x}}$에 대해 $\sigma'(x)=\sigma(x)(1-\sigma(x))$임을 보이고 $\sigma'(0)$을 구하라.</p></div>
+<div class="q" id="q-9-21"><div class="hd"><span class="no">문제 9-21</span><span class="tp">헤시안 행렬</span><span class="st">★★</span><a class="jump" href="#a-9-21">풀이 보기 →</a></div><p>$f(x,y)=x^2y+e^x\sin y$의 점 $(0,0)$에서의 헤시안 행렬을 구하라.</p></div>
+<div class="q" id="q-9-22"><div class="hd"><span class="no">문제 9-22</span><span class="tp">정부호 판별</span><span class="st">★★</span><a class="jump" href="#a-9-22">풀이 보기 →</a></div><p>다음 행렬이 어떤 정부호 행렬인지 고윳값으로 판별하라.</p>
+<p>$A=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}$, $B=\begin{bmatrix}1&amp;2\\2&amp;1\end{bmatrix}$, $C=\begin{bmatrix}-2&amp;1\\1&amp;-2\end{bmatrix}$, $D=\begin{bmatrix}1&amp;1\\1&amp;1\end{bmatrix}$</p></div>
+<div class="q" id="q-9-23"><div class="hd"><span class="no">문제 9-23</span><span class="tp">정의로 정부호 판별</span><span class="st">★★</span><a class="jump" href="#a-9-23">풀이 보기 →</a></div><p>$A=\begin{bmatrix}2&amp;-1\\-1&amp;1\end{bmatrix}$이 양의 정부호임을 $\mathbf{x}^{\mathsf T}A\mathbf{x}$를 직접 계산하여 보여라.</p></div>
+<div class="q" id="q-9-24"><div class="hd"><span class="no">문제 9-24</span><span class="tp">극대, 극소, 안장점</span><span class="st">★★★</span><a class="jump" href="#a-9-24">풀이 보기 →</a></div><p>$f(x,y)=x^3+xy^2-3x$의 임계점을 모두 구하고 각각이 극대점, 극소점, 안장점 중 무엇인지 판별하라.</p></div>
+<h2 id="q-c1">10 확률과 확률분포</h2>
+<div class="q" id="q-10-1"><div class="hd"><span class="no">문제 10-1</span><span class="tp">확률</span><span class="st">★</span><a class="jump" href="#a-10-1">풀이 보기 →</a></div><p>주사위 두 개를 던질 때 (a) 눈의 합이 7일 확률, (b) 눈의 합이 10 이상일 확률을 구하라.</p></div>
+<div class="q" id="q-10-2"><div class="hd"><span class="no">문제 10-2</span><span class="tp">조건부 확률</span><span class="st">★★</span><a class="jump" href="#a-10-2">풀이 보기 →</a></div><p>주사위 두 개를 던져 눈의 합이 10 이상이었다. 이때 두 눈이 같을 확률을 구하라.</p></div>
+<div class="q" id="q-10-3"><div class="hd"><span class="no">문제 10-3</span><span class="tp">조건부 확률 (비복원 추출)</span><span class="st">★★</span><a class="jump" href="#a-10-3">풀이 보기 →</a></div><p>빨간 공 3개와 파란 공 2개가 든 주머니에서 공을 하나씩 두 번 꺼낸다(꺼낸 공은 다시 넣지 않는다). (a) 첫 번째가 빨간 공일 때 두 번째도 빨간 공일 확률, (b) 두 공이 모두 빨간 공일 확률을 구하라.</p></div>
+<div class="q" id="q-10-4"><div class="hd"><span class="no">문제 10-4</span><span class="tp">독립 판정</span><span class="st">★★</span><a class="jump" href="#a-10-4">풀이 보기 →</a></div><p>주사위 한 개를 던진다. 다음 각 쌍이 독립인지 판정하라.</p>
+<p>(a) $A=\{1,2\}$, $B=\{2,4,6\}$</p>
+<p>(b) $C=\{2,4,6\}$, $D=\{4,5,6\}$</p></div>
+<div class="q" id="q-10-5"><div class="hd"><span class="no">문제 10-5</span><span class="tp">배타와 독립의 구분</span><span class="st">★★</span><a class="jump" href="#a-10-5">풀이 보기 →</a></div><p>$P(A)=0.3$, $P(B)=0.4$일 때 다음을 구하라.</p>
+<p>(a) $A$, $B$가 상호 배타일 때 $P(A\cup B)$와 $P(A\mid B)$</p>
+<p>(b) $A$, $B$가 독립일 때 $P(A\cap B)$, $P(A\cup B)$, $P(A\mid B)$</p></div>
+<div class="q" id="q-10-6"><div class="hd"><span class="no">문제 10-6</span><span class="tp">베이즈 정리 (질병 검사)</span><span class="st">★★★</span><a class="jump" href="#a-10-6">풀이 보기 →</a></div><p>어떤 질병의 유병률은 1%다. 검사는 환자를 99% 확률로 양성으로 판정하고, 건강한 사람을 5% 확률로 양성으로 잘못 판정한다. 양성 판정을 받은 사람이 실제 환자일 확률을 구하고, 사전확률, 우도, 주변우도, 사후확률이 각각 어떤 값인지 밝혀라.</p></div>
+<div class="q" id="q-10-7"><div class="hd"><span class="no">문제 10-7</span><span class="tp">베이즈 정리 (불량품)</span><span class="st">★★</span><a class="jump" href="#a-10-7">풀이 보기 →</a></div><p>공장 A가 전체 제품의 60%, 공장 B가 40%를 생산한다. 불량률은 A가 2%, B가 5%다. 임의로 고른 제품이 불량품일 때 그것이 공장 B의 제품일 확률을 구하라.</p></div>
+<div class="q" id="q-10-8"><div class="hd"><span class="no">문제 10-8</span><span class="tp">베이즈 정리 (스팸)</span><span class="st">★★</span><a class="jump" href="#a-10-8">풀이 보기 →</a></div><p>전체 메일의 20%가 스팸이다. 스팸의 50%, 정상 메일의 5%에 단어 "무료"가 들어 있다. "무료"가 들어 있는 메일이 스팸일 확률을 구하라.</p></div>
+<div class="q" id="q-10-9"><div class="hd"><span class="no">문제 10-9</span><span class="tp">기댓값, 분산, 표준편차</span><span class="st">★</span><a class="jump" href="#a-10-9">풀이 보기 →</a></div><p>확률변수 $X$의 분포가 $P(X=0)=0.1$, $P(X=1)=0.3$, $P(X=2)=0.4$, $P(X=3)=0.2$일 때 $E(X)$, $V(X)$, $SD(X)$를 구하라.</p></div>
+<div class="q" id="q-10-10"><div class="hd"><span class="no">문제 10-10</span><span class="tp">미지수가 있는 확률분포</span><span class="st">★★</span><a class="jump" href="#a-10-10">풀이 보기 →</a></div><p>$P(X=k)=ak$ ($k=1,2,3,4$)일 때 상수 $a$, $E(X)$, $V(X)$를 구하라.</p></div>
+<div class="q" id="q-10-11"><div class="hd"><span class="no">문제 10-11</span><span class="tp">기댓값과 분산의 성질</span><span class="st">★★</span><a class="jump" href="#a-10-11">풀이 보기 →</a></div><p>$E(X)=3$, $V(X)=4$, $E(Y)=2$, $V(Y)=9$이고 $X$, $Y$는 독립이다. 다음을 구하라.</p>
+<p>(a) $E(2X+1)$, $V(2X+1)$, $SD(2X+1)$</p>
+<p>(b) $E(X-Y)$, $V(X-Y)$</p></div>
+<div class="q" id="q-10-12"><div class="hd"><span class="no">문제 10-12</span><span class="tp">이항분포의 확률</span><span class="st">★</span><a class="jump" href="#a-10-12">풀이 보기 →</a></div><p>$X\sim B\left(5,\tfrac12\right)$일 때 (a) $P(X=2)$, (b) $P(X\ge1)$을 구하라.</p></div>
+<div class="q" id="q-10-13"><div class="hd"><span class="no">문제 10-13</span><span class="tp">이항분포의 평균과 분산</span><span class="st">★</span><a class="jump" href="#a-10-13">풀이 보기 →</a></div><p>주사위를 180번 던질 때 6의 눈이 나오는 횟수 $X$의 분포를 기호로 쓰고 기댓값, 분산, 표준편차를 구하라.</p></div>
+<div class="q" id="q-10-14"><div class="hd"><span class="no">문제 10-14</span><span class="tp">이항분포 종합</span><span class="st">★★</span><a class="jump" href="#a-10-14">풀이 보기 →</a></div><p>$X\sim B(4,0.3)$일 때 $P(X=1)$, $E(X)$, $V(X)$를 구하라.</p></div>
+<div class="q" id="q-10-15"><div class="hd"><span class="no">문제 10-15</span><span class="tp">푸아송분포</span><span class="st">★★</span><a class="jump" href="#a-10-15">풀이 보기 →</a></div><p>어떤 서버에 1분당 평균 2건의 요청이 들어온다. 요청 수가 푸아송분포를 따를 때 1분 동안 (a) 요청이 없을 확률, (b) 정확히 2건일 확률, (c) 3건 이상일 확률을 구하라. ($e^{-2}\approx0.1353$)</p></div>
+<div class="q" id="q-10-16"><div class="hd"><span class="no">문제 10-16</span><span class="tp">이항분포의 푸아송 근사</span><span class="st">★★</span><a class="jump" href="#a-10-16">풀이 보기 →</a></div><p>불량률이 0.003인 제품 1000개 중 불량품의 수를 $X$라 하자. 푸아송 근사를 이용해 (a) 불량품이 없을 확률, (b) 정확히 2개일 확률을 구하라. ($e^{-3}\approx0.0498$)</p></div>
+<div class="q" id="q-10-17"><div class="hd"><span class="no">문제 10-17</span><span class="tp">확률밀도함수</span><span class="st">★★★</span><a class="jump" href="#a-10-17">풀이 보기 →</a></div><p>연속확률변수 $X$의 확률밀도함수가 $f(x)=cx$ ($0\le x\le2$), 그 외에는 0이다. (a) $c$, (b) $P(0\le X\le1)$, (c) $E(X)$, (d) $V(X)$를 구하라.</p></div>
+<div class="q" id="q-10-18"><div class="hd"><span class="no">문제 10-18</span><span class="tp">정규분포의 성질</span><span class="st">★</span><a class="jump" href="#a-10-18">풀이 보기 →</a></div><p>$X\sim N(3,4)$일 때 (a) 기댓값, 분산, 표준편차, (b) 확률밀도함수의 최댓값, (c) 변곡점의 $x$좌표, (d) $\Phi(3)=P(X\le3)$을 구하라.</p></div>
+<div class="q" id="q-10-19"><div class="hd"><span class="no">문제 10-19</span><span class="tp">표준화와 68–95–99 규칙</span><span class="st">★★</span><a class="jump" href="#a-10-19">풀이 보기 →</a></div><p>시험 점수 $X\sim N(70,10^2)$일 때 다음 확률을 구하라.</p>
+<p>(a) $P(60\le X\le80)$ (b) $P(50\le X\le90)$ (c) $P(X\ge80)$ (d) $P(X\ge90)$ (e) $P(60\le X\le90)$</p></div>
+<div class="q" id="q-10-20"><div class="hd"><span class="no">문제 10-20</span><span class="tp">표준화</span><span class="st">★★</span><a class="jump" href="#a-10-20">풀이 보기 →</a></div><p>$X\sim N(100,15^2)$일 때 $x=130$의 표준화 값 $z$를 구하고 $P(X\le130)$을 구하라.</p></div>
+<div class="q" id="q-10-21"><div class="hd"><span class="no">문제 10-21</span><span class="tp">이항분포의 정규근사</span><span class="st">★★</span><a class="jump" href="#a-10-21">풀이 보기 →</a></div><p>동전을 400번 던질 때 앞면이 나오는 횟수를 $X$라 하자. 정규근사를 이용해 (a) $P(190\le X\le210)$, (b) $P(X\ge220)$을 구하라.</p></div>
+<div class="q" id="q-10-22"><div class="hd"><span class="no">문제 10-22</span><span class="tp">중심극한정리</span><span class="st">★★★</span><a class="jump" href="#a-10-22">풀이 보기 →</a></div><p>모집단의 평균이 60, 표준편차가 12다. 크기 36인 표본의 표본평균 $\bar X$에 대해 (a) $\bar X$의 근사 분포, (b) $P(58\le\bar X\le62)$, (c) $P(\bar X\ge64)$를 구하라.</p></div>
+<h2 id="q-c2">11 상관분석과 회귀분석</h2>
+<div class="q" id="q-11-1"><div class="hd"><span class="no">문제 11-1</span><span class="tp">결합확률분포와 공분산</span><span class="st">★★</span><a class="jump" href="#a-11-1">풀이 보기 →</a></div><p>$X,Y\in\{0,1\}$이고 $p(0,0)=0.4$, $p(1,0)=0.1$, $p(0,1)=0.2$, $p(1,1)=0.3$이다(앞이 $x$, 뒤가 $y$). (a) $E(X)$, $V(X)$ (b) $E(Y)$, $V(Y)$ (c) $E(XY)$ (d) $\operatorname{Cov}(X,Y)$ (e) $\operatorname{Corr}(X,Y)$ (f) $V(X+Y)$를 구하라.</p></div>
+<div class="q" id="q-11-2"><div class="hd"><span class="no">문제 11-2</span><span class="tp">공분산과 상관계수의 성질</span><span class="st">★★</span><a class="jump" href="#a-11-2">풀이 보기 →</a></div><p>$V(X)=4$, $V(Y)=9$, $\operatorname{Cov}(X,Y)=2$일 때 다음을 구하라.</p>
+<p>(a) $\operatorname{Cov}(3X+1,-2Y+5)$ (b) $V(X+Y)$ (c) $V(2X-Y)$ (d) $\operatorname{Corr}(X,Y)$ (e) $\operatorname{Corr}(3X+1,-2Y+5)$</p></div>
+<div class="q" id="q-11-3"><div class="hd"><span class="no">문제 11-3</span><span class="tp">결합확률함수와 상관계수</span><span class="st">★★★</span><a class="jump" href="#a-11-3">풀이 보기 →</a></div><p>결합확률함수 $p(x,y)=\dfrac{x+2y}{27}$ ($x,y\in\{0,1,2\}$)에 대해 (a) 결합확률분포표를 만들고 (b) $\operatorname{Cov}(X,Y)$와 $\operatorname{Corr}(X,Y)$를 구하라.</p></div>
+<div class="q" id="q-11-4"><div class="hd"><span class="no">문제 11-4</span><span class="tp">상관계수 0과 독립</span><span class="st">★★★</span><a class="jump" href="#a-11-4">풀이 보기 →</a></div><p>$X$가 $-1,0,1$을 각각 확률 $\tfrac13$로 가지고 $Y=X^2$이다. $\operatorname{Cov}(X,Y)$를 구하고, $X$와 $Y$가 독립인지 판정하라.</p></div>
+<div class="q" id="q-11-5"><div class="hd"><span class="no">문제 11-5</span><span class="tp">데이터의 상관계수</span><span class="st">★★</span><a class="jump" href="#a-11-5">풀이 보기 →</a></div><p>세 점 $(1,1),(2,3),(3,2)$가 각각 확률 $\tfrac13$로 나온다고 할 때 $\operatorname{Corr}(X,Y)$를 구하라.</p></div>
+<div class="q" id="q-11-6"><div class="hd"><span class="no">문제 11-6</span><span class="tp">단순 선형회귀</span><span class="st">★★</span><a class="jump" href="#a-11-6">풀이 보기 →</a></div><p>데이터 $(1,1),(2,3),(3,2),(4,5)$에 대한 선형회귀식 $y=\beta_0+\beta_1x$를 정리 11-4의 공식으로 구하라.</p></div>
+<div class="q" id="q-11-7"><div class="hd"><span class="no">문제 11-7</span><span class="tp">회귀식, 예측, 잔차</span><span class="st">★★★</span><a class="jump" href="#a-11-7">풀이 보기 →</a></div><p>데이터 $(0,2),(1,3),(2,7)$에 대해 (a) 선형회귀식을 구하고 (b) $x=3$일 때의 예측값을 구하고 (c) 잔차 벡터 $\mathbf{b}-A\hat{\boldsymbol\beta}$가 $A$의 두 열과 수직임을 확인하라.</p></div>
+<div class="q" id="q-11-8"><div class="hd"><span class="no">문제 11-8</span><span class="tp">정리 11-4의 증명</span><span class="st">★★★</span><a class="jump" href="#a-11-8">풀이 보기 →</a></div><p>$A^{\mathsf T}A$가 가역일 때 $\lVert\mathbf{b}-A\boldsymbol\beta\rVert$를 최소로 하는 $\hat{\boldsymbol\beta}$가 $(A^{\mathsf T}A)^{-1}A^{\mathsf T}\mathbf{b}$임을 설명하라.</p></div>
+<div class="q" id="q-11-9"><div class="hd"><span class="no">문제 11-9</span><span class="tp">다중 선형회귀</span><span class="st">★★★</span><a class="jump" href="#a-11-9">풀이 보기 →</a></div><p>데이터 $(x,y,z)$: $(1,0,2),(0,1,3),(1,1,6),(2,1,7)$을 $z=\beta_0+\beta_1x+\beta_2y$로 회귀한다. (a) $A$와 $\mathbf{b}$를 쓰고 (b) $A^{\mathsf T}A$와 $A^{\mathsf T}\mathbf{b}$를 구하고 (c) $\hat{\boldsymbol\beta}=\left(0,2,\tfrac{10}{3}\right)$이 정규방정식 $A^{\mathsf T}A\hat{\boldsymbol\beta}=A^{\mathsf T}\mathbf{b}$를 만족함을 확인하라.</p></div>
+<div class="q" id="q-11-10"><div class="hd"><span class="no">문제 11-10</span><span class="tp">개념 서술</span><span class="st">★★</span><a class="jump" href="#a-11-10">풀이 보기 →</a></div><p>(a) 독립변수와 종속변수, 단순 선형회귀와 다중 선형회귀의 차이를 쓰라.</p>
+<p>(b) 데이터 $(2,1),(2,3),(2,5)$에는 정리 11-4의 공식을 쓸 수 없다. 이유를 설명하라.</p></div>
+<h2 id="q-c3">12 머신러닝 기본 개념</h2>
+<div class="q" id="q-12-1"><div class="hd"><span class="no">문제 12-1</span><span class="tp">학습의 종류 구분</span><span class="st">★</span><a class="jump" href="#a-12-1">풀이 보기 →</a></div><p>다음 각 상황이 지도학습(분류/회귀), 비지도학습(군집화/차원 축소), 강화학습 중 무엇인지 쓰라.</p>
+<p>(a) 메일을 스팸과 정상으로 나눈다(정답 표시된 메일로 학습).</p>
+<p>(b) 면적, 방 수로 집값을 예측한다.</p>
+<p>(c) 구매 기록만으로 고객을 비슷한 그룹으로 묶는다.</p>
+<p>(d) 100개의 특성을 정보 손실을 줄이며 2개로 압축한다.</p>
+<p>(e) 게임을 반복하며 점수를 최대화하는 행동을 익힌다.</p></div>
+<div class="q" id="q-12-2"><div class="hd"><span class="no">문제 12-2</span><span class="tp">강화학습과 지도학습</span><span class="st">★★</span><a class="jump" href="#a-12-2">풀이 보기 →</a></div><p>강화학습이 지도학습과 다른 점을 "레이블"과 "보상"이라는 말을 써서 설명하라.</p></div>
+<div class="q" id="q-12-3"><div class="hd"><span class="no">문제 12-3</span><span class="tp">과대적합과 과소적합 진단</span><span class="st">★★</span><a class="jump" href="#a-12-3">풀이 보기 →</a></div><p>다음 두 모델의 상태를 진단하고 이유를 쓰라.</p>
+<p>(a) 훈련 정확도 99%, 테스트 정확도 70%</p>
+<p>(b) 훈련 정확도 60%, 테스트 정확도 58%</p></div>
+<div class="q" id="q-12-4"><div class="hd"><span class="no">문제 12-4</span><span class="tp">데이터셋의 역할과 교차검증</span><span class="st">★★</span><a class="jump" href="#a-12-4">풀이 보기 →</a></div><p>(a) 훈련, 검증, 테스트 데이터셋의 역할을 각각 한 문장으로 쓰라.</p>
+<p>(b) 샘플 100개인 훈련 데이터로 5-교차검증을 하면 한 번에 몇 개로 훈련하고 몇 개로 평가하며, 이 과정을 몇 번 반복하는가?</p></div>
+<div class="q" id="q-12-5"><div class="hd"><span class="no">문제 12-5</span><span class="tp">정확도</span><span class="st">★</span><a class="jump" href="#a-12-5">풀이 보기 →</a></div><p>정답 $y=[2,0,1,1,2,0,2,1]$, 예측 $\hat y=[2,0,2,1,1,0,2,0]$일 때 정확도를 구하라.</p></div>
+<div class="q" id="q-12-6"><div class="hd"><span class="no">문제 12-6</span><span class="tp">혼동행렬에서 지표 계산</span><span class="st">★★</span><a class="jump" href="#a-12-6">풀이 보기 →</a></div><p>$TP=40$, $FN=10$, $FP=20$, $TN=30$일 때 정확도, 정밀도, 재현율, F1 점수를 구하라.</p></div>
+<div class="q" id="q-12-7"><div class="hd"><span class="no">문제 12-7</span><span class="tp">라벨에서 혼동행렬 만들기</span><span class="st">★★</span><a class="jump" href="#a-12-7">풀이 보기 →</a></div><p>정답 $y=[1,1,0,1,0,0,1,0]$, 예측 $\hat y=[1,0,0,1,1,0,1,0]$일 때 혼동행렬을 만들고 정확도, 정밀도, 재현율, F1 점수를 구하라.</p></div>
+<div class="q" id="q-12-8"><div class="hd"><span class="no">문제 12-8</span><span class="tp">정확도의 함정</span><span class="st">★★★</span><a class="jump" href="#a-12-8">풀이 보기 →</a></div><p>100명 중 실제 환자(양성)는 5명이다. 모든 사람을 음성으로 예측하는 모델의 정확도와 재현율을 구하고, 이 경우 정확도만으로 모델을 평가하면 안 되는 이유를 쓰라.</p></div>
+<div class="q" id="q-12-9"><div class="hd"><span class="no">문제 12-9</span><span class="tp">회귀 성능 지표</span><span class="st">★★</span><a class="jump" href="#a-12-9">풀이 보기 →</a></div><p>실제값 $y=[3,5,7,9]$, 예측값 $\hat y=[2,5,8,11]$일 때 MAE, MSE, RMSE, $R^2$ 점수를 구하라.</p></div>
+<div class="q" id="q-12-10"><div class="hd"><span class="no">문제 12-10</span><span class="tp">전처리</span><span class="st">★★</span><a class="jump" href="#a-12-10">풀이 보기 →</a></div><p>(a) 데이터 $[2,4,6,10]$을 $[0,1]$ 범위로 변환하라.</p>
+<p>(b) 데이터 $[2,4,6,8]$을 평균 0, 분산 1이 되도록 표준화하라.</p></div>
+<div class="q" id="q-12-11"><div class="hd"><span class="no">문제 12-11</span><span class="tp">k-최근접 이웃</span><span class="st">★★</span><a class="jump" href="#a-12-11">풀이 보기 →</a></div><p>훈련 데이터가 클래스 A: $(3,4),(0,3),(1,0)$, 클래스 B: $(4,4),(5,3),(4,6)$이다. 유클리드 거리를 사용할 때 새 샘플 $(3,3)$의 클래스를 $k=1$, $k=3$, $k=5$에 대해 각각 구하라.</p></div>
+<div class="q" id="q-12-12"><div class="hd"><span class="no">문제 12-12</span><span class="tp">정보 이득</span><span class="st">★★★</span><a class="jump" href="#a-12-12">풀이 보기 →</a></div><p>(a) 부모노드 $(40,40)$이 자식노드 $(30,10)$과 $(10,30)$으로 나뉠 때 지니 불순도와 엔트로피 기준 정보 이득을 구하라. ($\log_20.75\approx-0.415$, $\log_20.25=-2$)</p>
+<p>(b) 부모노드 $(30,10)$이 자식노드 $(20,0)$과 $(10,10)$으로 나뉠 때 지니 불순도 기준 정보 이득을 구하라.</p></div>
+<div class="q" id="q-12-13"><div class="hd"><span class="no">문제 12-13</span><span class="tp">k-평균 군집화</span><span class="st">★★★</span><a class="jump" href="#a-12-13">풀이 보기 →</a></div><p>1차원 데이터 $1,2,3,8,9,10$을 $k=2$로 군집화한다. 초기 중심점이 $\mu_1=1$, $\mu_2=4$일 때 중심점이 변하지 않을 때까지 알고리즘을 진행하고 최종 SSE를 구하라.</p></div>
+<div class="q" id="q-12-14"><div class="hd"><span class="no">문제 12-14</span><span class="tp">주성분분석</span><span class="st">★★★</span><a class="jump" href="#a-12-14">풀이 보기 →</a></div><p>표준화한 데이터의 공분산행렬이 $\Sigma=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}$이다. (a) 고윳값과 고유벡터를 구하고 (b) 2차원을 1차원으로 줄이는 투영행렬 $W$를 구하고 (c) $\mathbf{x}=(2,0)$을 투영한 값을 구하라.</p></div>
+<div class="q" id="q-12-15"><div class="hd"><span class="no">문제 12-15</span><span class="tp">경사 하강법으로 회귀 학습</span><span class="st">★★★</span><a class="jump" href="#a-12-15">풀이 보기 →</a></div><p>모델 $\hat y=wx$, 데이터 $(1,2),(2,4)$, 비용함수 $J(w)=\dfrac{1}{2N}\sum_{i=1}^N(wx_i-y_i)^2$이다. $w=0$에서 시작해 학습률 $\eta=0.1$로 경사 하강법을 두 번 적용하라.</p></div>
+<div class="q" id="q-12-16"><div class="hd"><span class="no">문제 12-16</span><span class="tp">알고리즘 개념 서술</span><span class="st">★★</span><a class="jump" href="#a-12-16">풀이 보기 →</a></div><p>(a) $k$-최근접 이웃 알고리즘을 "게으른 학습기"라고 부르는 이유를 쓰라.</p>
+<p>(b) 랜덤 포레스트와 의사결정트리의 관계를 "앙상블"이라는 말을 써서 쓰라.</p>
+<p>(c) 특성 선택과 특성 추출의 차이를 쓰라.</p>
+<p>(d) 다항회귀에서 차수와 과소적합, 과대적합의 관계를 쓰라.</p></div><div class="part" id="part2">2부 정답과 풀이</div><h2 id="a-c0">9 편미분과 경사 하강법 정답과 풀이</h2>
+<div class="q" id="a-9-1"><div class="hd"><span class="no">풀이 9-1</span><span class="tp">정의역과 치역</span><span class="st">★</span><a class="jump" href="#q-9-1">← 문제로</a></div><p>(a) 제곱근 안이 0 이상: $9-x^2-y^2\ge0\iff x^2+y^2\le9$. 이 원판에서 $x^2+y^2$은 0부터 9까지 모두 가지므로 $9-x^2-y^2\in[0,9]$.</p>
+<p><b>정의역</b> $\{(x,y):x^2+y^2\le9\}$, <b>치역</b> $[0,3]$.</p>
+<p>(b) 로그 안이 양수: $x+y&gt;0$. $x+y$는 모든 양수 값을 가지고 $\ln$은 양수 전체를 실수 전체로 보낸다.</p>
+<p><b>정의역</b> $\{(x,y):x+y&gt;0\}$, <b>치역</b> $\mathbb{R}$.</p>
+<p>(c) 분모가 0이 아님: $(x,y)\ne(0,0)$. $x^2+y^2$은 모든 양수 값을 가지므로 역수도 모든 양수.</p>
+<p><b>정의역</b> $\mathbb{R}^2\setminus\{(0,0)\}$, <b>치역</b> $(0,\infty)$.</p></div>
+<div class="q" id="a-9-2"><div class="hd"><span class="no">풀이 9-2</span><span class="tp">레벨집합</span><span class="st">★</span><a class="jump" href="#q-9-2">← 문제로</a></div><p>(a) $x^2+y^2=k$.</p>
+<ul><li>$k=0$: 원점 한 점.</li><li>$k=1$: 원점 중심, 반지름 1인 원.</li><li>$k=4$: 원점 중심, 반지름 2인 원.</li></ul>
+<p>(b) $2x+y=k$.</p>
+<ul><li>$k=0$: 직선 $y=-2x$.</li><li>$k=2$: 직선 $y=-2x+2$.</li></ul>
+<p>서로 평행한 직선들이다. 그래디언트 $(2,1)$은 이 직선들에 수직이다.</p></div>
+<div class="q" id="a-9-3"><div class="hd"><span class="no">풀이 9-3</span><span class="tp">극한의 증명</span><span class="st">★★</span><a class="jump" href="#q-9-3">← 문제로</a></div><ol><li>$x^2\le x^2+y^2$이므로 $\dfrac{x^2}{x^2+y^2}\le1$.</li><li>$\left\lvert\dfrac{x^2y}{x^2+y^2}\right\rvert=\dfrac{x^2}{x^2+y^2}\lvert y\rvert\le\lvert y\rvert$.</li><li>$(x,y)\to(0,0)$이면 $\lvert y\rvert\to0$.</li><li>$0\le\lvert f(x,y)-0\rvert\le\lvert y\rvert\to0$이므로 샌드위치 정리에 의해 <b>극한은 0</b>.</li></ol></div>
+<div class="q" id="a-9-4"><div class="hd"><span class="no">풀이 9-4</span><span class="tp">극한이 없는 경우</span><span class="st">★★</span><a class="jump" href="#q-9-4">← 문제로</a></div><p>두 경로로 접근해 값이 다름을 보인다.</p>
+<ol><li>경로 $y=0$: $\dfrac{x\cdot0}{x^2+0}=0$. 극한 0.</li><li>경로 $y=x$: $\dfrac{x\cdot x}{x^2+x^2}=\dfrac12$. 극한 $\tfrac12$.</li><li>접근 경로에 따라 값이 다르므로 <b>극한은 존재하지 않는다</b>.</li></ol>
+<p>일반적으로 $y=mx$로 접근하면 $\dfrac{m}{1+m^2}$이 되어 기울기 $m$에 따라 달라진다.</p></div>
+<div class="q" id="a-9-5"><div class="hd"><span class="no">풀이 9-5</span><span class="tp">연속</span><span class="st">★★</span><a class="jump" href="#q-9-5">← 문제로</a></div><ol><li>$(x,y)\ne(0,0)$인 점: 분자, 분모가 다항식이라 연속이고 분모가 0이 아니다. 연속함수의 몫(정리 9-2)이므로 연속.</li><li>$(0,0)$: 문제 9-3에서 $\lim_{(x,y)\to(0,0)}f(x,y)=0$이고 $f(0,0)=0$. 극한값과 함숫값이 같으므로 연속.</li><li>따라서 <b>모든 점에서 연속</b>이다.</li></ol></div>
+<div class="q" id="a-9-6"><div class="hd"><span class="no">풀이 9-6</span><span class="tp">편도함수</span><span class="st">★</span><a class="jump" href="#q-9-6">← 문제로</a></div><ol><li>$f_x$ ($y,z$ 상수): $x^3y^2\to3x^2y^2$, $e^{xy}\to ye^{xy}$, $\sin(yz)\to0$.</li><li>$f_y$ ($x,z$ 상수): $x^3y^2\to2x^3y$, $e^{xy}\to xe^{xy}$, $\sin(yz)\to z\cos(yz)$.</li><li>$f_z$ ($x,y$ 상수): 앞의 두 항은 0, $\sin(yz)\to y\cos(yz)$.</li></ol>
+<p><b>답</b> $f_x=3x^2y^2+ye^{xy}$, $f_y=2x^3y+xe^{xy}+z\cos(yz)$, $f_z=y\cos(yz)$.</p></div>
+<div class="q" id="a-9-7"><div class="hd"><span class="no">풀이 9-7</span><span class="tp">정의로 편미분</span><span class="st">★★</span><a class="jump" href="#q-9-7">← 문제로</a></div><ol><li>정의: $f_x(1,2)=\lim_{h\to0}\dfrac{f(1+h,2)-f(1,2)}{h}$.</li><li>$f(1+h,2)=2(1+h)^2=2+4h+2h^2$, $f(1,2)=2$.</li><li>$\dfrac{4h+2h^2}{h}=4+2h\to4$.</li></ol>
+<p><b>답</b> $f_x(1,2)=4$. 공식으로 확인: $f_x=2xy$, $(1,2)$에서 4.</p></div>
+<div class="q" id="a-9-8"><div class="hd"><span class="no">풀이 9-8</span><span class="tp">그래디언트</span><span class="st">★</span><a class="jump" href="#q-9-8">← 문제로</a></div><ol><li>$f_x=2xy$, $f_y=x^2+z^3$, $f_z=3yz^2$.</li><li>$\nabla f=(2xy,\;x^2+z^3,\;3yz^2)$.</li><li>대입: $2\cdot1\cdot2=4$, $1+(-1)=0$, $3\cdot2\cdot1=6$.</li></ol>
+<p><b>답</b> $\nabla f(1,2,-1)=(4,0,6)$.</p></div>
+<div class="q" id="a-9-9"><div class="hd"><span class="no">풀이 9-9</span><span class="tp">방향도함수</span><span class="st">★★</span><a class="jump" href="#q-9-9">← 문제로</a></div><ol><li>단위벡터로 만든다. $\lVert\mathbf{v}\rVert=\sqrt{9+16}=5$, $\mathbf{u}=\left(\tfrac35,\tfrac45\right)$.</li><li>$\nabla f=(2x+3y,\;3x)$. $\nabla f(1,2)=(8,3)$.</li><li>$D_{\mathbf{u}}f=\nabla f\cdot\mathbf{u}=8\cdot\tfrac35+3\cdot\tfrac45=\tfrac{24}{5}+\tfrac{12}{5}$.</li></ol>
+<p><b>답</b> $\dfrac{36}{5}=7.2$.</p>
+<p>$\mathbf{v}$를 그대로 내적한 36은 오답이다.</p></div>
+<div class="q" id="a-9-10"><div class="hd"><span class="no">풀이 9-10</span><span class="tp">정의로 방향도함수</span><span class="st">★★</span><a class="jump" href="#q-9-10">← 문제로</a></div><ol><li>$f\left(1+\tfrac{h}{\sqrt2},1+\tfrac{h}{\sqrt2}\right)=2\left(1+\tfrac{h}{\sqrt2}\right)^2=2+2\sqrt2\,h+h^2$.</li><li>$f(1,1)=2$. 차는 $2\sqrt2\,h+h^2$.</li><li>$h$로 나누면 $2\sqrt2+h\to2\sqrt2$.</li><li>정리 9-3: $\nabla f(1,1)=(2,2)$, $(2,2)\cdot\left(\tfrac{1}{\sqrt2},\tfrac{1}{\sqrt2}\right)=\tfrac{4}{\sqrt2}=2\sqrt2$.</li></ol>
+<p><b>답</b> $2\sqrt2$. 두 방법의 결과가 같다.</p></div>
+<div class="q" id="a-9-11"><div class="hd"><span class="no">풀이 9-11</span><span class="tp">방향도함수의 최대와 최소</span><span class="st">★★</span><a class="jump" href="#q-9-11">← 문제로</a></div><ol><li>$\nabla f=(2xy,\;x^2+2y)$. $\nabla f(2,1)=(4,6)$.</li><li>$\lVert\nabla f\rVert=\sqrt{16+36}=\sqrt{52}=2\sqrt{13}$.</li><li>최대 방향은 그래디언트 방향: $\dfrac{(4,6)}{2\sqrt{13}}=\left(\dfrac{2}{\sqrt{13}},\dfrac{3}{\sqrt{13}}\right)$.</li></ol>
+<p><b>답</b> 최댓값 $2\sqrt{13}$, $\mathbf{u}=\left(\tfrac{2}{\sqrt{13}},\tfrac{3}{\sqrt{13}}\right)$. 최솟값 $-2\sqrt{13}$, $\mathbf{u}=\left(-\tfrac{2}{\sqrt{13}},-\tfrac{3}{\sqrt{13}}\right)$.</p></div>
+<div class="q" id="a-9-12"><div class="hd"><span class="no">풀이 9-12</span><span class="tp">연쇄법칙 1</span><span class="st">★★</span><a class="jump" href="#q-9-12">← 문제로</a></div><ol><li>$f_x=2xy$, $f_y=x^2$.</li><li>$\dfrac{dx}{dt}=-\sin t$, $\dfrac{dy}{dt}=\cos t$.</li><li>$\dfrac{dz}{dt}=2xy(-\sin t)+x^2\cos t$.</li><li>대입: $2\cos t\sin t(-\sin t)+\cos^2t\cos t$.</li></ol>
+<p><b>답</b> $\dfrac{dz}{dt}=\cos^3t-2\cos t\sin^2t$.</p></div>
+<div class="q" id="a-9-13"><div class="hd"><span class="no">풀이 9-13</span><span class="tp">연쇄법칙 1 (변수 3개)</span><span class="st">★★</span><a class="jump" href="#q-9-13">← 문제로</a></div><ol><li>$w_x=y$, $w_y=x+z^2$, $w_z=2yz$.</li><li>$x'=1$, $y'=2t$, $z'=2$.</li><li>$\dfrac{dw}{dt}=y\cdot1+(x+z^2)\cdot2t+2yz\cdot2$.</li><li>대입: $t^2+(t+4t^2)\cdot2t+2\cdot t^2\cdot2t\cdot2=t^2+2t^2+8t^3+8t^3$.</li></ol>
+<p><b>답</b> $16t^3+3t^2$.</p>
+<p>확인: 직접 대입하면 $w=t^3+4t^4$, 미분하면 $3t^2+16t^3$.</p></div>
+<div class="q" id="a-9-14"><div class="hd"><span class="no">풀이 9-14</span><span class="tp">연쇄법칙 2</span><span class="st">★★</span><a class="jump" href="#q-9-14">← 문제로</a></div><ol><li>$z_x=2x$, $z_y=2y$.</li><li>$x_u=v$, $x_v=u$, $y_u=1$, $y_v=-1$.</li><li>$\dfrac{\partial z}{\partial u}=2x\cdot v+2y\cdot1=2uv^2+2(u-v)$.</li><li>$\dfrac{\partial z}{\partial v}=2x\cdot u+2y\cdot(-1)=2u^2v-2(u-v)$.</li></ol>
+<p><b>답</b> $z_u=2uv^2+2u-2v$, $z_v=2u^2v-2u+2v$.</p></div>
+<div class="q" id="a-9-15"><div class="hd"><span class="no">풀이 9-15</span><span class="tp">연쇄법칙 2 (지수와 로그)</span><span class="st">★★★</span><a class="jump" href="#q-9-15">← 문제로</a></div><ol><li>$z_x=e^x\ln y$, $z_y=\dfrac{e^x}{y}$.</li><li>$x_u=2$, $x_v=1$, $y_u=v$, $y_v=u$.</li><li>$\dfrac{\partial z}{\partial u}=e^x\ln y\cdot2+\dfrac{e^x}{y}\cdot v=e^{2u+v}\left(2\ln(uv)+\dfrac{v}{uv}\right)$.</li><li>$\dfrac{\partial z}{\partial v}=e^x\ln y\cdot1+\dfrac{e^x}{y}\cdot u=e^{2u+v}\left(\ln(uv)+\dfrac{u}{uv}\right)$.</li></ol>
+<p><b>답</b> $z_u=e^{2u+v}\left(2\ln(uv)+\dfrac1u\right)$, $z_v=e^{2u+v}\left(\ln(uv)+\dfrac1v\right)$.</p></div>
+<div class="q" id="a-9-16"><div class="hd"><span class="no">풀이 9-16</span><span class="tp">경사 하강법 한 걸음</span><span class="st">★★</span><a class="jump" href="#q-9-16">← 문제로</a></div><p>갱신식 $\mathbf{x}\leftarrow\mathbf{x}-\eta\nabla f(\mathbf{x})$, $\nabla f=(2x,4y)$.</p>
+<ol><li>시작: $f(2,1)=4+2=6$. $\nabla f(2,1)=(4,4)$.</li><li>1회: $(2,1)-0.1(4,4)=(1.6,0.6)$. $f=2.56+0.72=3.28$.</li><li>$\nabla f(1.6,0.6)=(3.2,2.4)$.</li><li>2회: $(1.6,0.6)-0.1(3.2,2.4)=(1.28,0.36)$. $f=1.6384+0.2592=1.8976$.</li></ol>
+<p><b>답</b> $(2,1)\to(1.6,0.6)\to(1.28,0.36)$, 함숫값 $6\to3.28\to1.8976$으로 감소한다. 최솟점 $(0,0)$으로 다가간다.</p></div>
+<div class="q" id="a-9-17"><div class="hd"><span class="no">풀이 9-17</span><span class="tp">라그랑주 승수법 (직선 제약)</span><span class="st">★★</span><a class="jump" href="#q-9-17">← 문제로</a></div><ol><li>$g(x,y)=x+y-10$. $\nabla f=(y,x)$, $\nabla g=(1,1)$.</li><li>$\nabla f=\lambda\nabla g$: $y=\lambda$, $x=\lambda$. 따라서 $x=y$.</li><li>제약식: $2x=10$, $x=y=5$.</li><li>$f(5,5)=25$. 다른 점과 비교: $(0,10)$에서 0, $(4,6)$에서 24이므로 최대가 맞다.</li></ol>
+<p><b>답</b> 최댓값 25, $(x,y)=(5,5)$.</p></div>
+<div class="q" id="a-9-18"><div class="hd"><span class="no">풀이 9-18</span><span class="tp">라그랑주 승수법 (원 제약)</span><span class="st">★★</span><a class="jump" href="#q-9-18">← 문제로</a></div><ol><li>$g=x^2+y^2-5$. $\nabla f=(1,2)$, $\nabla g=(2x,2y)$.</li><li>$1=2\lambda x$, $2=2\lambda y$이므로 $x=\dfrac{1}{2\lambda}$, $y=\dfrac1\lambda$. 즉 $y=2x$.</li><li>제약식: $x^2+4x^2=5$, $x=\pm1$, $y=\pm2$ (같은 부호).</li><li>$f(1,2)=5$, $f(-1,-2)=-5$.</li></ol>
+<p><b>답</b> 최댓값 5 at $(1,2)$, 최솟값 $-5$ at $(-1,-2)$.</p></div>
+<div class="q" id="a-9-19"><div class="hd"><span class="no">풀이 9-19</span><span class="tp">라그랑주 승수법 (경우 나누기)</span><span class="st">★★★</span><a class="jump" href="#q-9-19">← 문제로</a></div><ol><li>$g=2x^2+3y^2-6$. $\nabla f=(2x,2y)$, $\nabla g=(4x,6y)$.</li><li>$2x=4\lambda x\Rightarrow x(1-2\lambda)=0$. $2y=6\lambda y\Rightarrow y(1-3\lambda)=0$.</li><li>경우 1, $x=0$: $3y^2=6$, $y=\pm\sqrt2$, $f=2$.</li><li>경우 2, $y=0$: $2x^2=6$, $x=\pm\sqrt3$, $f=3$.</li><li>$x\ne0$, $y\ne0$이면 $\lambda=\tfrac12$과 $\lambda=\tfrac13$이 동시에 필요하므로 불가능.</li></ol>
+<p><b>답</b> 최댓값 3 at $(\pm\sqrt3,0)$, 최솟값 2 at $(0,\pm\sqrt2)$.</p>
+<p>타원 위에서 원점까지 거리의 제곱을 묻는 문제이므로 긴 축 끝이 최대, 짧은 축 끝이 최소다.</p></div>
+<div class="q" id="a-9-20"><div class="hd"><span class="no">풀이 9-20</span><span class="tp">시그모이드의 미분</span><span class="st">★</span><a class="jump" href="#q-9-20">← 문제로</a></div><ol><li>$\sigma(x)=(1+e^{-x})^{-1}$. 미분하면 $\sigma'(x)=-(1+e^{-x})^{-2}\cdot(-e^{-x})=\dfrac{e^{-x}}{(1+e^{-x})^2}$.</li><li>$1-\sigma(x)=\dfrac{e^{-x}}{1+e^{-x}}$.</li><li>$\sigma(x)(1-\sigma(x))=\dfrac{1}{1+e^{-x}}\cdot\dfrac{e^{-x}}{1+e^{-x}}$로 1의 결과와 같다.</li><li>$\sigma(0)=\tfrac12$이므로 $\sigma'(0)=\tfrac12\cdot\tfrac12$.</li></ol>
+<p><b>답</b> $\sigma'(0)=\dfrac14$.</p></div>
+<div class="q" id="a-9-21"><div class="hd"><span class="no">풀이 9-21</span><span class="tp">헤시안 행렬</span><span class="st">★★</span><a class="jump" href="#q-9-21">← 문제로</a></div><ol><li>$f_x=2xy+e^x\sin y$, $f_y=x^2+e^x\cos y$.</li><li>$f_{xx}=2y+e^x\sin y$, $f_{xy}=2x+e^x\cos y$, $f_{yy}=-e^x\sin y$.</li><li>$(0,0)$ 대입: $f_{xx}=0$, $f_{xy}=1$, $f_{yy}=0$.</li></ol>
+<p><b>답</b> $H(f)(0,0)=\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix}$.</p></div>
+<div class="q" id="a-9-22"><div class="hd"><span class="no">풀이 9-22</span><span class="tp">정부호 판별</span><span class="st">★★</span><a class="jump" href="#q-9-22">← 문제로</a></div><p>$\begin{bmatrix}a&amp;b\\b&amp;a\end{bmatrix}$ 꼴의 고윳값은 $a+b$, $a-b$다. 일반적으로는 $\lambda^2-(\text{대각합})\lambda+\det=0$을 푼다.</p>
+<ul><li>$A$: $\lambda^2-4\lambda+3=0$, $\lambda=1,3$. 모두 양수. <b>양의 정부호</b>.</li><li>$B$: $\lambda^2-2\lambda-3=0$, $\lambda=3,-1$. 부호가 섞임. <b>부정부호</b>.</li><li>$C$: $\lambda^2+4\lambda+3=0$, $\lambda=-1,-3$. 모두 음수. <b>음의 정부호</b>.</li><li>$D$: $\lambda^2-2\lambda=0$, $\lambda=0,2$. 0 이상. <b>양의 준정부호</b> (양의 정부호는 아니다).</li></ul></div>
+<div class="q" id="a-9-23"><div class="hd"><span class="no">풀이 9-23</span><span class="tp">정의로 정부호 판별</span><span class="st">★★</span><a class="jump" href="#q-9-23">← 문제로</a></div><ol><li>$\mathbf{x}=(x,y)$로 두면 $\mathbf{x}^{\mathsf T}A\mathbf{x}=2x^2-2xy+y^2$.</li><li>완전제곱꼴: $2x^2-2xy+y^2=x^2+(x-y)^2$.</li><li>두 제곱의 합이므로 0 이상이고, 0이 되려면 $x=0$이고 $x=y$, 즉 $\mathbf{x}=\mathbf{0}$뿐이다.</li><li>$\mathbf{x}\ne\mathbf{0}$이면 항상 양수이므로 <b>양의 정부호</b>.</li></ol></div>
+<div class="q" id="a-9-24"><div class="hd"><span class="no">풀이 9-24</span><span class="tp">극대, 극소, 안장점</span><span class="st">★★★</span><a class="jump" href="#q-9-24">← 문제로</a></div><ol><li>$f_x=3x^2+y^2-3=0$, $f_y=2xy=0$.</li><li>$f_y=0$에서 $x=0$ 또는 $y=0$.</li></ol>
+<ul><li>$y=0$: $3x^2=3$, $x=\pm1$. 점 $(1,0)$, $(-1,0)$.</li><li>$x=0$: $y^2=3$, $y=\pm\sqrt3$. 점 $(0,\sqrt3)$, $(0,-\sqrt3)$.</li></ul>
+<ol><li>$f_{xx}=6x$, $f_{xy}=2y$, $f_{yy}=2x$. $H=\begin{bmatrix}6x&amp;2y\\2y&amp;2x\end{bmatrix}$.</li><li>판별:</li></ol>
+<ul><li>$(1,0)$: $H=\begin{bmatrix}6&amp;0\\0&amp;2\end{bmatrix}$, 고윳값 6, 2. 양의 정부호. <b>극소점</b>, $f=-2$.</li><li>$(-1,0)$: $H=\begin{bmatrix}-6&amp;0\\0&amp;-2\end{bmatrix}$. 음의 정부호. <b>극대점</b>, $f=2$.</li><li>$(0,\pm\sqrt3)$: $H=\begin{bmatrix}0&amp;\pm2\sqrt3\\\pm2\sqrt3&amp;0\end{bmatrix}$, $\det H=-12&lt;0$. <b>안장점</b>.</li></ul></div>
+<h2 id="a-c1">10 확률과 확률분포 정답과 풀이</h2>
+<div class="q" id="a-10-1"><div class="hd"><span class="no">풀이 10-1</span><span class="tp">확률</span><span class="st">★</span><a class="jump" href="#q-10-1">← 문제로</a></div><p>표본공간의 크기는 $6\times6=36$.</p>
+<p>(a) 합 7: $(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)$로 6가지. $\tfrac{6}{36}$.</p>
+<p>(b) 합 10: 3가지, 합 11: 2가지, 합 12: 1가지. 6가지. $\tfrac{6}{36}$.</p>
+<p><b>답</b> (a) $\dfrac16$, (b) $\dfrac16$.</p></div>
+<div class="q" id="a-10-2"><div class="hd"><span class="no">풀이 10-2</span><span class="tp">조건부 확률</span><span class="st">★★</span><a class="jump" href="#q-10-2">← 문제로</a></div><ol><li>조건 사건 $A$(합 10 이상): $(4,6),(5,5),(6,4),(5,6),(6,5),(6,6)$. 6가지.</li><li>그중 두 눈이 같은 경우 $A\cap B$: $(5,5),(6,6)$. 2가지.</li><li>$P(B\mid A)=\dfrac{P(A\cap B)}{P(A)}=\dfrac{2/36}{6/36}$.</li></ol>
+<p><b>답</b> $\dfrac13$.</p></div>
+<div class="q" id="a-10-3"><div class="hd"><span class="no">풀이 10-3</span><span class="tp">조건부 확률 (비복원 추출)</span><span class="st">★★</span><a class="jump" href="#q-10-3">← 문제로</a></div><p>(a) 첫 번째로 빨간 공을 꺼내면 빨간 공 2개, 파란 공 2개가 남는다. $P(R_2\mid R_1)=\tfrac24=\tfrac12$.</p>
+<p>(b) 곱셈정리 $P(R_1\cap R_2)=P(R_1)P(R_2\mid R_1)=\tfrac35\cdot\tfrac12$.</p>
+<p><b>답</b> (a) $\dfrac12$, (b) $\dfrac{3}{10}$.</p></div>
+<div class="q" id="a-10-4"><div class="hd"><span class="no">풀이 10-4</span><span class="tp">독립 판정</span><span class="st">★★</span><a class="jump" href="#q-10-4">← 문제로</a></div><p>(a) $P(A)=\tfrac13$, $P(B)=\tfrac12$. $A\cap B=\{2\}$, $P(A\cap B)=\tfrac16$. $P(A)P(B)=\tfrac16$로 같다. <b>독립</b>.</p>
+<p>(b) $P(C)=\tfrac12$, $P(D)=\tfrac12$. $C\cap D=\{4,6\}$, $P(C\cap D)=\tfrac13$. $P(C)P(D)=\tfrac14$로 다르다. <b>독립이 아니다</b>(종속).</p></div>
+<div class="q" id="a-10-5"><div class="hd"><span class="no">풀이 10-5</span><span class="tp">배타와 독립의 구분</span><span class="st">★★</span><a class="jump" href="#q-10-5">← 문제로</a></div><p>합의 공식 $P(A\cup B)=P(A)+P(B)-P(A\cap B)$.</p>
+<p>(a) 배타: $P(A\cap B)=0$. $P(A\cup B)=0.7$. $P(A\mid B)=\tfrac{0}{0.4}=0$.</p>
+<p>(b) 독립: $P(A\cap B)=0.3\times0.4=0.12$. $P(A\cup B)=0.3+0.4-0.12=0.58$. $P(A\mid B)=P(A)=0.3$.</p>
+<p><b>답</b> (a) 0.7, 0. (b) 0.12, 0.58, 0.3.</p>
+<p>배타일 때 $P(A\mid B)=0\ne P(A)$이므로 독립이 아니다.</p></div>
+<div class="q" id="a-10-6"><div class="hd"><span class="no">풀이 10-6</span><span class="tp">베이즈 정리 (질병 검사)</span><span class="st">★★★</span><a class="jump" href="#q-10-6">← 문제로</a></div><p>$D$: 환자, $+$: 양성.</p>
+<ol><li>사전확률 $P(D)=0.01$, $P(D^c)=0.99$.</li><li>우도 $P(+\mid D)=0.99$. 또 $P(+\mid D^c)=0.05$.</li><li>주변우도 $P(+)=0.99\times0.01+0.05\times0.99=0.0099+0.0495=0.0594$.</li><li>사후확률 $P(D\mid+)=\dfrac{0.99\times0.01}{0.0594}=\dfrac{0.0099}{0.0594}$.</li></ol>
+<p><b>답</b> $\dfrac16\approx16.7\%$.</p>
+<p>검사가 정확해 보여도 유병률이 낮으면 양성자 대부분은 건강한 사람이다.</p></div>
+<div class="q" id="a-10-7"><div class="hd"><span class="no">풀이 10-7</span><span class="tp">베이즈 정리 (불량품)</span><span class="st">★★</span><a class="jump" href="#q-10-7">← 문제로</a></div><ol><li>$P(A)=0.6$, $P(B)=0.4$, $P(\text{불량}\mid A)=0.02$, $P(\text{불량}\mid B)=0.05$.</li><li>$P(\text{불량})=0.6\times0.02+0.4\times0.05=0.012+0.020=0.032$.</li><li>$P(B\mid\text{불량})=\dfrac{0.4\times0.05}{0.032}=\dfrac{0.020}{0.032}$.</li></ol>
+<p><b>답</b> $0.625$.</p></div>
+<div class="q" id="a-10-8"><div class="hd"><span class="no">풀이 10-8</span><span class="tp">베이즈 정리 (스팸)</span><span class="st">★★</span><a class="jump" href="#q-10-8">← 문제로</a></div><ol><li>$P(S)=0.2$, $P(S^c)=0.8$, $P(W\mid S)=0.5$, $P(W\mid S^c)=0.05$.</li><li>$P(W)=0.2\times0.5+0.8\times0.05=0.10+0.04=0.14$.</li><li>$P(S\mid W)=\dfrac{0.10}{0.14}$.</li></ol>
+<p><b>답</b> $\dfrac57\approx0.714$.</p></div>
+<div class="q" id="a-10-9"><div class="hd"><span class="no">풀이 10-9</span><span class="tp">기댓값, 분산, 표준편차</span><span class="st">★</span><a class="jump" href="#q-10-9">← 문제로</a></div><ol><li>$E(X)=0(0.1)+1(0.3)+2(0.4)+3(0.2)=0.3+0.8+0.6=1.7$.</li><li>$E(X^2)=0+1(0.3)+4(0.4)+9(0.2)=0.3+1.6+1.8=3.7$.</li><li>$V(X)=3.7-1.7^2=3.7-2.89=0.81$.</li><li>$SD(X)=\sqrt{0.81}=0.9$.</li></ol>
+<p><b>답</b> $E(X)=1.7$, $V(X)=0.81$, $SD(X)=0.9$.</p></div>
+<div class="q" id="a-10-10"><div class="hd"><span class="no">풀이 10-10</span><span class="tp">미지수가 있는 확률분포</span><span class="st">★★</span><a class="jump" href="#q-10-10">← 문제로</a></div><ol><li>확률의 합이 1: $a+2a+3a+4a=10a=1$, $a=0.1$.</li><li>분포: $0.1,0.2,0.3,0.4$.</li><li>$E(X)=1(0.1)+2(0.2)+3(0.3)+4(0.4)=0.1+0.4+0.9+1.6=3$.</li><li>$E(X^2)=1(0.1)+4(0.2)+9(0.3)+16(0.4)=0.1+0.8+2.7+6.4=10$.</li><li>$V(X)=10-9=1$.</li></ol>
+<p><b>답</b> $a=0.1$, $E(X)=3$, $V(X)=1$.</p></div>
+<div class="q" id="a-10-11"><div class="hd"><span class="no">풀이 10-11</span><span class="tp">기댓값과 분산의 성질</span><span class="st">★★</span><a class="jump" href="#q-10-11">← 문제로</a></div><p>(a) $E(2X+1)=2\cdot3+1=7$. $V(2X+1)=2^2\cdot4=16$ (더한 상수는 분산에 영향이 없다). $SD=4$.</p>
+<p>(b) $E(X-Y)=3-2=1$. 독립이므로 $V(X-Y)=V(X)+(-1)^2V(Y)=4+9=13$.</p>
+<p><b>답</b> (a) 7, 16, 4. (b) 1, 13.</p>
+<p>차의 분산도 더한다. $4-9=-5$는 오답이다.</p></div>
+<div class="q" id="a-10-12"><div class="hd"><span class="no">풀이 10-12</span><span class="tp">이항분포의 확률</span><span class="st">★</span><a class="jump" href="#q-10-12">← 문제로</a></div><p>(a) ${}_5C_2\left(\tfrac12\right)^2\left(\tfrac12\right)^3=10\cdot\tfrac{1}{32}=\tfrac{5}{16}$.</p>
+<p>(b) 여사건: $P(X=0)=\left(\tfrac12\right)^5=\tfrac{1}{32}$. $P(X\ge1)=1-\tfrac{1}{32}$.</p>
+<p><b>답</b> (a) $\dfrac{5}{16}$, (b) $\dfrac{31}{32}$.</p></div>
+<div class="q" id="a-10-13"><div class="hd"><span class="no">풀이 10-13</span><span class="tp">이항분포의 평균과 분산</span><span class="st">★</span><a class="jump" href="#q-10-13">← 문제로</a></div><ol><li>매번 독립이고 성공 확률 $p=\tfrac16$, $n=180$. $X\sim B\left(180,\tfrac16\right)$.</li><li>$E(X)=np=30$.</li><li>$V(X)=npq=180\cdot\tfrac16\cdot\tfrac56=25$.</li><li>$SD(X)=5$.</li></ol>
+<p><b>답</b> $B\left(180,\tfrac16\right)$, 30, 25, 5.</p></div>
+<div class="q" id="a-10-14"><div class="hd"><span class="no">풀이 10-14</span><span class="tp">이항분포 종합</span><span class="st">★★</span><a class="jump" href="#q-10-14">← 문제로</a></div><ol><li>$P(X=1)={}_4C_1(0.3)^1(0.7)^3=4\times0.3\times0.343=0.4116$.</li><li>$E(X)=4\times0.3=1.2$.</li><li>$V(X)=4\times0.3\times0.7=0.84$.</li></ol>
+<p><b>답</b> 0.4116, 1.2, 0.84.</p></div>
+<div class="q" id="a-10-15"><div class="hd"><span class="no">풀이 10-15</span><span class="tp">푸아송분포</span><span class="st">★★</span><a class="jump" href="#q-10-15">← 문제로</a></div><p>$\lambda=2$, $P(X=k)=\dfrac{2^ke^{-2}}{k!}$.</p>
+<p>(a) $P(X=0)=e^{-2}\approx0.1353$.</p>
+<p>(b) $P(X=2)=\dfrac{4e^{-2}}{2}=2e^{-2}\approx0.2707$.</p>
+<p>(c) $P(X=1)=2e^{-2}\approx0.2707$. $P(X\le2)=5e^{-2}\approx0.6767$. $P(X\ge3)=1-0.6767$.</p>
+<p><b>답</b> (a) 0.1353, (b) 0.2707, (c) 0.3233.</p></div>
+<div class="q" id="a-10-16"><div class="hd"><span class="no">풀이 10-16</span><span class="tp">이항분포의 푸아송 근사</span><span class="st">★★</span><a class="jump" href="#q-10-16">← 문제로</a></div><ol><li>$X\sim B(1000,0.003)$. $n\ge1000$, $p\le0.01$이므로 정리 10-2를 쓸 수 있다.</li><li>$\lambda=np=3$. $X\approx P(3)$.</li><li>(a) $P(X=0)=e^{-3}\approx0.0498$.</li><li>(b) $P(X=2)=\dfrac{3^2e^{-3}}{2!}=4.5e^{-3}\approx0.2240$.</li></ol>
+<p><b>답</b> (a) 0.0498, (b) 0.2240.</p></div>
+<div class="q" id="a-10-17"><div class="hd"><span class="no">풀이 10-17</span><span class="tp">확률밀도함수</span><span class="st">★★★</span><a class="jump" href="#q-10-17">← 문제로</a></div><p>(a) 전체 적분이 1: $\int_0^2cx\,dx=c\left[\tfrac{x^2}{2}\right]_0^2=2c=1$, $c=\tfrac12$.</p>
+<p>(b) $\int_0^1\tfrac{x}{2}\,dx=\left[\tfrac{x^2}{4}\right]_0^1=\tfrac14$.</p>
+<p>(c) $E(X)=\int_0^2x\cdot\tfrac{x}{2}\,dx=\left[\tfrac{x^3}{6}\right]_0^2=\tfrac86=\tfrac43$.</p>
+<p>(d) $E(X^2)=\int_0^2x^2\cdot\tfrac{x}{2}\,dx=\left[\tfrac{x^4}{8}\right]_0^2=2$. $V(X)=2-\left(\tfrac43\right)^2=2-\tfrac{16}{9}$.</p>
+<p><b>답</b> (a) $\dfrac12$, (b) $\dfrac14$, (c) $\dfrac43$, (d) $\dfrac29$.</p></div>
+<div class="q" id="a-10-18"><div class="hd"><span class="no">풀이 10-18</span><span class="tp">정규분포의 성질</span><span class="st">★</span><a class="jump" href="#q-10-18">← 문제로</a></div><p>(a) $\mu=3$, $\sigma^2=4$, $\sigma=2$.</p>
+<p>(b) $f(\mu)=\dfrac{1}{\sqrt{2\pi}\,\sigma}=\dfrac{1}{2\sqrt{2\pi}}\approx0.199$.</p>
+<p>(c) $\mu\pm\sigma=1,\;5$.</p>
+<p>(d) 평균에 대해 대칭이므로 $0.5$.</p>
+<p><b>답</b> (a) 3, 4, 2. (b) $\dfrac{1}{2\sqrt{2\pi}}$. (c) $x=1,5$. (d) 0.5.</p>
+<p>$N(3,4)$의 4는 분산이다. 표준편차를 4로 쓰면 오답이다.</p></div>
+<div class="q" id="a-10-19"><div class="hd"><span class="no">풀이 10-19</span><span class="tp">표준화와 68–95–99 규칙</span><span class="st">★★</span><a class="jump" href="#q-10-19">← 문제로</a></div><p>$Z=\dfrac{X-70}{10}$로 표준화한다.</p>
+<p>(a) $-1\le Z\le1$. 68%.</p>
+<p>(b) $-2\le Z\le2$. 95%.</p>
+<p>(c) $Z\ge1$. 양쪽 꼬리 합이 $100-68=32\%$이고 대칭이므로 한쪽은 16%.</p>
+<p>(d) $Z\ge2$. $\dfrac{100-95}{2}=2.5\%$.</p>
+<p>(e) $-1\le Z\le2$. $P(-1\le Z\le0)=34\%$, $P(0\le Z\le2)=47.5\%$. 합 81.5%.</p>
+<p><b>답</b> (a) 68%, (b) 95%, (c) 16%, (d) 2.5%, (e) 81.5%.</p></div>
+<div class="q" id="a-10-20"><div class="hd"><span class="no">풀이 10-20</span><span class="tp">표준화</span><span class="st">★★</span><a class="jump" href="#q-10-20">← 문제로</a></div><ol><li>$z=\dfrac{130-100}{15}=2$.</li><li>$P(Z\le2)=1-P(Z\ge2)=100-2.5$.</li></ol>
+<p><b>답</b> $z=2$, $P(X\le130)=97.5\%$.</p></div>
+<div class="q" id="a-10-21"><div class="hd"><span class="no">풀이 10-21</span><span class="tp">이항분포의 정규근사</span><span class="st">★★</span><a class="jump" href="#q-10-21">← 문제로</a></div><ol><li>$X\sim B\left(400,\tfrac12\right)$. $np=200$, $np(1-p)=100$, $\sigma=10$.</li><li>정리 10-6에 의해 $X\approx N(200,10^2)$.</li><li>(a) $200\pm10=\mu\pm\sigma$. 68%.</li><li>(b) $220=\mu+2\sigma$. $P(Z\ge2)=2.5\%$.</li></ol>
+<p><b>답</b> (a) 68%, (b) 2.5%.</p></div>
+<div class="q" id="a-10-22"><div class="hd"><span class="no">풀이 10-22</span><span class="tp">중심극한정리</span><span class="st">★★★</span><a class="jump" href="#q-10-22">← 문제로</a></div><ol><li>중심극한정리: $\bar X\approx N\left(\mu,\dfrac{\sigma^2}{n}\right)$.</li><li>$\dfrac{\sigma^2}{n}=\dfrac{144}{36}=4$. 표본평균의 표준편차는 $\dfrac{\sigma}{\sqrt n}=\dfrac{12}{6}=2$.</li><li>(a) $\bar X\approx N(60,2^2)$.</li><li>(b) $60\pm2$는 $\pm1$ 표준편차. 68%.</li><li>(c) $64=60+2\cdot2$. $Z\ge2$. 2.5%.</li></ol>
+<p><b>답</b> (a) $N(60,4)$, (b) 68%, (c) 2.5%.</p>
+<p>표준편차로 12를 그대로 쓰면 오답이다. 표본평균은 개별 값보다 덜 흩어진다.</p></div>
+<h2 id="a-c2">11 상관분석과 회귀분석 정답과 풀이</h2>
+<div class="q" id="a-11-1"><div class="hd"><span class="no">풀이 11-1</span><span class="tp">결합확률분포와 공분산</span><span class="st">★★</span><a class="jump" href="#q-11-1">← 문제로</a></div><ol><li>주변확률: $P(X=1)=0.1+0.3=0.4$, $P(Y=1)=0.2+0.3=0.5$.</li><li>(a) $E(X)=0.4$. $X^2=X$이므로 $E(X^2)=0.4$. $V(X)=0.4-0.16=0.24$.</li><li>(b) $E(Y)=0.5$, $V(Y)=0.5-0.25=0.25$.</li><li>(c) $xy\ne0$인 칸은 $(1,1)$뿐. $E(XY)=1\cdot1\cdot0.3=0.3$.</li><li>(d) $\operatorname{Cov}=0.3-0.4\times0.5=0.1$.</li><li>(e) $\operatorname{Corr}=\dfrac{0.1}{\sqrt{0.24}\sqrt{0.25}}=\dfrac{0.1}{\sqrt{0.06}}\approx0.408$.</li><li>(f) $V(X+Y)=0.24+0.25+2(0.1)=0.69$.</li></ol>
+<p><b>답</b> (a) 0.4, 0.24 (b) 0.5, 0.25 (c) 0.3 (d) 0.1 (e) 약 0.408 (f) 0.69.</p></div>
+<div class="q" id="a-11-2"><div class="hd"><span class="no">풀이 11-2</span><span class="tp">공분산과 상관계수의 성질</span><span class="st">★★</span><a class="jump" href="#q-11-2">← 문제로</a></div><p>(a) $\operatorname{Cov}(aX+b,cY+d)=ac\operatorname{Cov}(X,Y)=3\cdot(-2)\cdot2=-12$.</p>
+<p>(b) $V(X+Y)=4+9+2\cdot2=17$.</p>
+<p>(c) $V(2X-Y)=2^2\cdot4+(-1)^2\cdot9+2\cdot2\cdot(-1)\cdot2=16+9-8=17$.</p>
+<p>(d) $\operatorname{Corr}=\dfrac{2}{2\cdot3}=\dfrac13$.</p>
+<p>(e) $ac=-6&lt;0$이므로 부호만 바뀐다. $-\dfrac13$.</p>
+<p><b>답</b> (a) $-12$ (b) 17 (c) 17 (d) $\tfrac13$ (e) $-\tfrac13$.</p></div>
+<div class="q" id="a-11-3"><div class="hd"><span class="no">풀이 11-3</span><span class="tp">결합확률함수와 상관계수</span><span class="st">★★★</span><a class="jump" href="#q-11-3">← 문제로</a></div><p>(a) 각 칸은 $\dfrac{x+2y}{27}$.</p>
+<div class="tw"><table><tr><th>$y$ \ $x$</th><th>0</th><th>1</th><th>2</th><th>$P(Y=y)$</th></tr><tr><td>0</td><td>0</td><td>1/27</td><td>2/27</td><td>3/27</td></tr><tr><td>1</td><td>2/27</td><td>3/27</td><td>4/27</td><td>9/27</td></tr><tr><td>2</td><td>4/27</td><td>5/27</td><td>6/27</td><td>15/27</td></tr><tr><td>$P(X=x)$</td><td>6/27</td><td>9/27</td><td>12/27</td><td>1</td></tr></table></div>
+<p>(b)</p>
+<ol><li>$E(X)=\dfrac{0\cdot6+1\cdot9+2\cdot12}{27}=\dfrac{33}{27}=\dfrac{11}{9}$. $E(X^2)=\dfrac{9+48}{27}=\dfrac{19}{9}$. $V(X)=\dfrac{19}{9}-\dfrac{121}{81}=\dfrac{50}{81}$.</li><li>$E(Y)=\dfrac{9+30}{27}=\dfrac{13}{9}$. $E(Y^2)=\dfrac{9+60}{27}=\dfrac{23}{9}$. $V(Y)=\dfrac{23}{9}-\dfrac{169}{81}=\dfrac{38}{81}$.</li><li>$E(XY)$: $(1,1)$: $1\cdot3$, $(2,1)$: $2\cdot4$, $(1,2)$: $2\cdot5$, $(2,2)$: $4\cdot6$. 합 $\dfrac{3+8+10+24}{27}=\dfrac{45}{27}=\dfrac53$.</li><li>$\operatorname{Cov}=\dfrac53-\dfrac{11}{9}\cdot\dfrac{13}{9}=\dfrac{135-143}{81}=-\dfrac{8}{81}$.</li><li>$\operatorname{Corr}=\dfrac{-8/81}{\sqrt{50\cdot38}/81}=\dfrac{-8}{\sqrt{1900}}=-\dfrac{4}{5\sqrt{19}}$.</li></ol>
+<p><b>답</b> $\operatorname{Cov}=-\dfrac{8}{81}$, $\operatorname{Corr}\approx-0.184$.</p></div>
+<div class="q" id="a-11-4"><div class="hd"><span class="no">풀이 11-4</span><span class="tp">상관계수 0과 독립</span><span class="st">★★★</span><a class="jump" href="#q-11-4">← 문제로</a></div><ol><li>$E(X)=\tfrac13(-1+0+1)=0$.</li><li>$E(XY)=E(X^3)=\tfrac13(-1+0+1)=0$.</li><li>$\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)=0-0=0$. 상관계수도 0.</li><li>독립 판정: $P(X=0,Y=0)=P(X=0)=\tfrac13$. 그런데 $P(X=0)P(Y=0)=\tfrac13\cdot\tfrac13=\tfrac19$. 다르다.</li></ol>
+<p><b>답</b> $\operatorname{Cov}=0$이지만 <b>독립이 아니다</b>. 상관계수는 선형 관계만 재므로 "독립이면 상관계수 0"의 역은 성립하지 않는다.</p></div>
+<div class="q" id="a-11-5"><div class="hd"><span class="no">풀이 11-5</span><span class="tp">데이터의 상관계수</span><span class="st">★★</span><a class="jump" href="#q-11-5">← 문제로</a></div><ol><li>$E(X)=2$, $E(X^2)=\tfrac{1+4+9}{3}=\tfrac{14}{3}$, $V(X)=\tfrac{14}{3}-4=\tfrac23$.</li><li>$E(Y)=2$, $E(Y^2)=\tfrac{1+9+4}{3}=\tfrac{14}{3}$, $V(Y)=\tfrac23$.</li><li>$E(XY)=\tfrac{1+6+6}{3}=\tfrac{13}{3}$.</li><li>$\operatorname{Cov}=\tfrac{13}{3}-4=\tfrac13$.</li><li>$\operatorname{Corr}=\dfrac{1/3}{\sqrt{2/3}\sqrt{2/3}}=\dfrac{1/3}{2/3}$.</li></ol>
+<p><b>답</b> $\dfrac12$.</p></div>
+<div class="q" id="a-11-6"><div class="hd"><span class="no">풀이 11-6</span><span class="tp">단순 선형회귀</span><span class="st">★★</span><a class="jump" href="#q-11-6">← 문제로</a></div><ol><li>$A=\begin{bmatrix}1&amp;1\\1&amp;2\\1&amp;3\\1&amp;4\end{bmatrix}$, $\mathbf{b}=\begin{bmatrix}1\\3\\2\\5\end{bmatrix}$.</li><li>합: $n=4$, $\sum x=10$, $\sum x^2=30$, $\sum y=11$, $\sum xy=1+6+6+20=33$.</li><li>$A^{\mathsf T}A=\begin{bmatrix}4&amp;10\\10&amp;30\end{bmatrix}$, $A^{\mathsf T}\mathbf{b}=\begin{bmatrix}11\\33\end{bmatrix}$.</li><li>$\det=120-100=20$. $(A^{\mathsf T}A)^{-1}=\dfrac{1}{20}\begin{bmatrix}30&amp;-10\\-10&amp;4\end{bmatrix}$.</li><li>$\hat{\boldsymbol\beta}=\dfrac{1}{20}\begin{bmatrix}30\cdot11-10\cdot33\\-10\cdot11+4\cdot33\end{bmatrix}=\dfrac{1}{20}\begin{bmatrix}0\\22\end{bmatrix}=\begin{bmatrix}0\\1.1\end{bmatrix}$.</li></ol>
+<p><b>답</b> $y=1.1x$ ($\beta_0=0$, $\beta_1=1.1$).</p></div>
+<div class="q" id="a-11-7"><div class="hd"><span class="no">풀이 11-7</span><span class="tp">회귀식, 예측, 잔차</span><span class="st">★★★</span><a class="jump" href="#q-11-7">← 문제로</a></div><p>(a)</p>
+<ol><li>$n=3$, $\sum x=3$, $\sum x^2=5$, $\sum y=12$, $\sum xy=0+3+14=17$.</li><li>$A^{\mathsf T}A=\begin{bmatrix}3&amp;3\\3&amp;5\end{bmatrix}$, $\det=6$, 역행렬 $\dfrac16\begin{bmatrix}5&amp;-3\\-3&amp;3\end{bmatrix}$.</li><li>$\hat{\boldsymbol\beta}=\dfrac16\begin{bmatrix}5\cdot12-3\cdot17\\-3\cdot12+3\cdot17\end{bmatrix}=\dfrac16\begin{bmatrix}9\\15\end{bmatrix}=\begin{bmatrix}1.5\\2.5\end{bmatrix}$.</li></ol>
+<p>회귀식 $y=1.5+2.5x$.</p>
+<p>(b) $1.5+2.5\cdot3=9$.</p>
+<p>(c) 예측값 $1.5,\;4,\;6.5$. 잔차 $(2-1.5,\;3-4,\;7-6.5)=(0.5,-1,0.5)$.</p>
+<ul><li>첫 열 $(1,1,1)$과 내적: $0.5-1+0.5=0$.</li><li>둘째 열 $(0,1,2)$과 내적: $0-1+1=0$.</li></ul>
+<p><b>답</b> (a) $y=1.5+2.5x$ (b) 9 (c) 두 내적이 모두 0이므로 $A^{\mathsf T}(\mathbf{b}-A\hat{\boldsymbol\beta})=\mathbf{0}$이 성립한다.</p></div>
+<div class="q" id="a-11-8"><div class="hd"><span class="no">풀이 11-8</span><span class="tp">정리 11-4의 증명</span><span class="st">★★★</span><a class="jump" href="#q-11-8">← 문제로</a></div><ol><li>데이터 $(x_i,y_i)$를 $y=\beta_0+\beta_1x$에 대입한 $n$개의 식은 행렬로 $A\boldsymbol\beta=\mathbf{b}$이다.</li><li>$\mathbf{b}$가 $\operatorname{Col}(A)$(열공간)에 속하지 않으면 이 식의 해는 없다. 그래서 $\lVert\mathbf{b}-A\boldsymbol\beta\rVert$를 최소로 하는 $\hat{\boldsymbol\beta}$를 최적의 근사해로 삼는다.</li><li>$A\boldsymbol\beta$는 $\operatorname{Col}(A)$의 벡터다. $\mathbf{b}$와 가장 가까운 $\operatorname{Col}(A)$의 벡터는 $\mathbf{b}$의 정사영이므로, 그때 $\mathbf{b}-A\hat{\boldsymbol\beta}$는 $\operatorname{Col}(A)$와 수직이다.</li><li>$A$의 모든 열과 수직이라는 조건은 $A^{\mathsf T}(\mathbf{b}-A\hat{\boldsymbol\beta})=\mathbf{0}$.</li><li>전개하면 $A^{\mathsf T}A\hat{\boldsymbol\beta}=A^{\mathsf T}\mathbf{b}$.</li><li>$A^{\mathsf T}A$가 가역이므로 양변에 역행렬을 곱해 $\hat{\boldsymbol\beta}=(A^{\mathsf T}A)^{-1}A^{\mathsf T}\mathbf{b}$.</li></ol></div>
+<div class="q" id="a-11-9"><div class="hd"><span class="no">풀이 11-9</span><span class="tp">다중 선형회귀</span><span class="st">★★★</span><a class="jump" href="#q-11-9">← 문제로</a></div><p>(a) $A=\begin{bmatrix}1&amp;1&amp;0\\1&amp;0&amp;1\\1&amp;1&amp;1\\1&amp;2&amp;1\end{bmatrix}$, $\mathbf{b}=\begin{bmatrix}2\\3\\6\\7\end{bmatrix}$.</p>
+<p>(b) 열끼리 내적한다.</p>
+<ul><li>$A^{\mathsf T}A=\begin{bmatrix}n&amp;\sum x&amp;\sum y\\\sum x&amp;\sum x^2&amp;\sum xy\\\sum y&amp;\sum xy&amp;\sum y^2\end{bmatrix}=\begin{bmatrix}4&amp;4&amp;3\\4&amp;6&amp;3\\3&amp;3&amp;3\end{bmatrix}$.</li><li>$A^{\mathsf T}\mathbf{b}=\begin{bmatrix}\sum z\\\sum xz\\\sum yz\end{bmatrix}=\begin{bmatrix}18\\2+0+6+14\\0+3+6+7\end{bmatrix}=\begin{bmatrix}18\\22\\16\end{bmatrix}$.</li></ul>
+<p>(c) $\hat{\boldsymbol\beta}=\left(0,2,\tfrac{10}{3}\right)$ 대입.</p>
+<ul><li>1행: $4\cdot0+4\cdot2+3\cdot\tfrac{10}{3}=8+10=18$.</li><li>2행: $0+6\cdot2+3\cdot\tfrac{10}{3}=12+10=22$.</li><li>3행: $0+3\cdot2+3\cdot\tfrac{10}{3}=6+10=16$.</li></ul>
+<p><b>답</b> 세 식이 모두 성립한다. 회귀식 $z=2x+\tfrac{10}{3}y$.</p></div>
+<div class="q" id="a-11-10"><div class="hd"><span class="no">풀이 11-10</span><span class="tp">개념 서술</span><span class="st">★★</span><a class="jump" href="#q-11-10">← 문제로</a></div><p>(a) 입력으로 주어지는 $x$가 독립변수, 예측 대상 $y$가 종속변수다. 독립변수가 1개($k=1$)면 단순 선형회귀, 2개 이상($k\ge2$)이면 다중 선형회귀다.</p>
+<p>(b)</p>
+<ol><li>$A=\begin{bmatrix}1&amp;2\\1&amp;2\\1&amp;2\end{bmatrix}$. 둘째 열이 첫 열의 2배라 두 열이 일차종속이다.</li><li>$A^{\mathsf T}A=\begin{bmatrix}3&amp;6\\6&amp;12\end{bmatrix}$, $\det=36-36=0$.</li><li>$A^{\mathsf T}A$가 가역이 아니므로 역행렬이 없다.</li></ol>
+<p><b>답</b> 모든 $x$ 값이 같아 $A^{\mathsf T}A$가 가역이 아니기 때문이다. 기하학적으로는 수직선 위의 점들이라 기울기를 정할 수 없다.</p></div>
+<h2 id="a-c3">12 머신러닝 기본 개념 정답과 풀이</h2>
+<div class="q" id="a-12-1"><div class="hd"><span class="no">풀이 12-1</span><span class="tp">학습의 종류 구분</span><span class="st">★</span><a class="jump" href="#q-12-1">← 문제로</a></div><ul><li>(a) <b>지도학습, 분류</b>. 레이블이 있고 출력이 범주다.</li><li>(b) <b>지도학습, 회귀</b>. 출력이 연속적인 값이다.</li><li>(c) <b>비지도학습, 군집화</b>. 레이블 없이 그룹을 찾는다.</li><li>(d) <b>비지도학습, 차원 축소(주성분분석)</b>.</li><li>(e) <b>강화학습</b>. 환경과 상호작용하며 보상을 최대화한다.</li></ul></div>
+<div class="q" id="a-12-2"><div class="hd"><span class="no">풀이 12-2</span><span class="tp">강화학습과 지도학습</span><span class="st">★★</span><a class="jump" href="#q-12-2">← 문제로</a></div><p>지도학습은 각 입력에 대한 정답 레이블이 주어지고 그 레이블과 예측의 차이를 줄이도록 학습한다. 강화학습에는 정답 레이블이 없다. 에이전트가 환경에서 행동하면 환경이 현재 상태와 보상을 돌려주고, 에이전트는 보상함수로 행동이 얼마나 좋은지를 측정하며 시행착오를 통해 보상을 최대화하는 행동을 학습한다. 대표적인 예는 게임과 자율주행 자동차다.</p></div>
+<div class="q" id="a-12-3"><div class="hd"><span class="no">풀이 12-3</span><span class="tp">과대적합과 과소적합 진단</span><span class="st">★★</span><a class="jump" href="#q-12-3">← 문제로</a></div><p>(a) <b>과대적합</b>. 훈련 데이터에서는 거의 완벽하지만 새 데이터에서 성능이 크게 떨어진다. 모델 용량이 커서 훈련 데이터의 잡음까지 학습했다.</p>
+<p>(b) <b>과소적합</b>. 훈련 데이터에서조차 성능이 낮다. 모델이 너무 단순해 데이터의 구조나 패턴을 받아들이지 못한다.</p>
+<p>판단 기준: 훈련 성능이 낮으면 과소적합, 훈련 성능은 높은데 테스트 성능과 차이가 크면 과대적합.</p></div>
+<div class="q" id="a-12-4"><div class="hd"><span class="no">풀이 12-4</span><span class="tp">데이터셋의 역할과 교차검증</span><span class="st">★★</span><a class="jump" href="#q-12-4">← 문제로</a></div><p>(a)</p>
+<ul><li>훈련 데이터셋: 모델을 훈련하고 최적화하는 데 쓴다.</li><li>검증 데이터셋: 훈련 데이터의 일부로 만들며, 테스트 전에 과대적합과 과소적합을 확인하고 모델을 선택하는 데 쓴다.</li><li>테스트 데이터셋: 훈련에 쓰지 않고, 훈련이 끝난 모델이 새 데이터에 잘 일반화되는지 평가하는 데 쓴다.</li></ul>
+<p>(b) 100개를 20개씩 5그룹으로 나눈다. $k-1=4$그룹으로 훈련하고 1그룹으로 평가한다.</p>
+<p><b>답</b> 80개로 훈련, 20개로 평가, 5번 반복(그룹마다 한 번씩 평가용이 된다).</p></div>
+<div class="q" id="a-12-5"><div class="hd"><span class="no">풀이 12-5</span><span class="tp">정확도</span><span class="st">★</span><a class="jump" href="#q-12-5">← 문제로</a></div><p>위치별 비교: 일치, 일치, 불일치, 일치, 불일치, 일치, 일치, 불일치.</p>
+<p>일치 5개, 전체 8개.</p>
+<p><b>답</b> $\dfrac58=0.625$.</p></div>
+<div class="q" id="a-12-6"><div class="hd"><span class="no">풀이 12-6</span><span class="tp">혼동행렬에서 지표 계산</span><span class="st">★★</span><a class="jump" href="#q-12-6">← 문제로</a></div><ol><li>정확도 $=\dfrac{40+30}{100}=0.7$.</li><li>정밀도 $=\dfrac{40}{40+20}=\dfrac23\approx0.667$.</li><li>재현율 $=\dfrac{40}{40+10}=0.8$.</li><li>$F1=2\times\dfrac{\frac23\times\frac45}{\frac23+\frac45}=2\times\dfrac{8/15}{22/15}=\dfrac{16}{22}$.</li></ol>
+<p><b>답</b> 정확도 0.7, 정밀도 0.667, 재현율 0.8, F1 $=\dfrac{8}{11}\approx0.727$.</p></div>
+<div class="q" id="a-12-7"><div class="hd"><span class="no">풀이 12-7</span><span class="tp">라벨에서 혼동행렬 만들기</span><span class="st">★★</span><a class="jump" href="#q-12-7">← 문제로</a></div><ol><li>쌍 $(y,\hat y)$ 분류: $(1,1)$ TP, $(1,0)$ FN, $(0,0)$ TN, $(1,1)$ TP, $(0,1)$ FP, $(0,0)$ TN, $(1,1)$ TP, $(0,0)$ TN.</li><li>$TP=3$, $FN=1$, $FP=1$, $TN=3$. 합 8.</li></ol>
+<div class="tw"><table><tr><th></th><th>예측 양성</th><th>예측 음성</th></tr><tr><td>실제 양성</td><td>3</td><td>1</td></tr><tr><td>실제 음성</td><td>1</td><td>3</td></tr></table></div>
+<ol><li>정확도 $=\tfrac68=0.75$. 정밀도 $=\tfrac34$. 재현율 $=\tfrac34$.</li><li>$F1=2\times\dfrac{0.75\times0.75}{1.5}=0.75$.</li></ol>
+<p><b>답</b> 네 지표 모두 0.75. 정밀도와 재현율이 같으면 F1도 그 값이다.</p></div>
+<div class="q" id="a-12-8"><div class="hd"><span class="no">풀이 12-8</span><span class="tp">정확도의 함정</span><span class="st">★★★</span><a class="jump" href="#q-12-8">← 문제로</a></div><ol><li>양성 예측이 없으므로 $TP=0$, $FP=0$. 환자 5명은 모두 FN, 건강한 95명은 모두 TN.</li><li>정확도 $=\dfrac{0+95}{100}=0.95$.</li><li>재현율 $=\dfrac{0}{0+5}=0$.</li><li>정밀도는 $\tfrac{0}{0}$으로 정의되지 않는다.</li></ol>
+<p><b>답</b> 정확도 95%, 재현율 0. 클래스가 불균형하면 다수 클래스만 찍어도 정확도가 높게 나온다. 환자를 한 명도 찾지 못하는 모델이므로 정밀도, 재현율, F1 점수를 함께 봐야 한다.</p></div>
+<div class="q" id="a-12-9"><div class="hd"><span class="no">풀이 12-9</span><span class="tp">회귀 성능 지표</span><span class="st">★★</span><a class="jump" href="#q-12-9">← 문제로</a></div><ol><li>오차 $y-\hat y$: $1,0,-1,-2$.</li><li>$MAE=\dfrac{1+0+1+2}{4}=1$.</li><li>$MSE=\dfrac{1+0+1+4}{4}=1.5$.</li><li>$RMSE=\sqrt{1.5}\approx1.225$.</li><li>$\bar y=6$. $SST=\dfrac{9+1+1+9}{4}=5$.</li><li>$R^2=1-\dfrac{1.5}{5}=0.7$.</li></ol>
+<p><b>답</b> MAE 1, MSE 1.5, RMSE 약 1.225, $R^2=0.7$.</p></div>
+<div class="q" id="a-12-10"><div class="hd"><span class="no">풀이 12-10</span><span class="tp">전처리</span><span class="st">★★</span><a class="jump" href="#q-12-10">← 문제로</a></div><p>(a) $\dfrac{x-\min}{\max-\min}=\dfrac{x-2}{8}$.</p>
+<p><b>답</b> $[0,\;0.25,\;0.5,\;1]$.</p>
+<p>(b)</p>
+<ol><li>평균 $\mu=5$.</li><li>분산 $\dfrac{9+1+1+9}{4}=5$, 표준편차 $\sqrt5\approx2.236$.</li><li>$z=\dfrac{x-5}{\sqrt5}$.</li></ol>
+<p><b>답</b> $[-1.342,\;-0.447,\;0.447,\;1.342]$. 10장의 표준화 $Z=\dfrac{X-\mu}{\sigma}$와 같은 식이다.</p></div>
+<div class="q" id="a-12-11"><div class="hd"><span class="no">풀이 12-11</span><span class="tp">k-최근접 이웃</span><span class="st">★★</span><a class="jump" href="#q-12-11">← 문제로</a></div><ol><li>거리의 제곱(크기 비교에는 제곱으로 충분하다).</li></ol>
+<ul><li>A $(3,4)$: $0+1=1$</li><li>A $(0,3)$: $9+0=9$</li><li>A $(1,0)$: $4+9=13$</li><li>B $(4,4)$: $1+1=2$</li><li>B $(5,3)$: $4+0=4$</li><li>B $(4,6)$: $1+9=10$</li></ul>
+<ol><li>가까운 순서: A(1), B(2), B(4), A(9), B(10), A(13).</li><li>$k=1$: A 1개. $k=3$: A 1개, B 2개. $k=5$: A 2개, B 3개.</li></ol>
+<p><b>답</b> $k=1$이면 A, $k=3$이면 B, $k=5$이면 B. $k$에 따라 결과가 달라지므로 적절한 $k$를 골라야 한다.</p></div>
+<div class="q" id="a-12-12"><div class="hd"><span class="no">풀이 12-12</span><span class="tp">정보 이득</span><span class="st">★★★</span><a class="jump" href="#q-12-12">← 문제로</a></div><p>(a)</p>
+<ol><li>부모 $p=(0.5,0.5)$: $I_G=1-0.25-0.25=0.5$, $I_H=1$.</li><li>자식 $p=(0.75,0.25)$(둘이 대칭): $I_G=1-0.5625-0.0625=0.375$. $I_H=-0.75(-0.415)-0.25(-2)=0.311+0.5=0.811$.</li><li>가중치는 각각 $\tfrac{40}{80}=0.5$.</li><li>$IG_G=0.5-0.375=0.125$. $IG_H=1-0.811=0.189$.</li></ol>
+<p><b>답</b> 지니 0.125, 엔트로피 약 0.19.</p>
+<p>(b)</p>
+<ol><li>부모 $p=(0.75,0.25)$: $I_G=0.375$.</li><li>왼쪽 $(20,0)$: $I_G=1-1^2-0^2=0$ (완전히 순수). 오른쪽 $(10,10)$: $I_G=0.5$.</li><li>가중치 $\tfrac{20}{40}$, $\tfrac{20}{40}$. 가중 평균 $0.5\cdot0+0.5\cdot0.5=0.25$.</li><li>$IG_G=0.375-0.25$.</li></ol>
+<p><b>답</b> 0.125.</p></div>
+<div class="q" id="a-12-13"><div class="hd"><span class="no">풀이 12-13</span><span class="tp">k-평균 군집화</span><span class="st">★★★</span><a class="jump" href="#q-12-13">← 문제로</a></div><ol><li>1회 할당: 각 점을 가까운 중심점에. 1, 2는 $\mu_1$(2는 거리 1과 2). 3은 $\mu_2$(거리 2와 1). 8, 9, 10은 $\mu_2$.</li><li>1회 갱신: $\mu_1=\dfrac{1+2}{2}=1.5$, $\mu_2=\dfrac{3+8+9+10}{4}=7.5$.</li><li>2회 할당: 3은 $\mu_1$(거리 1.5와 4.5). 군집 $\{1,2,3\}$, $\{8,9,10\}$.</li><li>2회 갱신: $\mu_1=2$, $\mu_2=9$.</li><li>3회 할당: 변화 없음. 종료.</li><li>$SSE=(1+0+1)+(1+0+1)=4$.</li></ol>
+<p><b>답</b> 군집 $\{1,2,3\}$(중심 2), $\{8,9,10\}$(중심 9), SSE 4.</p></div>
+<div class="q" id="a-12-14"><div class="hd"><span class="no">풀이 12-14</span><span class="tp">주성분분석</span><span class="st">★★★</span><a class="jump" href="#q-12-14">← 문제로</a></div><p>(a)</p>
+<ol><li>$\det(\Sigma-\lambda I)=(2-\lambda)^2-1=0$, $\lambda=3,1$.</li><li>$\lambda=3$: $(\Sigma-3I)\mathbf{v}=\mathbf{0}$에서 $-v_1+v_2=0$. 단위 고유벡터 $\tfrac{1}{\sqrt2}(1,1)$.</li><li>$\lambda=1$: $v_1+v_2=0$. 단위 고유벡터 $\tfrac{1}{\sqrt2}(1,-1)$.</li></ol>
+<p>(b) 고윳값을 내림차순으로 정렬하면 3, 1. 가장 큰 고윳값 3의 고유벡터 1개를 고른다.</p>
+<p>$W=\begin{bmatrix}\tfrac{1}{\sqrt2}&amp;\tfrac{1}{\sqrt2}\end{bmatrix}$.</p>
+<p>(c) $W\mathbf{x}=\tfrac{1}{\sqrt2}\cdot2+\tfrac{1}{\sqrt2}\cdot0=\sqrt2$.</p>
+<p><b>답</b> (a) $\lambda=3$, $\tfrac{1}{\sqrt2}(1,1)$과 $\lambda=1$, $\tfrac{1}{\sqrt2}(1,-1)$. (b) $W=\tfrac{1}{\sqrt2}\begin{bmatrix}1&amp;1\end{bmatrix}$. (c) $\sqrt2$.</p>
+<p>두 고유벡터는 내적이 0이라 직교한다. 첫 주성분이 전체 분산 $3+1=4$ 중 3을 설명한다.</p></div>
+<div class="q" id="a-12-15"><div class="hd"><span class="no">풀이 12-15</span><span class="tp">경사 하강법으로 회귀 학습</span><span class="st">★★★</span><a class="jump" href="#q-12-15">← 문제로</a></div><ol><li>$\dfrac{dJ}{dw}=\dfrac1N\sum(wx_i-y_i)x_i$ (제곱을 미분해 나온 2가 $\tfrac12$과 약분된다).</li><li>$w=0$: $\dfrac{dJ}{dw}=\dfrac{(0-2)\cdot1+(0-4)\cdot2}{2}=\dfrac{-10}{2}=-5$.</li><li>1회: $w=0-0.1\times(-5)=0.5$.</li><li>$w=0.5$: $\dfrac{dJ}{dw}=\dfrac{(0.5-2)\cdot1+(1-4)\cdot2}{2}=\dfrac{-7.5}{2}=-3.75$.</li><li>2회: $w=0.5-0.1\times(-3.75)=0.875$.</li></ol>
+<p><b>답</b> $w:0\to0.5\to0.875$. 데이터가 정확히 $y=2x$ 위에 있으므로 반복하면 $w=2$에 가까워진다. 9장의 경사 하강법이 12장의 회귀 학습에 그대로 쓰인다.</p></div>
+<div class="q" id="a-12-16"><div class="hd"><span class="no">풀이 12-16</span><span class="tp">알고리즘 개념 서술</span><span class="st">★★</span><a class="jump" href="#q-12-16">← 문제로</a></div><p>(a) 학습 단계에서 훈련 데이터의 특징을 찾지 않고 데이터를 메모리에 저장하기만 하기 때문이다. 계산은 새 샘플을 분류할 때 한다.</p>
+<p>(b) 앙상블은 여러 분류기를 만들고 그 예측을 결합해 더 정확한 예측을 얻는 기법이다. 랜덤 포레스트는 의사결정트리를 여러 개 만들어 결합한 앙상블이다.</p>
+<p>(c) 특성 선택은 원본 특성 중 일부를 골라 그대로 쓰므로 원본 특성이 유지된다. 특성 추출은 원본 데이터를 새로운 특성 공간으로 변환하거나 투영한다. 주성분분석은 특성 추출이다.</p>
+<p>(d) 차수가 낮으면 모델이 단순해 과소적합이, 차수가 높으면 잡음까지 따라가 과대적합이 일어날 확률이 높다.</p></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});</script>
+</body></html>
