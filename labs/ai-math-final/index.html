@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>인공지능 수학 기말 개념 정리</title>
-<meta name="claude:search" content="인공지능 수학 기말고사 범위인 편미분과 경사 하강법, 확률과 확률분포, 상관분석과 회귀분석, 머신러닝 기본 개념을 정리한 학습 페이지다. 단원별로 공식, 공식을 쓰는 절차, 단계별 예제 풀이, 자주 하는 실수를 읽는다. 위쪽 목차로 단원을 오가며 읽는 한 단 구성의 노트 형식이다.">
+<meta name="claude:search" content="인공지능 수학 기말고사 범위인 편미분과 경사 하강법, 확률과 확률분포, 상관분석과 회귀분석, 머신러닝 기본 개념을 정리한 학습 페이지다. 단원별로 공식, 공식을 쓰는 절차, 단계별 예제 풀이, 자주 하는 실수를 읽는다. 맨 앞에 기호 읽는 법 표가 있고 개념마다 수학을 처음 보는 사람을 위한 쉬운 설명 상자가 있다. 위쪽 목차로 단원을 오가며 읽는 한 단 구성의 노트 형식이다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -49,6 +49,8 @@ th{background:var(--accent-soft);font-weight:600}
 .co.warn{border-color:var(--warn);background:var(--warn-soft)} .co.warn>b:first-child{color:var(--warn)}
 .ex{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.8rem 1.1rem;margin:1.1rem 0}
 .ex>.t{font-weight:700;color:var(--how);margin-bottom:.3rem}
+.easy{background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:.8rem 1.1rem;margin:1.1rem 0}
+.easy>.t{font-weight:700;color:var(--accent);margin-bottom:.3rem}
 .q{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.8rem 1.1rem;margin:1rem 0}
 .q .hd{display:flex;gap:.6rem;flex-wrap:wrap;align-items:baseline;margin-bottom:.2rem}
 .q .no{font-family:var(--display);font-weight:700;font-size:1.1rem;color:var(--accent)}
@@ -60,11 +62,25 @@ a{color:var(--accent)}
 .final{color:var(--accent);font-weight:700}
 @media print{nav.bar{display:none}.part{break-before:page}.q,.ex{break-inside:avoid}}
 </style></head><body>
-<nav class="bar" aria-label="목차"><b>개념 정리</b><a href="#s1">9장</a><a href="#s11">10장</a><a href="#s20">11장</a><a href="#s25">12장</a><a href="workbook.html">문제집 →</a></nav>
-<main><header class="top"><h1>인공지능 수학 기말 개념 정리</h1><p>9장 편미분과 경사 하강법 · 10장 확률과 확률분포 · 11장 상관분석과 회귀분석 · 12장 머신러닝 기본 개념. 하부 개념마다 왜 중요한지, 공식, 쓰는 절차, 단계별 풀이 순서로 정리했다. 문제 연습은 <a href="workbook.html">문제집</a>에서 한다.</p></header>
-<h2 id="s1">9장 편미분과 경사 하강법</h2>
+<nav class="bar" aria-label="목차"><b>개념 정리</b><a href="#s1">0장</a><a href="#s5">9장</a><a href="#s15">10장</a><a href="#s24">11장</a><a href="#s29">12장</a><a href="workbook.html">문제집 →</a></nav>
+<main><header class="top"><h1>인공지능 수학 기말 개념 정리</h1><p>9장 편미분과 경사 하강법 · 10장 확률과 확률분포 · 11장 상관분석과 회귀분석 · 12장 머신러닝 기본 개념. 처음이면 0장 기호 읽는 법부터 읽는다. 하부 개념마다 쉽게 말하면, 왜 중요한지, 공식, 쓰는 절차, 단계별 풀이 순서로 정리했다. 문제 연습은 <a href="workbook.html">문제집</a>에서 한다.</p></header>
+<h2 id="s1">0장 기호 읽는 법</h2>
+<div class="co"><b>왜 중요한가</b>공식이 어려워 보이는 이유의 대부분은 처음 보는 글자 때문이다. 글자마다 읽는 법과 뜻을 먼저 알면 공식은 "한 줄짜리 문장"으로 읽힌다. 아래 표를 한 번 읽고, 뒤에서 모르는 기호가 나오면 여기로 돌아온다. 각 단원의 「쉽게 말하면」 상자는 수학을 처음 보는 사람 기준으로 썼다.</div>
+<h3 id="s2">0-① 어디에나 나오는 기호</h3>
+<div class="tw"><table><tr><th>기호</th><th>읽는 법</th><th>뜻</th></tr><tr><td>$f(x,y)$</td><td>에프 엑스 와이</td><td>숫자 $x$와 $y$를 넣으면 숫자 하나가 나오는 기계(함수). $f(2,3)$은 "2와 3을 넣었을 때 나온 값"</td></tr><tr><td>$\mathbb{R}$</td><td>실수 전체</td><td>수직선 위의 모든 수. $\mathbb{R}^2$는 숫자 2개 묶음 전체(평면), $\mathbb{R}^n$은 숫자 $n$개 묶음 전체</td></tr><tr><td>$\in$</td><td>속한다</td><td>$x\in D$는 "$x$는 모임 $D$ 안에 있다"</td></tr><tr><td>$\subset$</td><td>부분집합</td><td>$D\subset\mathbb{R}^2$는 "$D$는 평면의 일부"</td></tr><tr><td>$f:D\to\mathbb{R}$</td><td>에프는 디에서 알로</td><td>"$D$에 있는 것을 넣으면 실수가 나온다"</td></tr><tr><td>$\mathbf{x}$ (굵은 글씨)</td><td>벡터 엑스</td><td>숫자 여러 개를 한 묶음으로 쓴 것. $\mathbf{x}=(x_1,x_2)$</td></tr><tr><td>$x_1,x_2,x_i$</td><td>엑스 일, 엑스 이, 엑스 아이</td><td>아래 작은 숫자는 번호표다. 곱하기나 제곱이 아니다</td></tr><tr><td>$x^2$</td><td>엑스 제곱</td><td>위 작은 숫자는 "몇 번 곱하나". $x^2=x\times x$</td></tr><tr><td>$\sqrt{x}$</td><td>루트 엑스</td><td>제곱하면 $x$가 되는 수. $\sqrt9=3$</td></tr><tr><td>$\lvert x\rvert$</td><td>절댓값</td><td>부호를 뗀 크기. $\lvert-3\rvert=3$</td></tr><tr><td>$\lVert\mathbf{x}\rVert$</td><td>노름, 크기</td><td>화살표의 길이. $\lVert(3,4)\rVert=\sqrt{3^2+4^2}=5$ (피타고라스)</td></tr><tr><td>$\sum$</td><td>시그마(합)</td><td>"전부 더해라". $\sum x_i$는 $x_1+x_2+\dots$</td></tr><tr><td>$\approx$</td><td>약</td><td>거의 같다. $\sqrt2\approx1.414$</td></tr><tr><td>$\Rightarrow$, $\iff$</td><td>이면, 같은 말이다</td><td>$A\Rightarrow B$는 "$A$이면 $B$", $A\iff B$는 "$A$와 $B$는 같은 뜻"</td></tr><tr><td>$e$</td><td>이</td><td>약 2.718인 그냥 숫자. 원주율 $\pi\approx3.14$처럼 이름이 붙은 수</td></tr><tr><td>$\ln x$, $\log_2x$</td><td>엘엔, 로그</td><td>"밑을 몇 번 곱해야 $x$가 되나". $\log_28=3$ ($2\times2\times2=8$). $\ln$은 밑이 $e$</td></tr></table></div>
+<h3 id="s3">0-② 9장(미분)에 나오는 기호</h3>
+<div class="tw"><table><tr><th>기호</th><th>읽는 법</th><th>뜻</th></tr><tr><td>$\lim_{x\to a}$</td><td>리밋, 극한</td><td>"$x$가 $a$에 아주 가까이 갈 때 어떤 값에 가까워지나"</td></tr><tr><td>$\epsilon$, $\delta$</td><td>엡실론, 델타</td><td>둘 다 "아주 작은 양수"를 부르는 이름</td></tr><tr><td>$\dfrac{dz}{dt}$</td><td>디제트 디티</td><td>"$t$가 아주 조금 변할 때 $z$가 얼마나 변하나". 분수처럼 생겼지만 한 덩어리 기호다</td></tr><tr><td>$\dfrac{\partial f}{\partial x}$, $f_x$</td><td>라운드 에프 라운드 엑스</td><td>편미분. "다른 글자는 가만히 두고 $x$만 조금 움직였을 때 $f$가 변하는 빠르기"</td></tr><tr><td>$f_{xx}$, $f_{xy}$</td><td>에프 엑스엑스</td><td>두 번 미분한 것. $f_{xy}$는 $x$로 한 번, $y$로 한 번</td></tr><tr><td>$\nabla f$</td><td>나블라 에프, 그래디언트</td><td>편미분들을 한 줄로 묶은 화살표. 가장 가파른 오르막 방향</td></tr><tr><td>$\mathbf{a}\cdot\mathbf{b}$</td><td>내적</td><td>같은 자리끼리 곱해서 더하기. $(1,2)\cdot(3,4)=1\times3+2\times4=11$</td></tr><tr><td>$D_{\mathbf{u}}f$</td><td>방향도함수</td><td>$\mathbf{u}$ 방향으로 한 걸음 갈 때의 기울기</td></tr><tr><td>$\lambda$</td><td>람다</td><td>미지수 이름. 라그랑주에서는 "몇 배", 행렬에서는 "고윳값", 푸아송에서는 "평균 횟수"</td></tr><tr><td>$\eta$</td><td>에타</td><td>학습률. 한 번에 움직이는 보폭</td></tr><tr><td>$\mathbf{x}^*$</td><td>엑스 스타</td><td>별표는 "우리가 찾는 정답 점"이라는 표시</td></tr><tr><td>$A^{\mathsf T}$</td><td>에이 트랜스포즈(전치)</td><td>표의 행과 열을 뒤집은 것</td></tr><tr><td>$A^{-1}$</td><td>에이 인버스(역행렬)</td><td>숫자의 나눗셈 역할을 하는 행렬. $A^{-1}A$는 "1" 역할의 행렬</td></tr><tr><td>$\det A$</td><td>디터미넌트(행렬식)</td><td>$\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}$이면 $ad-bc$</td></tr><tr><td>$\sigma(x)$</td><td>시그모이드</td><td>$\dfrac{1}{1+e^{-x}}$. 어떤 수든 0과 1 사이로 눌러 주는 함수. 확률의 $\sigma$(표준편차)와 글자만 같다</td></tr></table></div>
+<h3 id="s4">0-③ 10, 11장(확률과 통계)에 나오는 기호</h3>
+<div class="tw"><table><tr><th>기호</th><th>읽는 법</th><th>뜻</th></tr><tr><td>$P(A)$</td><td>피 에이</td><td>사건 $A$가 일어날 확률. 0과 1 사이</td></tr><tr><td>$A\cap B$</td><td>에이 교집합 비</td><td>$A$ 그리고 $B$ (둘 다 일어남)</td></tr><tr><td>$A\cup B$</td><td>에이 합집합 비</td><td>$A$ 또는 $B$ (적어도 하나)</td></tr><tr><td>$A^c$</td><td>에이 여사건</td><td>$A$가 아닌 경우</td></tr><tr><td>$P(B\mid A)$</td><td>피 비 바 에이</td><td>"$A$가 일어난 것을 이미 알 때" $B$의 확률. 세로줄 뒤가 조건</td></tr><tr><td>$X$, $x$</td><td>대문자, 소문자 엑스</td><td>대문자 $X$는 "아직 모르는 결과의 이름", 소문자 $x$는 실제로 나온 값</td></tr><tr><td>$E(X)$, $\mu$</td><td>이 엑스, 뮤</td><td>기댓값(평균). 아주 많이 반복했을 때의 평균값</td></tr><tr><td>$V(X)$, $\sigma^2$</td><td>브이 엑스, 시그마 제곱</td><td>분산. 평균에서 얼마나 흩어져 있나</td></tr><tr><td>$SD(X)$, $\sigma$</td><td>시그마</td><td>표준편차. 분산에 루트를 씌운 것</td></tr><tr><td>${}_nC_x$</td><td>엔 씨 엑스</td><td>$n$개 중 $x$개를 고르는 방법의 수. ${}_5C_2=\dfrac{5\times4}{2\times1}=10$</td></tr><tr><td>$k!$</td><td>케이 팩토리얼</td><td>$k\times(k-1)\times\dots\times1$. $3!=6$, $0!=1$</td></tr><tr><td>$X\sim B(n,p)$</td><td>엑스는 비 엔 피를 따른다</td><td>물결은 "이 분포 모양을 가진다"는 뜻</td></tr><tr><td>$\int_a^bf(x)\,dx$</td><td>인티그럴(적분)</td><td>$a$부터 $b$까지 그래프 아래의 넓이</td></tr><tr><td>$\Phi(x)$</td><td>파이</td><td>누적확률. "$x$ 이하일 확률"</td></tr><tr><td>$\bar X$</td><td>엑스 바</td><td>뽑은 표본들의 평균</td></tr><tr><td>$\operatorname{Cov}$, $\operatorname{Corr}$, $\rho$</td><td>공분산, 상관계수, 로</td><td>두 변수가 같이 움직이는 정도</td></tr><tr><td>$\beta_0,\beta_1$</td><td>베타 영, 베타 일</td><td>직선 $y=\beta_0+\beta_1x$의 시작 높이와 기울기</td></tr><tr><td>$\hat y$, $\hat\beta$</td><td>와이 햇</td><td>모자는 "계산으로 추정한 값". $\hat y$는 예측값</td></tr><tr><td>$\bar y$</td><td>와이 바</td><td>$y$들의 평균</td></tr><tr><td>$\perp$</td><td>수직</td><td>두 화살표가 직각</td></tr></table></div>
+<h2 id="s5">9장 편미분과 경사 하강법</h2>
+<div class="easy"><div class="t">쉽게 말하면: 9장 전체 그림</div><p>안개가 짙은 산에서 가장 낮은 골짜기를 찾아 내려간다고 하자. 멀리는 안 보이고 발밑의 기울기만 느낄 수 있다.</p>
+<ul><li>땅의 높이를 알려 주는 것이 <b>함수</b>다.</li><li>동쪽으로 한 걸음, 북쪽으로 한 걸음 디뎠을 때 각각 얼마나 높아지는지가 <b>편미분</b>이다.</li><li>두 기울기를 합쳐 "가장 가파른 오르막"을 가리키는 화살표가 <b>그래디언트</b>다.</li><li>그 화살표의 반대쪽으로 조금씩 걷는 것이 <b>경사 하강법</b>이다.</li><li>도착한 곳이 진짜 골짜기 바닥인지 확인하는 도구가 <b>헤시안</b>이다.</li></ul>
+<p>인공지능이 "학습한다"는 말은 틀린 정도(오차)를 높이로 생각하고 이 산을 내려간다는 뜻이다.</p></div>
 <div class="co"><b>왜 중요한가</b>머신러닝의 학습은 "오차(비용함수)를 가장 빨리 줄이는 방향으로 가중치를 조금씩 옮기는 일"이다. 그 방향을 알려 주는 것이 그래디언트이고, 그래디언트를 만드는 재료가 편미분이다. 9장은 12장의 선형회귀 학습까지 이어지는 계산 도구 전체다.</div>
-<h3 id="s2">9.1-① 다변수함수, 정의역과 치역, 그래프, 레벨집합</h3>
+<h3 id="s6">9.1-① 다변수함수, 정의역과 치역, 그래프, 레벨집합</h3>
+<div class="easy"><div class="t">쉽게 말하면</div><p><b>함수</b>는 숫자를 넣으면 숫자가 나오는 기계다. 직사각형 넓이 기계 $f(x,y)=x\times y$에 가로 2, 세로 3을 넣으면 6이 나온다. 넣는 숫자가 여러 개라서 "다변수(변수가 여러 개)" 함수라고 부른다.</p>
+<ul><li><b>정의역</b>: 기계에 넣어도 되는 숫자들. $\sqrt{\;}$ 안에는 음수를 넣을 수 없고, 분모에는 0을 넣을 수 없고, $\ln$ 안에는 0이나 음수를 넣을 수 없다. 이 세 가지 금지 규칙으로 정의역을 정한다.</li><li><b>치역</b>: 기계에서 실제로 나올 수 있는 숫자들.</li><li><b>그래프</b>: 땅 위의 위치 $(x,y)$마다 기계가 준 값을 높이로 세운 것. 그래서 산이나 그릇 모양의 곡면이 된다.</li><li><b>레벨집합</b>: 높이가 같은 점들을 이은 선. 지도의 등고선과 똑같다. $f(x,y)=k$는 "높이가 $k$인 곳은 어디인가"라는 질문이다.</li></ul>
+<p>작은 예: $f(x,y)=x^2+y^2$에서 높이 4인 곳은 $x^2+y^2=4$, 즉 반지름 2인 원이다.</p></div>
 <div class="co"><b>왜 중요한가</b>뒤의 모든 계산은 "입력이 여러 개, 출력은 실수 하나"인 함수 위에서 한다. 정의역 문제는 단독 소문제로 나오기 쉽다.</div>
 <div class="tw"><table><tr><th>용어</th><th>뜻</th></tr><tr><td>다변수함수</td><td>$f:D\to\mathbb{R}$, $D\subset\mathbb{R}^n$. 입력 $\mathbf{x}=(x_1,\dots,x_n)$, 출력 $z=f(\mathbf{x})$</td></tr><tr><td>정의역</td><td>함수에 넣을 수 있는 입력 전체 $D$</td></tr><tr><td>치역</td><td>실제로 나오는 함숫값 전체</td></tr><tr><td>그래프</td><td>$\{(\mathbf{x},f(\mathbf{x})):\mathbf{x}\in D\}\subset\mathbb{R}^{n+1}$</td></tr><tr><td>레벨집합</td><td>상수 $k$에 대해 $f(\mathbf{x})=k$인 $\mathbf{x}$의 집합</td></tr></table></div>
 <div class="co how"><b>공식 쓰는 법</b>정의역은 식이 실수로 계산되기 위한 조건을 모은다. 제곱근 안은 0 이상, 분모는 0이 아님, 로그 안은 양수. 치역은 정의역 위에서 식이 가질 수 있는 최솟값과 최댓값을 찾고 그 사이 값이 모두 나오는지 확인한다.</div>
@@ -77,7 +93,9 @@ a{color:var(--accent)}
 <ol><li>$f=k$로 놓고 양변을 제곱한다. $25-x^2-y^2=k^2 \iff x^2+y^2=25-k^2$.</li><li>$k$를 대입한다. $k=1$: 반지름 $\sqrt{24}$, $k=2$: $\sqrt{21}$, $k=3$: $4$, $k=4$: $3$인 원.</li><li>$k=5$: $x^2+y^2=0$이므로 원점 한 점.</li></ol>
 <p>레벨집합은 지도 등고선과 같다. $k$가 커질수록 원이 작아지므로 그래프는 위로 갈수록 좁아지는 반구다.</p></div>
 <div class="co warn"><b>실수 주의</b>그래프는 입력보다 좌표가 하나 많은 공간에 있다. 변수 2개인 함수의 그래프는 3차원 곡면, 레벨집합은 2차원 평면 위의 곡선이다. 둘을 섞지 않는다.</div>
-<h3 id="s3">9.1-② 극한과 연속</h3>
+<h3 id="s7">9.1-② 극한과 연속</h3>
+<div class="easy"><div class="t">쉽게 말하면</div><p><b>극한</b>은 "그 점에 도착했을 때의 값"이 아니라 "그 점에 한없이 가까이 갈 때 다가가는 값"이다. $\lim_{x\to2}x^2=4$는 "$x$가 2에 가까워지면 $x^2$은 4에 가까워진다"로 읽는다.</p>
+<ul><li>$\epsilon$-$\delta$ 정의는 내기 게임이다. 상대가 "함숫값이 $L$에서 $\epsilon$ 이내가 되게 해 봐"라고 아무리 작은 $\epsilon$을 불러도, 내가 "입력을 $\delta$ 이내로 가까이 가져가면 된다"고 답할 수 있으면 극한이 $L$이다.</li><li>변수가 하나일 때는 왼쪽과 오른쪽 두 길만 있다. 변수가 둘이면 사방에서 다가올 수 있다. <b>어느 길로 가도 같은 값</b>이어야 극한이 있다. 길마다 값이 다르면 극한이 없다.</li><li><b>연속</b>은 구멍이나 절벽이 없다는 뜻이다. "다가가는 값"과 "실제 그 점의 값"이 같으면 연속이다.</li><li><b>샌드위치 정리</b>: 0과 "0으로 가는 것" 사이에 끼어 있으면 그것도 0으로 갈 수밖에 없다.</li></ul></div>
 <div class="co"><b>왜 중요한가</b>편미분과 미분가능성은 극한으로 정의된다. 시험에서는 "극한이 0임을 보여라" 또는 "연속임을 보여라" 형태의 서술형으로 나온다.</div>
 <ul><li>극한: 임의의 $\epsilon&gt;0$에 대해 $0&lt;\lVert\mathbf{x}-\mathbf{a}\rVert_2&lt;\delta$이면 $\lvert f(\mathbf{x})-L\rvert&lt;\epsilon$이 되는 $\delta&gt;0$가 있을 때 $\lim_{\mathbf{x}\to\mathbf{a}}f(\mathbf{x})=L$.</li><li>연속: $\lim_{\mathbf{x}\to\mathbf{a}}f(\mathbf{x})=f(\mathbf{a})$.</li><li>극한의 성질(정리 9-1): 합과 차, 곱, 몫(분모의 극한이 0이 아닐 때), 상수배의 극한은 각 극한끼리 계산한 값과 같다.</li><li>연속의 성질(정리 9-2): 연속함수의 합, 차, 곱, 몫($g(\mathbf{a})\ne0$), 상수배도 연속이다.</li></ul>
 <div class="co how"><b>공식 쓰는 법</b>극한이 존재함을 보일 때는 샌드위치 정리를 쓴다. $0\le\lvert f(\mathbf{x})-L\rvert\le(\text{0으로 가는 식})$ 꼴로 묶는다. 극한이 없음을 보일 때는 서로 다른 두 경로(예: $y=0$과 $y=x$)로 접근해 값이 다름을 보인다.</div>
@@ -85,7 +103,12 @@ a{color:var(--accent)}
 <ol><li>분자의 $(y-1)^2$과 분모를 비교한다. $(y-1)^2\le x^2+(y-1)^2$이므로 $\dfrac{(y-1)^2}{x^2+(y-1)^2}\le 1$.</li><li>절댓값을 씌운다. $\left\lvert\dfrac{2x(y-1)^2}{x^2+(y-1)^2}\right\rvert\le 2\lvert x\rvert$.</li><li>$(x,y)\to(0,1)$이면 $2\lvert x\rvert\to0$. 샌드위치 정리에 의해 극한은 0.</li></ol></div>
 <div class="ex"><div class="t">예제 9-5. 모든 점에서 연속</div><p>$f(x,y)=\dfrac{2x(y-1)^2}{x^2+(y-1)^2}$ ($(x,y)\ne(0,1)$), $f(0,1)=0$</p>
 <ol><li>$(0,1)$이 아닌 점: 분자와 분모가 다항식(연속)이고 분모가 0이 아니므로 정리 9-2의 몫 규칙에 의해 연속.</li><li>$(0,1)$: 예제 9-4에서 극한이 0이고 $f(0,1)=0$이므로 극한과 함숫값이 같다. 연속.</li></ol></div>
-<h3 id="s4">9.1-③ 편도함수와 그래디언트</h3>
+<h3 id="s8">9.1-③ 편도함수와 그래디언트</h3>
+<div class="easy"><div class="t">쉽게 말하면</div><p><b>미분</b>은 기울기다. "입력을 아주 조금 늘리면 출력이 몇 배로 변하나"를 구한다. 미분 규칙은 아래 표만 외우면 된다.</p>
+<div class="tw"><table><tr><th>원래 식</th><th>미분한 식</th><th>예</th></tr><tr><td>숫자만 있는 항</td><td>0</td><td>$7\to0$</td></tr><tr><td>$x^n$</td><td>$nx^{n-1}$</td><td>$x^3\to3x^2$, $x\to1$</td></tr><tr><td>(숫자)$\times$식</td><td>숫자는 그대로 두고 식만 미분</td><td>$5x^2\to10x$</td></tr><tr><td>$e^x$</td><td>$e^x$</td><td>안이 $2x$면 $e^{2x}\to2e^{2x}$</td></tr><tr><td>$\ln x$</td><td>$\dfrac1x$</td><td></td></tr><tr><td>$\sin x$</td><td>$\cos x$</td><td></td></tr><tr><td>$\cos x$</td><td>$-\sin x$</td><td></td></tr></table></div>
+<p><b>편미분</b>은 글자가 여러 개일 때 하나만 골라 미분하는 것이다. $\dfrac{\partial f}{\partial x}$는 "$x$만 움직이고 나머지 글자는 얼음"이라는 뜻이다. 얼어붙은 글자는 숫자 취급한다.</p>
+<ul><li>예: $f=x^2y$를 $x$로 편미분. $y$를 숫자 3이라고 생각하면 $3x^2\to6x$, 즉 $2xy$.</li><li>같은 식을 $y$로 편미분. $x^2$을 숫자 5라고 생각하면 $5y\to5$, 즉 $x^2$.</li></ul>
+<p><b>그래디언트</b> $\nabla f$는 이렇게 구한 편미분들을 괄호 안에 순서대로 적은 것이다. $\nabla f=(2xy,\;x^2)$. 산에서 "동쪽 기울기, 북쪽 기울기"를 한꺼번에 적은 메모이고, 화살표로 그리면 가장 가파른 오르막을 가리킨다.</p></div>
 <div class="co"><b>왜 중요한가</b>9장에서 가장 많이 쓰는 계산이다. 방향도함수, 연쇄법칙, 라그랑주, 헤시안 모두 편미분을 정확히 하는 데서 시작한다.</div>
 <div class="dm">$$\frac{\partial f}{\partial x_i}=\lim_{h\to0}\frac{f(x_1,\dots,x_i+h,\dots,x_n)-f(x_1,\dots,x_i,\dots,x_n)}{h}$$</div>
 <div class="dm">$$\nabla f=\left(\frac{\partial f}{\partial x_1},\frac{\partial f}{\partial x_2},\dots,\frac{\partial f}{\partial x_n}\right)$$</div>
@@ -95,7 +118,9 @@ a{color:var(--accent)}
 <ol><li>$f_x$: $y,z$는 상수. $x^5\to5x^4$, $xy^4\to y^4$, $xyz^3\to yz^3$. $f_x=5x^4+y^4+yz^3$.</li><li>$f_y$: $x^5$에는 $y$가 없으므로 0. $xy^4\to4xy^3$, $xyz^3\to xz^3$. $f_y=4xy^3+xz^3$.</li><li>$f_z$: 앞의 두 항은 0. $xyz^3\to3xyz^2$. $f_z=3xyz^2$.</li></ol></div>
 <div class="ex"><div class="t">예제 9-7. 그래디언트</div><p>$f(x,y,z)=x^2+xy+z^2$</p>
 <p>$f_x=2x+y$, $f_y=x$, $f_z=2z$이므로 $\nabla f=(2x+y,\;x,\;2z)$.</p></div>
-<h3 id="s5">9.1-④ 방향도함수</h3>
+<h3 id="s9">9.1-④ 방향도함수</h3>
+<div class="easy"><div class="t">쉽게 말하면</div><p>편미분은 정동쪽, 정북쪽 기울기만 알려 준다. 북동쪽 같은 <b>아무 방향의 기울기</b>를 알고 싶을 때 쓰는 것이 방향도함수다.</p>
+<ul><li>$\mathbf{u}$는 가고 싶은 방향을 나타내는 화살표다. 길이를 꼭 1로 맞춘다. 한 걸음의 크기를 통일해야 방향끼리 공정하게 비교할 수 있기 때문이다. 길이가 5인 화살표 $(3,4)$는 5로 나눠 $\left(\tfrac35,\tfrac45\right)$로 만든다.</li><li>계산은 <b>내적</b> 한 번이다. 그래디언트와 방향 화살표를 같은 자리끼리 곱해 더한다.</li><li>예: $\nabla f=(8,3)$, $\mathbf{u}=(0.6,0.8)$이면 $8\times0.6+3\times0.8=7.2$. 그 방향으로 한 걸음 가면 높이가 약 7.2만큼 오른다는 뜻이다.</li></ul></div>
 <div class="co"><b>왜 중요한가</b>편도함수는 좌표축 방향의 변화율만 알려 준다. 방향도함수는 임의 방향의 변화율이다. 정리 9-3과 정리 9-6이 경사 하강법의 근거다.</div>
 <div class="dm">$$D_{\mathbf{u}}f(\mathbf{x})=\lim_{h\to0}\frac{f(\mathbf{x}+h\mathbf{u})-f(\mathbf{x})}{h}\qquad(\mathbf{u}\text{는 단위벡터})$$</div>
 <div class="dm">$$D_{\mathbf{u}}f=\frac{\partial f}{\partial x_1}u_1+\dots+\frac{\partial f}{\partial x_n}u_n=\nabla f\cdot\mathbf{u}\qquad(\text{정리 9-3})$$</div>
@@ -103,7 +128,10 @@ a{color:var(--accent)}
 <div class="ex"><div class="t">예제 9-8, 9-9. 방향도함수</div><p>$f(x,y)=x^2+y^2$, $\mathbf{u}_1=(1,0)$, $\mathbf{u}_2=(0,1)$, $\mathbf{u}_3=\left(\tfrac{1}{\sqrt2},\tfrac{1}{\sqrt2}\right)$</p>
 <ol><li>단위벡터 확인: $\lVert\mathbf{u}_3\rVert=\sqrt{\tfrac12+\tfrac12}=1$. 나머지도 크기 1.</li><li>정의로 구하기($\mathbf{u}_3$): $f\left(x+\tfrac{h}{\sqrt2},y+\tfrac{h}{\sqrt2}\right)-f(x,y)=\sqrt2\,h(x+y)+h^2$. $h$로 나누고 $h\to0$이면 $\sqrt2(x+y)$.</li><li>정리 9-3으로 구하기: $\nabla f=(2x,2y)$. $D_{\mathbf{u}_1}f=2x$, $D_{\mathbf{u}_2}f=2y$, $D_{\mathbf{u}_3}f=\tfrac{2x+2y}{\sqrt2}=\sqrt2(x+y)$. 정의로 구한 값과 같다.</li><li>점 $(0,0)$에서는 세 값 모두 0이다. 그릇 모양의 바닥이라 어느 방향으로도 기울기가 없다.</li></ol></div>
 <div class="co warn"><b>실수 주의</b>방향이 $(3,4)$처럼 단위벡터가 아닌 채로 주어지면 반드시 $\left(\tfrac35,\tfrac45\right)$로 바꾼다. 그대로 내적하면 값이 5배가 된다.</div>
-<h3 id="s6">9.1-⑤ 미분가능과 연쇄법칙</h3>
+<h3 id="s10">9.1-⑤ 미분가능과 연쇄법칙</h3>
+<div class="easy"><div class="t">쉽게 말하면</div><p><b>연쇄법칙</b>은 톱니바퀴다. $t$가 $x$를 돌리고, $x$가 $z$를 돌린다.</p>
+<ul><li>예: 나는 1초에 2m 걷는다($x$가 $t$에 따라 변하는 빠르기 2). 길은 1m 갈 때마다 3m 높아진다($z$가 $x$에 따라 변하는 빠르기 3). 그러면 1초에 $3\times2=6$m 높아진다. <b>빠르기를 곱한다</b>.</li><li>$z$로 가는 길이 $x$를 거치는 길과 $y$를 거치는 길 두 개면, 길마다 곱한 것을 <b>더한다</b>. 이것이 공식의 덧셈이다.</li><li>$\dfrac{dz}{dt}$와 $\dfrac{\partial z}{\partial u}$의 차이: 맨 아래 변수가 $t$ 하나뿐이면 $d$, 여러 개($u,v$) 중 하나를 고르는 것이면 $\partial$를 쓴다. 하는 일은 같다.</li></ul>
+<p><b>미분가능</b>은 그 점 근처를 확대하면 곡면이 평평한 판처럼 보인다는 뜻이다. 뾰족한 모서리가 없다고 생각하면 된다.</p></div>
 <div class="co"><b>왜 중요한가</b>신경망의 역전파는 연쇄법칙의 반복이다. 계산 문제로 가장 자주 나오는 유형이다.</div>
 <ul><li>미분가능(정의 9-8): 증분 $\Delta f=f(\mathbf{a}+\Delta\mathbf{x})-f(\mathbf{a})$가 $\Delta f=\sum_i\dfrac{\partial f}{\partial x_i}(\mathbf{a})\Delta x_i+\sum_i\epsilon_i\Delta x_i$로 쓰이고 $\Delta x_i\to0$일 때 $\epsilon_i\to0$. 직관적으로는 모든 단위벡터 방향의 방향도함수가 존재한다는 내용을 포함한다.</li></ul>
 <div class="dm">$$\frac{dz}{dt}=\frac{\partial f}{\partial x_1}\frac{dx_1}{dt}+\dots+\frac{\partial f}{\partial x_n}\frac{dx_n}{dt}\qquad(\text{연쇄법칙 1: } x_i=x_i(t))$$</div>
@@ -117,14 +145,20 @@ a{color:var(--accent)}
 <p>확인: 직접 대입하면 $w=t^4+5t^2$, 미분하면 $4t^3+10t$.</p></div>
 <div class="ex"><div class="t">예제 9-11. 연쇄법칙 2</div><p>$z=e^{2x}+\ln y$, $x=u+2v$, $y=u^2v$</p>
 <ol><li>$f_x=2e^{2x}$, $f_y=\dfrac1y$.</li><li>$x_u=1$, $x_v=2$, $y_u=2uv$, $y_v=u^2$.</li><li>$\dfrac{\partial z}{\partial u}=2e^{2x}\cdot1+\dfrac1y\cdot2uv=2e^{2(u+2v)}+\dfrac{2uv}{u^2v}=2e^{2(u+2v)}+\dfrac2u$.</li><li>$\dfrac{\partial z}{\partial v}=2e^{2x}\cdot2+\dfrac1y\cdot u^2=4e^{2(u+2v)}+\dfrac1v$.</li></ol></div>
-<h3 id="s7">9.2-① 가장 빨리 증가하는 방향과 경사 하강법</h3>
+<h3 id="s11">9.2-① 가장 빨리 증가하는 방향과 경사 하강법</h3>
+<div class="easy"><div class="t">쉽게 말하면</div><p>그래디언트 화살표는 가장 가파른 오르막을 가리킨다. 그 화살표의 <b>길이</b> $\lVert\nabla f\rVert$가 "얼마나 가파른가"다. 길이는 피타고라스로 구한다. $(2,12)$의 길이는 $\sqrt{2^2+12^2}=\sqrt{148}$.</p>
+<ul><li>가장 빨리 올라가는 방향: 그래디언트 방향. 그때 기울기는 화살표 길이.</li><li>가장 빨리 내려가는 방향: 정반대 방향. 그때 기울기는 마이너스 화살표 길이.</li></ul>
+<p><b>경사 하강법</b>은 이것을 반복한다. "지금 위치에서 그래디언트를 구한다. 그 반대쪽으로 조금 간다."</p>
+<ul><li>$\eta$(에타)는 보폭이다. 너무 크면 골짜기를 건너뛰고, 너무 작으면 한참 걸린다.</li><li>식 $\mathbf{x}_{\text{new}}=\mathbf{x}_{\text{old}}-\eta\nabla f$는 "새 위치 = 지금 위치 − 보폭 × 오르막 화살표"다. 빼기라서 내리막으로 간다.</li></ul></div>
 <div class="co"><b>왜 중요한가</b>정리 9-6이 경사 하강법의 이론적 근거다. "왜 $-\nabla f$ 방향인가"는 서술형으로 물을 수 있다.</div>
 <div class="dm">$$\max_{\mathbf{u}}D_{\mathbf{u}}f=\lVert\nabla f\rVert\;\left(\mathbf{u}=\frac{\nabla f}{\lVert\nabla f\rVert}\right),\qquad\min_{\mathbf{u}}D_{\mathbf{u}}f=-\lVert\nabla f\rVert\;\left(\mathbf{u}=-\frac{\nabla f}{\lVert\nabla f\rVert}\right)$$</div>
 <ul><li>이유: $D_{\mathbf{u}}f=\nabla f\cdot\mathbf{u}=\lVert\nabla f\rVert\cos\theta$ ($\lVert\mathbf{u}\rVert=1$). $\cos\theta=1$일 때 최대, $-1$일 때 최소.</li><li>경사 하강법: 함숫값이 가장 빨리 줄어드는 방향 $-\nabla f$로 조금씩 이동한다. $\mathbf{x}_{\text{new}}=\mathbf{x}_{\text{old}}-\eta\,\nabla f(\mathbf{x}_{\text{old}})$, $\eta$는 학습률.</li></ul>
 <div class="co how"><b>공식 쓰는 법</b>① 점에서 $\nabla f$를 계산한다. ② 크기 $\lVert\nabla f\rVert$를 구한다. 이것이 최댓값이고, 부호를 바꾸면 최솟값이다. ③ $\nabla f$를 크기로 나눈 것이 최대 방향, 그 반대가 최소 방향이다.</div>
 <div class="ex"><div class="t">예제 9-12. 방향도함수의 최댓값과 최솟값</div><p>$f(x,y)=x^2+y^3$, $\mathbf{a}=(1,2)$</p>
 <ol><li>$\nabla f=(2x,3y^2)$. $\nabla f(1,2)=(2,12)$.</li><li>$\lVert\nabla f(1,2)\rVert=\sqrt{4+144}=\sqrt{148}=2\sqrt{37}$.</li><li>(a) 최댓값 $2\sqrt{37}$, 방향 $\mathbf{u}=\dfrac{(2,12)}{2\sqrt{37}}=\left(\dfrac{1}{\sqrt{37}},\dfrac{6}{\sqrt{37}}\right)$.</li><li>(b) 최솟값 $-2\sqrt{37}$, 방향 $\mathbf{u}=\left(-\dfrac{1}{\sqrt{37}},-\dfrac{6}{\sqrt{37}}\right)$.</li></ol></div>
-<h3 id="s8">9.2-② 라그랑주 승수법</h3>
+<h3 id="s12">9.2-② 라그랑주 승수법</h3>
+<div class="easy"><div class="t">쉽게 말하면</div><p>산에 정해진 <b>길</b>이 하나 있고, 그 길 위에서만 걸을 수 있다. 길 위에서 가장 높은 곳과 가장 낮은 곳을 찾는 문제다.</p>
+<ul><li>$f$는 높이, $g(x,y)=0$은 길이다. "$3x^2+4y^2=5$를 만족할 때"가 길을 정해 준다.</li><li>길을 걷다 보면 등고선을 가로지르며 올라가다가, 꼭대기 지점에서는 등고선을 <b>살짝 스치기만</b> 한다. 스치는 곳에서는 높이의 그래디언트 $\nabla f$와 길의 그래디언트 $\nabla g$가 같은 줄 위에 놓인다.</li><li>"같은 줄 위"를 식으로 쓴 것이 $\nabla f=\lambda\nabla g$다. $\lambda$는 "몇 배인지는 모르겠지만 어쨌든 몇 배"를 뜻하는 미지수일 뿐이다.</li><li>그래서 풀이는 방정식 풀기다. $x$ 성분끼리 한 식, $y$ 성분끼리 한 식, 길의 식까지 세 식을 풀어 후보 점을 찾고, 높이를 비교한다.</li></ul></div>
 <div class="co"><b>왜 중요한가</b>제약조건이 있는 최적화의 표준 도구다. 풀이 틀이 정해져 있어 서술형 계산 문제로 내기 좋다.</div>
 <div class="dm">$$\nabla f(\mathbf{x}^*)=\lambda\nabla g(\mathbf{x}^*)\quad(\text{제약 } g(\mathbf{x})=0)$$</div>
 <div class="dm">$$\nabla f(\mathbf{x}^*)=\lambda_1\nabla g_1(\mathbf{x}^*)+\dots+\lambda_k\nabla g_k(\mathbf{x}^*)\quad(\text{제약이 } k\text{개})$$</div>
@@ -135,7 +169,9 @@ a{color:var(--accent)}
 <ol><li>변수 2개에 제약 2개이므로 두 제약의 교점만 후보다. $y=1-x$를 대입한다.</li><li>$3x^2+4(1-x)^2=5 \Rightarrow 7x^2-8x-1=0 \Rightarrow x=\dfrac{4\pm\sqrt{23}}{7}$.</li><li>$y=1-x=\dfrac{3\mp\sqrt{23}}{7}$.</li><li>$f=x^2+y^2=\dfrac{(4\pm\sqrt{23})^2+(3\mp\sqrt{23})^2}{49}=\dfrac{71\pm2\sqrt{23}}{49}$.</li><li>최댓값 $\dfrac{71+2\sqrt{23}}{49}\approx1.645$ at $\left(\dfrac{4+\sqrt{23}}{7},\dfrac{3-\sqrt{23}}{7}\right)$, 최솟값 $\dfrac{71-2\sqrt{23}}{49}\approx1.253$ at $\left(\dfrac{4-\sqrt{23}}{7},\dfrac{3+\sqrt{23}}{7}\right)$.</li></ol>
 <p>이 두 점에서는 $\nabla f=\lambda_1\nabla g_1+\lambda_2\nabla g_2$를 만족하는 $\lambda_1,\lambda_2$가 존재한다(정리 9-8).</p></div>
 <div class="co warn"><b>실수 주의</b>라그랑주 조건은 후보점만 준다. 최대인지 최소인지는 후보점의 함숫값을 서로 비교해서 정한다. $x(1-3\lambda)=0$에서 $x$를 약분해 버리면 $x=0$인 경우를 놓친다.</div>
-<h3 id="s9">9.2-③ 헤시안 행렬</h3>
+<h3 id="s13">9.2-③ 헤시안 행렬</h3>
+<div class="easy"><div class="t">쉽게 말하면</div><p>기울기가 "얼마나 기울었나"라면, 헤시안은 "기울기가 어떻게 바뀌나", 즉 <b>휘어진 모양</b>이다.</p>
+<ul><li>한 번 미분한 것을 한 번 더 미분한다. $f_{xx}$는 $x$로 두 번, $f_{xy}$는 $x$로 한 번 미분한 뒤 $y$로 한 번.</li><li>두 번 미분한 값이 양수면 그릇처럼 위로 휘었고, 음수면 엎은 그릇처럼 아래로 휘었다. $y=x^2$은 두 번 미분하면 2(양수)라서 그릇 모양이다.</li><li>변수가 2개면 두 번 미분하는 방법이 4가지($xx,xy,yx,yy$)라서 $2\times2$ 표에 적는다. 그 표가 헤시안 $H$다. $xy$와 $yx$는 같은 값이라 한 번만 계산한다.</li></ul></div>
 <div class="co"><b>왜 중요한가</b>그래디언트가 1차 정보(기울기)라면 헤시안은 2차 정보(휘어진 정도)다. 극대와 극소 판별에 쓴다.</div>
 <div class="dm">$$H(f)(\mathbf{a})=\left(\frac{\partial^2f}{\partial x_i\partial x_j}(\mathbf{a})\right)_{i,j=1,\dots,n}\qquad n=2:\;\begin{bmatrix}f_{xx}&amp;f_{xy}\\f_{yx}&amp;f_{yy}\end{bmatrix}$$</div>
 <div class="co how"><b>공식 쓰는 법</b>① 1계 편도함수 $f_x,f_y$를 구한다. ② 각각을 다시 $x,y$로 미분해 $f_{xx},f_{xy},f_{yy}$를 구한다($f_{xy}=f_{yx}$). ③ 점을 대입해 행렬에 채운다. 변수가 하나면 $1\times1$ 행렬 $[f''(a)]$다.</div>
@@ -145,7 +181,10 @@ a{color:var(--accent)}
 <p>(b) $f(x,y)=x^3y^2+\cos x\sin y$, $(0,0)$</p>
 <ol><li>$f_x=3x^2y^2-\sin x\sin y$, $f_y=2x^3y+\cos x\cos y$.</li><li>$f_{xx}=6xy^2-\cos x\sin y$, $f_{xy}=6x^2y-\sin x\cos y$, $f_{yy}=2x^3-\cos x\sin y$.</li><li>$(0,0)$ 대입: $f_{xx}=0$, $f_{xy}=0$, $f_{yy}=0$.</li></ol>
 <p>$H(f)(0,0)=\begin{bmatrix}0&amp;0\\0&amp;0\end{bmatrix}$.</p></div>
-<h3 id="s10">9.2-④ 정부호 행렬과 극대, 극소 판별</h3>
+<h3 id="s14">9.2-④ 정부호 행렬과 극대, 극소 판별</h3>
+<div class="easy"><div class="t">쉽게 말하면</div><p>기울기가 0인 평평한 곳은 세 종류다. 헤시안이 어느 종류인지 알려 준다.</p>
+<div class="tw"><table><tr><th>땅 모양</th><th>헤시안</th><th>이름</th></tr><tr><td>그릇 바닥 (사방이 오르막)</td><td>양의 정부호</td><td>극소점</td></tr><tr><td>언덕 꼭대기 (사방이 내리막)</td><td>음의 정부호</td><td>극대점</td></tr><tr><td>말안장 (한쪽은 오르막, 다른 쪽은 내리막)</td><td>부정부호</td><td>안장점</td></tr></table></div>
+<ul><li><b>고윳값</b>은 "주요 방향에서 본 휘어짐 값"이다. 전부 양수면 어느 쪽으로도 위로 휘었으니 그릇, 전부 음수면 언덕, 섞였으면 안장이다.</li><li>$2\times2$ 행렬 $\begin{bmatrix}a&amp;b\\b&amp;d\end{bmatrix}$의 고윳값 구하기: $\lambda^2-(a+d)\lambda+(ad-b^2)=0$을 푼다. $a+d$는 대각선의 합, $ad-b^2$은 행렬식이다.</li><li>예: $\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}$이면 $\lambda^2-4\lambda+3=0$, $(\lambda-1)(\lambda-3)=0$, 고윳값 1과 3. 둘 다 양수라 그릇 모양.</li><li>$\mathbf{x}^{\mathsf T}A\mathbf{x}$는 행렬로 만든 숫자 하나다. $\mathbf{x}=(x,y)$이면 $ax^2+2bxy+dy^2$이 된다. 이 값이 항상 양수라는 것이 "어느 방향으로 가도 올라간다"는 뜻이다.</li></ul></div>
 <div class="co"><b>왜 중요한가</b>임계점이 극소인지 극대인지 안장점인지를 헤시안의 부호로 판정한다. 경사 하강법이 멈춘 곳이 진짜 최소인지 판단하는 기준이다.</div>
 <div class="tw"><table><tr><th>이름</th><th>조건 ($A$ 대칭, 모든 $\mathbf{x}\ne\mathbf{0}$)</th><th>고윳값</th></tr><tr><td>양의 정부호 $A&gt;0$</td><td>$\mathbf{x}^{\mathsf T}A\mathbf{x}&gt;0$</td><td>모두 양수</td></tr><tr><td>양의 준정부호 $A\ge0$</td><td>$\mathbf{x}^{\mathsf T}A\mathbf{x}\ge0$</td><td>모두 0 이상</td></tr><tr><td>음의 정부호 $A&lt;0$</td><td>$\mathbf{x}^{\mathsf T}A\mathbf{x}&lt;0$</td><td>모두 음수</td></tr><tr><td>음의 준정부호 $A\le0$</td><td>$\mathbf{x}^{\mathsf T}A\mathbf{x}\le0$</td><td>모두 0 이하</td></tr><tr><td>부정부호</td><td>위 어느 것도 아님</td><td>양수와 음수가 섞임</td></tr></table></div>
 <ul><li>정리 9-9: 대칭행렬 $A$가 양의 정부호 $\iff$ 모든 고윳값이 양수. 음의 정부호 $\iff$ 모든 고윳값이 음수.</li><li>정리 9-10: $\nabla f(P)=\mathbf{0}$일 때, $H(f)(P)$가 양의 정부호이면 $P$는 극소점, 음의 정부호이면 극대점, $\det H(f)(P)&lt;0$이면 안장점.</li></ul>
@@ -155,23 +194,33 @@ a{color:var(--accent)}
 <div class="ex"><div class="t">극대, 극소 판별 전체 절차</div><p>$f(x,y)=x^2+y^2-2x-4y+7$</p>
 <ol><li>임계점: $f_x=2x-2=0$, $f_y=2y-4=0$이므로 $P=(1,2)$.</li><li>헤시안: $f_{xx}=2$, $f_{xy}=0$, $f_{yy}=2$. $H=\begin{bmatrix}2&amp;0\\0&amp;2\end{bmatrix}$.</li><li>고윳값 $2,2$로 모두 양수이므로 양의 정부호. $P$는 극소점.</li><li>극솟값 $f(1,2)=1+4-2-8+7=2$.</li></ol></div>
 <div class="co warn"><b>실수 주의</b>정리 9-10은 $\nabla f(P)=\mathbf{0}$인 점에서만 쓴다. 임계점이 아닌 곳에서 헤시안만 보고 극대, 극소를 말하면 틀린다.</div>
-<h2 id="s11">10장 확률과 확률분포</h2>
+<h2 id="s15">10장 확률과 확률분포</h2>
+<div class="easy"><div class="t">쉽게 말하면: 10장 전체 그림</div><p>확률은 "얼마나 자주 일어나는가"를 0과 1 사이 숫자로 적은 것이다. 0은 절대 안 일어남, 1은 반드시 일어남, 0.5는 절반.</p>
+<ul><li>앞부분: 정보를 하나 알게 됐을 때 확률이 어떻게 바뀌는가(조건부 확률, 베이즈 정리).</li><li>뒷부분: 결과가 숫자로 나올 때 "평균은 얼마, 얼마나 들쭉날쭉한가"를 정리하는 방법(기댓값, 분산)과 자주 쓰는 세 가지 모양(이항, 푸아송, 정규분포).</li></ul></div>
 <div class="co"><b>왜 중요한가</b>머신러닝 모델은 불확실한 데이터를 다룬다. 베이즈 정리는 분류기의 사고방식이고, 정규분포는 전처리(표준화)와 오차 가정의 기준이며, 기댓값과 분산은 11장의 공분산과 상관계수로 이어진다.</div>
-<h3 id="s12">10.1-① 확률, 조건부 확률</h3>
+<h3 id="s16">10.1-① 확률, 조건부 확률</h3>
+<div class="easy"><div class="t">쉽게 말하면</div><ul><li><b>확률</b> = 원하는 경우의 수 ÷ 전체 경우의 수. 주사위에서 짝수가 나올 확률은 $\{2,4,6\}$ 3가지 ÷ 6가지 = $\tfrac12$. $\lvert A\rvert$는 "$A$에 든 것의 개수", $S$는 일어날 수 있는 모든 결과의 모임이다.</li><li><b>조건부 확률</b> $P(B\mid A)$: 전체를 보지 않고 "$A$인 것들만" 모아 놓고 그 안에서 $B$의 비율을 본다. 반 학생 30명 중 안경 쓴 학생이 10명, 그중 여학생이 4명이면 "안경 쓴 학생 중 여학생일 확률"은 $\tfrac{4}{10}$이다. 분모가 30에서 10으로 줄었다.</li><li><b>독립</b>: 서로 아무 영향이 없다. 동전을 던진 결과는 주사위 결과와 상관없다. 독립이면 "둘 다 일어날 확률 = 각 확률의 곱".</li><li><b>상호 배타</b>: 동시에 일어날 수 없다. 주사위 한 번에 홀수이면서 짝수일 수는 없다.</li><li>헷갈리는 점: 배타인 두 사건은 "하나가 일어나면 다른 하나는 절대 아님"이라는 강한 영향을 주므로 독립이 아니다.</li></ul></div>
 <div class="tw"><table><tr><th>개념</th><th>식</th></tr><tr><td>확률</td><td>$P(A)=\dfrac{\lvert A\rvert}{\lvert S\rvert}$ ($S$는 유한 표본공간)</td></tr><tr><td>조건부 확률</td><td>$P(B\mid A)=\dfrac{P(A\cap B)}{P(A)}$</td></tr><tr><td>상호 배타</td><td>$P(A\cap B)=0$ (동시에 일어나지 않음)</td></tr><tr><td>독립</td><td>$P(B\mid A)=P(B)\iff P(A\cap B)=P(A)P(B)$</td></tr></table></div>
 <div class="co how"><b>공식 쓰는 법</b>조건부 확률은 "표본공간을 조건 $A$로 줄인다"고 생각한다. ① 조건 사건 $A$의 경우를 모두 적는다. ② 그 안에서 $B$도 만족하는 경우를 센다. ③ 나눈다. 독립 판정은 $P(A)$, $P(B)$, $P(A\cap B)$ 세 값을 구해 $P(A\cap B)=P(A)P(B)$인지 확인한다.</div>
 <div class="ex"><div class="t">예제 10-1, 10-2. 동전 두 개</div><ol><li>표본공간 $S=\{HH,HT,TH,TT\}$.</li><li>적어도 하나 앞면인 사건 $A=\{HH,HT,TH\}$. $P(A)=\tfrac34$.</li><li>둘 다 앞면인 사건 $B=\{HH\}$. $A\cap B=\{HH\}$, $P(A\cap B)=\tfrac14$.</li><li>$P(B\mid A)=\dfrac{1/4}{3/4}=\dfrac13$.</li></ol></div>
 <div class="ex"><div class="t">예제 10-4. 독립 판정</div><p>주사위 두 개. $A$: 눈의 합이 짝수, $B$: 눈의 합이 3의 배수</p>
 <ol><li>$P(A)$: 36가지 중 합이 짝수인 경우는 18가지. $\tfrac12$.</li><li>$P(B)$: 합이 3(2가지), 6(5가지), 9(4가지), 12(1가지)로 12가지. $\tfrac13$.</li><li>$P(A\cap B)$: 합이 6 또는 12로 6가지. $\tfrac16$.</li><li>$P(A)P(B)=\tfrac12\cdot\tfrac13=\tfrac16=P(A\cap B)$. 독립이다.</li></ol></div>
 <div class="co warn"><b>실수 주의</b>상호 배타와 독립은 다른 개념이다. 예제 10-3처럼 홀수와 짝수는 상호 배타지만, 하나가 일어나면 다른 하나는 절대 일어나지 않으므로 독립이 아니다. 두 사건의 확률이 모두 0보다 크면 배타와 독립은 동시에 성립할 수 없다.</div>
-<h3 id="s13">10.1-② 베이즈 정리</h3>
+<h3 id="s17">10.1-② 베이즈 정리</h3>
+<div class="easy"><div class="t">쉽게 말하면</div><p>베이즈 정리는 <b>거꾸로 추리</b>하기다. "스팸이면 '무료'라는 말이 자주 나온다"는 것을 알 때, 반대로 "'무료'라는 말이 있으면 스팸일 확률은?"을 구한다.</p>
+<p>숫자를 사람 수로 바꾸면 쉽다. 메일 100통으로 생각한다.</p>
+<ol><li>스팸은 20통, 정상은 80통이다.</li><li>스팸 20통 중 절반인 10통에 "무료"가 있다.</li><li>정상 80통 중 5%인 4통에 "무료"가 있다.</li><li>"무료"가 있는 메일은 모두 $10+4=14$통. 그중 스팸은 10통.</li><li>답은 $\tfrac{10}{14}=\tfrac57$.</li></ol>
+<p>공식의 분자 $P(B\mid A)P(A)$가 3번 줄의 "10통"이고, 분모 $P(B)$가 5번 줄의 "14통"이다.</p>
+<ul><li><b>사전확률</b>: 증거를 보기 전의 생각(스팸은 20%).</li><li><b>우도</b>: 원인이 맞다면 이 증거가 나올 확률(스팸이면 "무료"가 50%).</li><li><b>사후확률</b>: 증거를 본 뒤 고친 생각($\tfrac57$).</li></ul></div>
 <div class="co"><b>왜 중요한가</b>결과를 보고 원인의 확률을 거꾸로 계산한다. 스팸 분류, 질병 검사 문제의 표준 형태이고 네 용어의 이름을 묻는 문제가 자주 나온다.</div>
 <div class="dm">$$P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B)}\quad(P(B)\ne0)$$</div>
 <div class="tw"><table><tr><th>기호</th><th>이름</th><th>뜻</th></tr><tr><td>$P(A\mid B)$</td><td>사후확률</td><td>$B$를 관찰한 뒤의 $A$의 확률</td></tr><tr><td>$P(B\mid A)$</td><td>우도</td><td>$A$가 참일 때 $B$가 관찰될 확률</td></tr><tr><td>$P(A)$</td><td>사전확률</td><td>관찰 전 $A$의 확률</td></tr><tr><td>$P(B)$</td><td>주변우도</td><td>$B$가 관찰될 전체 확률</td></tr></table></div>
 <div class="co how"><b>공식 쓰는 법</b>① 구하려는 것을 $P(\text{원인}\mid\text{결과})$로 쓴다. ② 사전확률과 우도를 문제에서 찾는다. ③ 분모는 전확률 공식 $P(B)=P(B\mid A)P(A)+P(B\mid A^c)P(A^c)$로 구한다. ④ 대입한다.</div>
 <div class="ex"><div class="t">예제 10-5. 베이즈 정리 확인</div><p>주사위 두 개. $A$: 합이 홀수, $B$: 합이 소수</p>
 <ol><li>$P(A)=\tfrac{18}{36}$.</li><li>$B$: 합이 2(1가지), 3(2), 5(4), 7(6), 11(2)로 15가지. $P(B)=\tfrac{15}{36}$.</li><li>$A\cap B$: 합이 3, 5, 7, 11로 14가지. $P(A\cap B)=\tfrac{14}{36}$.</li><li>정의로: $P(A\mid B)=\tfrac{14}{15}$, $P(B\mid A)=\tfrac{14}{18}=\tfrac79$.</li><li>베이즈 정리로: $\dfrac{P(B\mid A)P(A)}{P(B)}=\dfrac{\frac79\cdot\frac12}{\frac{15}{36}}=\dfrac{7/18}{5/12}=\dfrac{14}{15}$. 4의 값과 일치한다.</li></ol></div>
-<h3 id="s14">10.2-① 기댓값, 분산, 표준편차</h3>
+<h3 id="s18">10.2-① 기댓값, 분산, 표준편차</h3>
+<div class="easy"><div class="t">쉽게 말하면</div><p><b>확률변수</b> $X$는 결과에 숫자를 붙인 것이다. "동전 2개를 던져 나온 앞면의 수"가 $X$이고, 0이나 1이나 2가 될 수 있다.</p>
+<ul><li><b>기댓값</b> $E(X)$: 아주 많이 반복했을 때의 평균. 계산은 (값 × 그 값이 나올 확률)을 모두 더한다. 절반은 0원, 절반은 100원이 나오는 뽑기의 기댓값은 $0\times0.5+100\times0.5=50$원.</li><li><b>분산</b> $V(X)$: 값들이 평균에서 얼마나 멀리 흩어져 있나. 항상 50원만 나오는 뽑기와 0원 또는 100원이 나오는 뽑기는 평균이 같지만 흩어짐이 다르다. 빨리 구하는 식은 "제곱의 평균 − 평균의 제곱"이다.</li><li><b>표준편차</b>: 분산에 루트를 씌운 것. 분산은 제곱한 단위(원²)라서 루트를 씌워 원래 단위(원)로 되돌린다.</li><li>$\mu$(뮤)는 평균, $\sigma$(시그마)는 표준편차를 부르는 별명이다.</li></ul></div>
 <div class="co"><b>왜 중요한가</b>분포를 숫자 두 개(중심과 퍼짐)로 요약한다. 이항분포, 정규분포, 공분산, 회귀 지표가 모두 이 정의 위에 있다.</div>
 <div class="dm">$$E(X)=\sum_i x_ip_i,\qquad V(X)=E[(X-\mu)^2]=E(X^2)-E(X)^2,\qquad SD(X)=\sqrt{V(X)}$$</div>
 <ul><li>항상 성립: $E(X\pm Y)=E(X)\pm E(Y)$, $E(aX+b)=aE(X)+b$, $V(aX+b)=a^2V(X)$.</li><li>독립일 때: $V(X+Y)=V(X)+V(Y)$. $V(X-Y)$도 $V(X)+V(Y)$다.</li></ul>
@@ -179,72 +228,100 @@ a{color:var(--accent)}
 <div class="ex"><div class="t">표 10-1. 동전 두 개의 앞면 수</div><p>$X$: 0, 1, 2. 확률: $\tfrac14,\tfrac12,\tfrac14$</p>
 <ol><li>$E(X)=0\cdot\tfrac14+1\cdot\tfrac12+2\cdot\tfrac14=1$.</li><li>$E(X^2)=0+1\cdot\tfrac12+4\cdot\tfrac14=\tfrac32$.</li><li>$V(X)=\tfrac32-1^2=\tfrac12$, $SD(X)=\tfrac{1}{\sqrt2}\approx0.707$.</li></ol></div>
 <div class="co warn"><b>실수 주의</b>$V(X)=E(X^2)-E(X)^2$에서 뒤 항은 기댓값의 제곱이다. $E(X^2)$과 $E(X)^2$을 바꿔 쓰지 않는다. 분산은 음수가 될 수 없으니 음수가 나오면 계산을 다시 본다.</div>
-<h3 id="s15">10.2-② 이항분포</h3>
+<h3 id="s19">10.2-② 이항분포</h3>
+<div class="easy"><div class="t">쉽게 말하면</div><p>"성공 아니면 실패"인 일을 똑같은 조건으로 $n$번 반복하고 <b>성공한 횟수</b>를 센다. 그 횟수의 확률을 알려 주는 것이 이항분포다.</p>
+<ul><li>$B(n,p)$: $n$은 반복 횟수, $p$는 한 번의 성공 확률, $q=1-p$는 실패 확률.</li><li>공식 ${}_nC_x\,p^xq^{n-x}$을 세 조각으로 읽는다. $p^x$은 "성공이 $x$번", $q^{n-x}$은 "나머지는 실패", ${}_nC_x$는 "몇 번째에 성공할지 고르는 방법의 수".</li><li>예: 동전 3번 중 앞면 2번. 방법은 (앞앞뒤, 앞뒤앞, 뒤앞앞) 3가지 = ${}_3C_2$. 각각의 확률은 $\tfrac12\times\tfrac12\times\tfrac12=\tfrac18$. 답은 $\tfrac38$.</li><li>평균 $np$는 상식과 같다. 성공 확률 0.3인 일을 10번 하면 평균 3번 성공한다.</li></ul></div>
 <div class="co"><b>왜 중요한가</b>성공 또는 실패가 반복되는 상황의 기본 모형이다. 정확도처럼 "맞았다, 틀렸다"를 세는 지표의 분포이기도 하다.</div>
 <ul><li>베르누이 시행: 결과가 성공과 실패 둘뿐이고, 성공 확률 $p$가 일정하며($q=1-p$), 시행끼리 독립이다.</li></ul>
 <div class="dm">$$X\sim B(n,p):\quad P(X=x)={}_nC_x\,p^xq^{n-x}\;(x=0,1,\dots,n),\qquad E(X)=np,\quad V(X)=npq$$</div>
 <ul><li>유도(슬라이드): $X=X_1+\dots+X_n$, 각 $X_i$는 0(확률 $q$) 또는 1(확률 $p$). $E(X_i)=p$, $E(X_i^2)=p$, $V(X_i)=p-p^2=pq$. 독립이므로 더하면 $E(X)=np$, $V(X)=npq$.</li></ul>
 <div class="co how"><b>공식 쓰는 법</b>① $n$(시행 횟수)과 $p$(한 번의 성공 확률)를 읽어 $B(n,p)$로 쓴다. ② 특정 횟수의 확률은 ${}_nC_x\,p^xq^{n-x}$. ③ "적어도 한 번"은 $1-P(X=0)$으로 계산한다. ④ 평균과 분산은 $np$, $npq$.</div>
 <div class="ex"><div class="t">예제 10-6. 동전 100번</div><ol><li>$n=100$, $p=\tfrac12$. $X\sim B\left(100,\tfrac12\right)$.</li><li>$P(X=x)={}_{100}C_x\left(\tfrac12\right)^x\left(\tfrac12\right)^{100-x}={}_{100}C_x\left(\tfrac12\right)^{100}$.</li><li>$E(X)=100\cdot\tfrac12=50$, $V(X)=100\cdot\tfrac12\cdot\tfrac12=25$, $SD(X)=5$.</li></ol></div>
-<h3 id="s16">10.2-③ 푸아송분포</h3>
+<h3 id="s20">10.2-③ 푸아송분포</h3>
+<div class="easy"><div class="t">쉽게 말하면</div><p>"한 시간 동안 오는 문자 수"처럼 <b>정해진 시간이나 공간에서 드문 일이 몇 번 일어나나</b>를 다룬다.</p>
+<ul><li>알아야 할 것은 평균 횟수 $\lambda$ 하나뿐이다.</li><li>공식의 $e$는 약 2.718인 숫자, $k!$은 $k$부터 1까지 곱한 값이다. 문제에서 $e^{-2}$ 같은 값은 보통 숫자로 준다.</li><li>평균도 분산도 $\lambda$다.</li><li>시행 횟수가 아주 많고 성공 확률이 아주 작은 이항분포는 계산이 힘들다. 그럴 때 $\lambda=np$로 놓고 푸아송 공식으로 대신 계산한다.</li></ul></div>
 <div class="dm">$$X\sim P(\lambda):\quad P(X=k)=\frac{\lambda^ke^{-\lambda}}{k!}\;(k=0,1,2,\dots),\qquad E(X)=V(X)=\lambda$$</div>
 <ul><li>주어진 시간이나 공간에서 사건이 일어나는 횟수의 분포다. $\lambda$는 평균 발생 횟수.</li><li>정리 10-2: $n\ge1000$으로 크고 $p\le0.01$로 작으며 $np=\lambda$이면 $B(n,p)$와 $P(\lambda)$는 서로 근사한다.</li></ul>
 <div class="co how"><b>공식 쓰는 법</b>① 단위 구간의 평균 횟수 $\lambda$를 정한다. 구간이 바뀌면 $\lambda$도 비례해서 바꾼다. ② 공식에 $k$를 대입한다. ③ "$k$번 이상"은 여사건으로 $1-P(X\le k-1)$.</div>
 <div class="ex"><div class="t">푸아송 계산</div><p>1시간에 평균 2건의 사건이 일어날 때 1시간 동안 한 건도 없을 확률</p>
 <ol><li>$\lambda=2$, $k=0$.</li><li>$P(X=0)=\dfrac{2^0e^{-2}}{0!}=e^{-2}\approx0.135$.</li></ol></div>
-<h3 id="s17">10.3-① 연속확률분포와 확률밀도함수</h3>
+<h3 id="s21">10.3-① 연속확률분포와 확률밀도함수</h3>
+<div class="easy"><div class="t">쉽게 말하면</div><p>앞면의 수는 0, 1, 2처럼 띄엄띄엄하다(이산). 키는 170.1, 170.12, 170.123처럼 사이에 값이 끝없이 있다(연속).</p>
+<ul><li>연속인 경우 "정확히 170.000…cm일 확률"은 0이다. 그래서 "170부터 175 사이일 확률"처럼 <b>구간</b>으로 묻는다.</li><li>$f(x)$는 그 근처에 값이 얼마나 몰려 있는지를 나타내는 곡선(밀도)이다. 구간의 확률은 그 구간에서 <b>곡선 아래의 넓이</b>다.</li><li>$\int_a^bf(x)\,dx$는 "$a$부터 $b$까지 곡선 아래 넓이"라는 기호다. 전체 넓이는 1(=100%)이다.</li><li>넓이 구하는 규칙: $x^n$을 적분하면 $\dfrac{x^{n+1}}{n+1}$. 그 식에 위 끝을 넣은 값에서 아래 끝을 넣은 값을 뺀다. 예: $\int_0^2x\,dx=\left[\tfrac{x^2}{2}\right]_0^2=2-0=2$.</li></ul></div>
 <div class="dm">$$P(a\le X\le b)=\int_a^bf(x)\,dx,\qquad\int_{-\infty}^{\infty}f(x)\,dx=1$$</div>
 <div class="dm">$$E(X)=\int_{-\infty}^{\infty}xf(x)\,dx,\qquad V(X)=\int_{-\infty}^{\infty}(x-\mu)^2f(x)\,dx=E(X^2)-E(X)^2$$</div>
 <div class="co how"><b>공식 쓰는 법</b>① 미지수가 있으면 전체 적분이 1이라는 조건으로 먼저 구한다. ② 확률은 구간 적분(넓이). ③ 기댓값은 $xf(x)$를 적분, $E(X^2)$은 $x^2f(x)$를 적분.</div>
 <div class="co warn"><b>실수 주의</b>연속확률변수에서 한 점의 확률은 0이다. $P(X=a)=0$이므로 $P(a\le X\le b)=P(a&lt;X&lt;b)$. $f(x)$의 값 자체는 확률이 아니고 1보다 클 수도 있다.</div>
-<h3 id="s18">10.3-② 정규분포와 표준화</h3>
+<h3 id="s22">10.3-② 정규분포와 표준화</h3>
+<div class="easy"><div class="t">쉽게 말하면</div><p>키, 시험 점수처럼 가운데에 많이 몰리고 양쪽 끝으로 갈수록 드문 것들을 그리면 <b>종 모양</b>이 된다. 이것이 정규분포다.</p>
+<ul><li>$\mu$는 종의 가운데 위치, $\sigma$는 종의 폭이다. $\sigma$가 크면 낮고 넓은 종, 작으면 높고 뾰족한 종.</li><li>$N(70,10^2)$은 "가운데 70, 표준편차 10"이다. 괄호의 두 번째 수는 표준편차의 <b>제곱</b>(분산)이라는 점만 조심한다.</li><li><b>표준화</b> $Z=\dfrac{X-\mu}{\sigma}$는 "평균에서 표준편차 몇 개만큼 떨어졌나"로 바꿔 말하는 것이다. 평균 70, 표준편차 10인 시험에서 90점은 $\tfrac{90-70}{10}=2$, 즉 "평균보다 표준편차 2개만큼 위"다.</li><li><b>68–95–99 규칙</b>: 평균에서 표준편차 1개 안쪽에 약 68%, 2개 안쪽에 약 95%, 3개 안쪽에 약 99%가 들어 있다.</li><li>종은 좌우 대칭이다. 그래서 "1개 바깥 오른쪽"은 $(100-68)\div2=16\%$로 구한다.</li></ul></div>
 <div class="co"><b>왜 중요한가</b>가장 중요한 연속분포다. 표준화는 12장의 전처리와 PCA의 첫 단계로 다시 나온다.</div>
 <div class="dm">$$X\sim N(\mu,\sigma^2):\quad f(x)=\frac{1}{\sqrt{2\pi}\,\sigma}e^{-\frac12\left(\frac{x-\mu}{\sigma}\right)^2}$$</div>
 <ul><li>정리 10-3: ① 기댓값 $\mu$, 분산 $\sigma^2$. ② $x=\mu$에 대해 좌우 대칭이고 최댓값은 $f(\mu)=\dfrac{1}{\sqrt{2\pi}\sigma}$. ③ 변곡점은 $x=\mu\pm\sigma$. ④ $f'(x)=-\dfrac{x-\mu}{\sigma^2}f(x)$.</li><li>표준정규분포 $N(0,1)$: $f(z)=\dfrac{1}{\sqrt{2\pi}}e^{-z^2/2}$.</li><li>정리 10-4(표준화): $Z=\dfrac{X-\mu}{\sigma}\sim N(0,1)$.</li><li>정리 10-5: $P(\mu-\sigma\le X\le\mu+\sigma)=68\%$, $P(\mu-2\sigma\le X\le\mu+2\sigma)=95\%$, $P(\mu-3\sigma\le X\le\mu+3\sigma)=99\%$ (강의 슬라이드 표기).</li></ul>
 <div class="co how"><b>공식 쓰는 법</b>① $N(\mu,\sigma^2)$에서 두 번째 값은 분산이다. $\sigma$는 제곱근을 씌워 구한다. ② 경계값을 $Z=\dfrac{x-\mu}{\sigma}$로 바꾼다. ③ $Z$가 $\pm1,\pm2,\pm3$이면 68, 95, 99 규칙을 쓴다. ④ 한쪽 꼬리는 대칭을 이용한다. 예: $P(Z\ge1)=\dfrac{100-68}{2}=16\%$, $P(Z\ge2)=\dfrac{100-95}{2}=2.5\%$, $P(0\le Z\le1)=34\%$.</div>
 <div class="ex"><div class="t">예제 10-9. 정규분포</div><p>$X\sim N(10,2^2)$</p>
 <ol><li>기댓값 $\mu=10$, 분산 $\sigma^2=4$, 표준편차 $\sigma=2$.</li><li>$\Phi(10)=P(X\le10)$. $x=10$은 평균이고 분포가 평균에 대해 대칭이므로 왼쪽 넓이는 절반. $\Phi(10)=0.5$.</li></ol></div>
-<h3 id="s19">10.3-③ 이항분포의 정규근사와 중심극한정리</h3>
+<h3 id="s23">10.3-③ 이항분포의 정규근사와 중심극한정리</h3>
+<div class="easy"><div class="t">쉽게 말하면</div><ul><li>동전을 100번, 400번처럼 많이 던지면 앞면 횟수의 막대그래프가 종 모양이 된다. 그래서 이항분포를 가운데 $np$, 분산 $npq$인 정규분포로 바꿔 68–95–99 규칙으로 계산한다.</li><li><b>중심극한정리</b>: 주사위 하나의 눈은 1부터 6까지 고르게 나온다. 그런데 주사위 여러 개를 던져 <b>평균</b>을 내는 일을 반복하면 그 평균들은 3.5 근처에 몰린 종 모양이 된다. 원래 모양이 무엇이든 평균은 종 모양이 된다는 것이 이 정리다.</li><li>많이 모아 평균을 낼수록 평균은 덜 흔들린다. 한 명의 점수는 들쭉날쭉해도 36명 평균은 안정적이다. 그래서 평균의 표준편차는 $\sigma$가 아니라 $\dfrac{\sigma}{\sqrt n}$로 작아진다.</li></ul></div>
 <ul><li>정리 10-6: $X\sim B(n,p)$이고 $n$이 크면 $X$는 근사적으로 $N(np,\,np(1-p))$를 따른다. $Z=\dfrac{X-np}{\sqrt{np(1-p)}}$.</li><li>정리 10-7(중심극한정리): 평균 $\mu$, 분산 $\sigma^2$인 모집단에서 크기 $n$인 표본을 뽑을 때, 표본평균 $\bar X$의 분포는 $n\to\infty$에서 $N\left(\mu,\dfrac{\sigma^2}{n}\right)$에 수렴한다. $Z=\dfrac{\bar X-\mu}{\sigma/\sqrt n}$.</li></ul>
 <div class="co"><b>왜 중요한가</b>중심극한정리는 모집단이 정규분포가 아니어도 성립한다. 표본평균의 표준편차는 $\sigma$가 아니라 $\dfrac{\sigma}{\sqrt n}$이라는 점이 핵심이다.</div>
 <div class="ex"><div class="t">예제 10-10. 동전 100번의 정규근사</div><ol><li>$X\sim B\left(100,\tfrac12\right)$. $np=50$, $np(1-p)=25$이므로 $X\approx N(50,5^2)$.</li><li>(a) $45\le X\le55$: $50\pm5=\mu\pm\sigma$. 68%.</li><li>(b) $40\le X\le60$: $\mu\pm2\sigma$. 95%.</li><li>(c) $35\le X\le65$: $\mu\pm3\sigma$. 99%.</li></ol></div>
-<h2 id="s20">11장 상관분석과 회귀분석</h2>
+<h2 id="s24">11장 상관분석과 회귀분석</h2>
+<div class="easy"><div class="t">쉽게 말하면: 11장 전체 그림</div><p>두 가지를 함께 잰다. 예를 들어 공부 시간과 시험 점수.</p>
+<ul><li><b>상관분석</b>: 둘이 같이 움직이는가? 같이 움직이면 얼마나 강하게?</li><li><b>회귀분석</b>: 점들 사이로 가장 잘 맞는 직선을 그어서, 공부 시간을 알면 점수를 예측한다.</li></ul></div>
 <div class="co"><b>왜 중요한가</b>두 변수가 함께 움직이는 정도를 수치로 만들고(상관분석), 한 변수로 다른 변수를 예측하는 직선을 찾는다(회귀분석). 회귀분석은 12장 지도학습의 출발점이다.</div>
-<h3 id="s21">11.1-① 공분산</h3>
+<h3 id="s25">11.1-① 공분산</h3>
+<div class="easy"><div class="t">쉽게 말하면</div><p><b>공분산</b>은 "$X$가 평균보다 클 때 $Y$도 평균보다 큰가"를 숫자로 만든 것이다.</p>
+<ul><li>$(X-\mu_X)(Y-\mu_Y)$를 본다. 둘 다 평균보다 크면 (+)(+)=양수, 둘 다 작으면 (−)(−)=양수, 엇갈리면 음수다. 이것의 평균이 공분산이다.</li><li>양수: 같이 커지고 같이 작아진다(키와 몸무게). 음수: 하나가 커지면 다른 하나는 작아진다(게임 시간과 성적). 0 근처: 직선 관계가 없다.</li><li>빨리 구하는 식은 "곱의 평균 − 평균의 곱", 즉 $E(XY)-E(X)E(Y)$.</li></ul>
+<p><b>결합확률분포표</b>는 두 가지를 동시에 본 표다. 칸 하나 $p(x,y)$는 "$X$가 $x$이고 동시에 $Y$가 $y$일 확률"이다. 한 줄을 다 더하면 그 줄의 값이 나올 확률(주변확률)이 된다. $E(XY)$는 모든 칸에서 ($x$값 × $y$값 × 칸의 확률)을 더한다.</p></div>
 <div class="dm">$$\operatorname{Cov}(X,Y)=E[(X-\mu_X)(Y-\mu_Y)]=E(XY)-\mu_X\mu_Y$$</div>
 <div class="tw"><table><tr><th>성질(정리 11-1)</th><th>식</th></tr><tr><td>자기 자신</td><td>$\operatorname{Cov}(X,X)=V(X)$</td></tr><tr><td>상수</td><td>$\operatorname{Cov}(X,a)=0$</td></tr><tr><td>대칭</td><td>$\operatorname{Cov}(X,Y)=\operatorname{Cov}(Y,X)$</td></tr><tr><td>상수배</td><td>$\operatorname{Cov}(aX,bY)=ab\operatorname{Cov}(X,Y)$</td></tr><tr><td>평행이동</td><td>$\operatorname{Cov}(X+a,Y+b)=\operatorname{Cov}(X,Y)$</td></tr><tr><td>일차변환</td><td>$\operatorname{Cov}(aX+b,cY+d)=ac\operatorname{Cov}(X,Y)$</td></tr><tr><td>분산(정리 11-2)</td><td>$V(aX+bY)=a^2V(X)+b^2V(Y)+2ab\operatorname{Cov}(X,Y)$</td></tr></table></div>
 <ul><li>부호의 뜻: 양수면 한쪽이 클 때 다른 쪽도 큰 경향, 음수면 반대 경향, 0이면 선형 관계가 없다.</li><li>독립이면 $\operatorname{Cov}=0$이고 $V(aX+bY)=a^2V(X)+b^2V(Y)$.</li></ul>
 <div class="co how"><b>공식 쓰는 법</b>결합확률분포표에서 계산하는 순서. ① 주변확률(행 합, 열 합)을 구한다. ② $E(X)$, $E(X^2)$, $E(Y)$, $E(Y^2)$을 주변확률로 구한다. ③ $E(XY)$는 표의 모든 칸에서 $x\cdot y\cdot p(x,y)$를 더한다. ④ $\operatorname{Cov}=E(XY)-E(X)E(Y)$.</div>
 <div class="ex"><div class="t">예제 11-1. 결합확률분포표</div><p>$p(1,1)=\tfrac18$, $p(2,1)=\tfrac14$, $p(3,1)=0$, $p(1,2)=\tfrac18$, $p(2,2)=\tfrac14$, $p(3,2)=\tfrac14$ (앞이 $x$, 뒤가 $y$)</p>
 <ol><li>주변확률: $P(X=1,2,3)=\tfrac14,\tfrac12,\tfrac14$. $P(Y=1,2)=\tfrac38,\tfrac58$.</li><li>(a) $E(X)=1\cdot\tfrac14+2\cdot\tfrac12+3\cdot\tfrac14=2$. $E(X^2)=\tfrac14+2+\tfrac94=\tfrac92$. $V(X)=\tfrac92-4=\tfrac12$.</li><li>(b) $E(Y)=\tfrac38+\tfrac{10}{8}=\tfrac{13}{8}$. $E(Y^2)=\tfrac38+\tfrac{20}{8}=\tfrac{23}{8}$. $V(Y)=\tfrac{23}{8}-\tfrac{169}{64}=\tfrac{15}{64}$.</li><li>(c) $E(XY)=1\cdot1\cdot\tfrac18+2\cdot1\cdot\tfrac14+1\cdot2\cdot\tfrac18+2\cdot2\cdot\tfrac14+3\cdot2\cdot\tfrac14=\tfrac18+\tfrac12+\tfrac14+1+\tfrac32=\tfrac{27}{8}$.</li><li>(d) $\operatorname{Cov}(X,Y)=\tfrac{27}{8}-2\cdot\tfrac{13}{8}=\tfrac18$.</li><li>(e) $V(X+Y)=V(X)+V(Y)+2\operatorname{Cov}(X,Y)=\tfrac{32}{64}+\tfrac{15}{64}+\tfrac{16}{64}=\tfrac{63}{64}$.</li></ol></div>
-<h3 id="s22">11.1-② 상관계수</h3>
+<h3 id="s26">11.1-② 상관계수</h3>
+<div class="easy"><div class="t">쉽게 말하면</div><p>공분산은 단위를 바꾸면 숫자가 달라진다. 키를 cm로 재면 m로 잴 때보다 100배 커진다. 그래서 크기만으로는 "강한 관계"인지 알 수 없다.</p>
+<ul><li>공분산을 두 표준편차로 나누면 단위가 사라지고 항상 $-1$과 $1$ 사이가 된다. 이것이 <b>상관계수</b> $\rho$(로)다.</li><li>$1$: 점들이 오르막 직선 위에 완벽히 있다. $-1$: 내리막 직선 위에 완벽히 있다. $0$: 직선 관계가 없다.</li><li>상관계수는 <b>직선</b> 관계만 본다. U자 모양처럼 뚜렷한 관계가 있어도 0이 나올 수 있다.</li></ul></div>
 <div class="co"><b>왜 중요한가</b>공분산은 단위에 따라 크기가 달라져 비교하기 어렵다. 표준편차로 나눠 $-1$과 $1$ 사이로 맞춘 것이 상관계수다.</div>
 <div class="dm">$$\rho_{XY}=\operatorname{Corr}(X,Y)=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y}=\frac{E(XY)-E(X)E(Y)}{\sqrt{E(X^2)-E(X)^2}\sqrt{E(Y^2)-E(Y)^2}}$$</div>
 <ul><li>정리 11-3: ① $\operatorname{Corr}(X,X)=1$, $\operatorname{Corr}(-X,X)=-1$. ② 대칭. ③ $-1\le\operatorname{Corr}(X,Y)\le1$. ④ $\operatorname{Corr}(aX+b,cY+d)$는 $ac&gt;0$이면 그대로, $ac&lt;0$이면 부호만 바뀐다. ⑤ 독립이면 0.</li><li>해석: 1에 가까우면 강한 양의 선형 관계, $-1$에 가까우면 강한 음의 선형 관계, 0이면 선형 관계 없음.</li></ul>
 <div class="ex"><div class="t">예제 11-2. 상관계수</div><p>$p(x_i,y_j)=\tfrac{1}{18}(x_i+y_j)$, $x,y\in\{0,1,2\}$</p>
 <ol><li>(a) 표를 채운다. 각 칸은 $\tfrac{x+y}{18}$. 예: $p(2,2)=\tfrac{4}{18}$.</li><li>주변확률: $P(X=x)=\tfrac{(x+0)+(x+1)+(x+2)}{18}=\tfrac{3x+3}{18}$이므로 $\tfrac{3}{18},\tfrac{6}{18},\tfrac{9}{18}$. $Y$도 대칭이라 같다.</li><li>$E(X)=\tfrac{0\cdot3+1\cdot6+2\cdot9}{18}=\tfrac43$. $E(X^2)=\tfrac{6+36}{18}=\tfrac73$. $V(X)=\tfrac73-\tfrac{16}{9}=\tfrac59$. $Y$도 같다.</li><li>$E(XY)$: $xy\ne0$인 칸만 계산. $(1,1)$: $1\cdot\tfrac{2}{18}$, $(1,2)$: $2\cdot\tfrac{3}{18}$, $(2,1)$: $2\cdot\tfrac{3}{18}$, $(2,2)$: $4\cdot\tfrac{4}{18}$. 합 $\tfrac{30}{18}=\tfrac53$.</li><li>$\operatorname{Cov}=\tfrac53-\tfrac43\cdot\tfrac43=-\tfrac19$.</li><li>(b) $\operatorname{Corr}=\dfrac{-1/9}{\sqrt{5/9}\sqrt{5/9}}=\dfrac{-1/9}{5/9}=-\dfrac15$.</li></ol></div>
 <div class="co warn"><b>실수 주의</b>"독립이면 상관계수 0"의 역은 성립하지 않는다. 상관계수는 선형 관계만 잰다. $Y=X^2$처럼 완전히 종속이어도 상관계수가 0일 수 있다.</div>
-<h3 id="s23">11.2-① 단순 선형회귀</h3>
+<h3 id="s27">11.2-① 단순 선형회귀</h3>
+<div class="easy"><div class="t">쉽게 말하면</div><p>점 여러 개가 흩어져 있을 때 그 사이를 가장 잘 지나가는 직선을 긋는 일이다.</p>
+<ul><li>직선은 $y=\beta_0+\beta_1x$. $\beta_0$는 $x=0$일 때의 높이(시작점), $\beta_1$은 기울기($x$가 1 늘 때 $y$가 늘어나는 양)다.</li><li>"가장 잘"의 뜻: 각 점과 직선 사이의 세로 거리(오차)를 전부 합쳤을 때 가장 작게.</li><li>공식 $\hat{\boldsymbol\beta}=(A^{\mathsf T}A)^{-1}A^{\mathsf T}\mathbf{b}$는 그 직선의 $\beta_0,\beta_1$을 한 번에 계산해 준다. 모자($\hat{\;}$)는 "계산으로 구한 추정값"이라는 표시다.</li><li>$A$는 숫자 표다. 첫 열을 1로 채우는 이유는 $\beta_0\times1+\beta_1\times x$ 모양을 만들기 위해서다. $\mathbf{b}$는 $y$값들을 세로로 적은 것.</li><li>$A^{\mathsf T}$는 표의 행과 열을 뒤집은 것, $(\;)^{-1}$은 나눗셈 역할이다. 숫자 식 $ax=b$의 답이 $x=\dfrac{b}{a}$인 것과 같은 모양이다.</li><li>실제 계산은 합 네 개($\sum x,\sum x^2,\sum y,\sum xy$)를 구해 $2\times2$ 표에 넣는 것이 전부다.</li></ul></div>
 <div class="co"><b>왜 중요한가</b>정리 11-4의 공식 $\hat{\boldsymbol\beta}=(A^{\mathsf T}A)^{-1}A^{\mathsf T}\mathbf{b}$는 숫자를 주고 직접 계산하게 하는 문제와, 유도 과정을 쓰게 하는 문제 둘 다 가능하다.</div>
 <ul><li>독립변수 $x$, 종속변수 $y$. 특성이 1개면 단순 선형회귀, 2개 이상이면 다중 선형회귀.</li><li>모든 점을 지나는 직선은 없으므로 오차가 가장 작은 직선 $y=\beta_0+\beta_1x$를 찾는다.</li></ul>
 <div class="dm">$$A=\begin{bmatrix}1&amp;x_1\\1&amp;x_2\\\vdots&amp;\vdots\\1&amp;x_n\end{bmatrix},\quad\mathbf{b}=\begin{bmatrix}y_1\\\vdots\\y_n\end{bmatrix},\quad\hat{\boldsymbol\beta}=\begin{bmatrix}\beta_0\\\beta_1\end{bmatrix}=(A^{\mathsf T}A)^{-1}A^{\mathsf T}\mathbf{b}$$</div>
 <div class="co how"><b>공식 쓰는 법</b>① $A$의 첫 열은 전부 1, 둘째 열은 $x$ 값. ② $A^{\mathsf T}A=\begin{bmatrix}n&amp;\sum x\\\sum x&amp;\sum x^2\end{bmatrix}$, $A^{\mathsf T}\mathbf{b}=\begin{bmatrix}\sum y\\\sum xy\end{bmatrix}$. 합 네 개만 구하면 된다. ③ $2\times2$ 역행렬 $\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}^{-1}=\dfrac{1}{ad-bc}\begin{bmatrix}d&amp;-b\\-c&amp;a\end{bmatrix}$. ④ 곱해서 $\beta_0,\beta_1$을 얻는다.</div>
 <div class="ex"><div class="t">예제 11-3. 단순 선형회귀</div><p>데이터 $(0,1),(2,2),(3,4),(5,5)$</p>
 <ol><li>합: $n=4$, $\sum x=10$, $\sum x^2=0+4+9+25=38$, $\sum y=12$, $\sum xy=0+4+12+25=41$.</li><li>$A^{\mathsf T}A=\begin{bmatrix}4&amp;10\\10&amp;38\end{bmatrix}$, $A^{\mathsf T}\mathbf{b}=\begin{bmatrix}12\\41\end{bmatrix}$.</li><li>행렬식 $4\cdot38-10\cdot10=52$. $(A^{\mathsf T}A)^{-1}=\dfrac{1}{52}\begin{bmatrix}38&amp;-10\\-10&amp;4\end{bmatrix}$.</li><li>$\hat{\boldsymbol\beta}=\dfrac{1}{52}\begin{bmatrix}38\cdot12-10\cdot41\\-10\cdot12+4\cdot41\end{bmatrix}=\dfrac{1}{52}\begin{bmatrix}46\\44\end{bmatrix}=\begin{bmatrix}23/26\\11/13\end{bmatrix}\approx\begin{bmatrix}0.88\\0.85\end{bmatrix}$.</li><li>선형회귀식 $y=0.88+0.85x$. 슬라이드의 파이썬 실행 결과와 같다.</li></ol></div>
-<h3 id="s24">11.2-② 정리 11-4의 증명과 다중 선형회귀</h3>
+<h3 id="s28">11.2-② 정리 11-4의 증명과 다중 선형회귀</h3>
+<div class="easy"><div class="t">쉽게 말하면</div><p>증명의 핵심은 <b>그림자</b>다.</p>
+<ul><li>바닥(평면) 위쪽 공중에 점 $\mathbf{b}$가 떠 있다. 바닥 위에서 $\mathbf{b}$와 가장 가까운 곳은 어디인가? 바로 아래, 수직으로 내린 곳이다.</li><li>바닥이 $\operatorname{Col}(A)$다. "$A$의 열들을 이리저리 섞어 만들 수 있는 모든 것"이라는 뜻이고, 직선이 낼 수 있는 모든 예측값의 모임이다.</li><li>실제 데이터 $\mathbf{b}$는 보통 바닥 위에 없다(모든 점을 지나는 직선은 없으니까). 그래서 바닥에서 가장 가까운 점 $A\hat{\boldsymbol\beta}$를 고른다.</li><li>"가장 가까우면 수직이다"를 식으로 적은 것이 $A^{\mathsf T}(\mathbf{b}-A\hat{\boldsymbol\beta})=\mathbf{0}$이고, 이것을 정리하면 공식이 나온다. $\perp$는 수직 기호다.</li></ul>
+<p><b>다중 선형회귀</b>는 입력이 여러 개인 경우다(공부 시간과 수면 시간으로 점수 예측). $A$에 열이 하나 더 늘 뿐 공식은 그대로다.</p></div>
 <div class="co how"><b>공식 쓰는 법</b>증명은 네 문장으로 쓴다. ① 데이터를 대입하면 $A\boldsymbol\beta=\mathbf{b}$. ② $\mathbf{b}$가 $\operatorname{Col}(A)$에 없으면 해가 없으므로 $\lVert\mathbf{b}-A\boldsymbol\beta\rVert$를 최소로 하는 $\hat{\boldsymbol\beta}$를 찾는다. ③ 최소일 때 $A\hat{\boldsymbol\beta}$는 $\mathbf{b}$의 $\operatorname{Col}(A)$ 위로의 정사영이므로 $(\mathbf{b}-A\hat{\boldsymbol\beta})\perp\operatorname{Col}(A)$. ④ 수직 조건을 식으로 쓰면 $A^{\mathsf T}(\mathbf{b}-A\hat{\boldsymbol\beta})=\mathbf{0}$, 즉 $A^{\mathsf T}A\hat{\boldsymbol\beta}=A^{\mathsf T}\mathbf{b}$이고 $A^{\mathsf T}A$가 가역이므로 $\hat{\boldsymbol\beta}=(A^{\mathsf T}A)^{-1}A^{\mathsf T}\mathbf{b}$.</div>
 <ul><li>다중 선형회귀(정리 11-5): $y=\beta_0+\beta_1x_1+\dots+\beta_kx_k$. $A$의 각 행이 $[1\;x_{i1}\;\dots\;x_{ik}]$로 바뀔 뿐 공식은 같다.</li><li>예제 11-4: 데이터 $(2,2,7),(3,4,9),(5,5,10),(7,8,20),(9,9,15)$에서 $A$는 $5\times3$, $A^{\mathsf T}A=\begin{bmatrix}5&amp;26&amp;28\\26&amp;168&amp;178\\28&amp;178&amp;190\end{bmatrix}$, $\hat{\boldsymbol\beta}=(2.45,-2.81,4.35)$, 회귀식 $z=2.45-2.81x+4.35y$.</li><li>코드: <code>AtA = np.dot(A.T, A)</code>, <code>AtA_inv = np.linalg.inv(AtA)</code>, <code>Beta = np.dot(np.dot(AtA_inv, A.T), b)</code>.</li></ul>
 <div class="co warn"><b>실수 주의</b>$A$의 첫 열(1로 채운 열)을 빼먹으면 절편 $\beta_0$가 없는 직선이 된다. $A^{\mathsf T}A$가 가역이 아닌 경우(예: 모든 $x$ 값이 같을 때)에는 공식을 쓸 수 없다.</div>
-<h2 id="s25">12장 머신러닝 기본 개념</h2>
+<h2 id="s29">12장 머신러닝 기본 개념</h2>
+<div class="easy"><div class="t">쉽게 말하면: 12장 전체 그림</div><p>머신러닝은 사람이 규칙을 하나하나 써 주는 대신, 컴퓨터가 <b>예시를 많이 보고 스스로 규칙을 찾게</b> 하는 방법이다. 12장은 세 가지를 묻는다. 어떤 방식으로 배우는가(학습 종류), 제대로 배웠는지 어떻게 확인하는가(데이터 나누기), 성적을 어떻게 매기는가(성능 지표).</p></div>
 <div class="co"><b>왜 중요한가</b>계산보다 용어의 정확한 구분이 중요하다. 지도/비지도/강화학습의 차이, 과대적합과 과소적합, 데이터셋의 역할, 성능 지표 공식이 핵심이다. 지표 계산은 숫자를 주고 구하게 하는 문제로 나온다.</div>
-<h3 id="s26">12.1-① 머신러닝의 종류</h3>
+<h3 id="s30">12.1-① 머신러닝의 종류</h3>
+<div class="easy"><div class="t">쉽게 말하면</div><ul><li><b>지도학습</b>: 정답지가 있는 문제집으로 공부한다. 사진마다 "고양이", "강아지"라는 정답 스티커(<b>레이블</b>)가 붙어 있다. 다 배운 뒤 처음 보는 사진을 맞힌다.</li><li><b>분류</b>는 객관식이다(고양이인가 강아지인가). <b>회귀</b>는 숫자를 맞힌다(이 집은 얼마인가).</li><li><b>비지도학습</b>: 정답지가 없다. 섞여 있는 레고를 색깔이나 모양이 비슷한 것끼리 스스로 나눈다(<b>군집화</b>). 또는 정보가 너무 많을 때 중요한 것만 남겨 줄인다(<b>주성분분석</b>).</li><li><b>강화학습</b>: 게임을 하며 배운다. 잘하면 점수(<b>보상</b>)를 받고, 점수를 많이 받는 행동을 점점 더 한다. 정답을 알려 주는 사람은 없고 점수만 있다.</li></ul></div>
 <ul><li>머신러닝: 기계가 데이터를 분석해 패턴을 찾고 모델을 만드는 알고리즘. 인공지능의 하위 개념.</li></ul>
 <div class="tw"><table><tr><th>종류</th><th>데이터</th><th>목표</th><th>세부</th></tr><tr><td>지도학습</td><td>레이블(정답) 있음</td><td>본 적 없는 데이터를 예측하거나 분류</td><td>분류: 클래스 예측. 회귀: 연속값 출력</td></tr><tr><td>비지도학습</td><td>레이블 없음</td><td>데이터에서 의미 있는 구조 추출</td><td>군집화: 비슷한 것끼리 그룹. 주성분분석: 차원 축소</td></tr><tr><td>강화학습</td><td>환경과 상호작용</td><td>보상을 최대화하는 행동 학습</td><td>게임, 자율주행. 정답 레이블이 아닌 보상함수로 평가</td></tr></table></div>
 <div class="co how"><b>공식 쓰는 법</b>구분하는 질문 순서. ① 정답 레이블이 있는가? 있으면 지도학습. ② 출력이 범주인가 숫자인가? 범주면 분류, 연속적인 숫자면 회귀. ③ 레이블이 없고 묶거나 압축하는가? 비지도학습. ④ 행동하고 보상을 받는가? 강화학습.</div>
-<h3 id="s27">12.1-② 데이터와 학습 과정</h3>
+<h3 id="s31">12.1-② 데이터와 학습 과정</h3>
+<div class="easy"><div class="t">쉽게 말하면</div><ul><li>데이터는 표다. 한 줄이 한 명(<b>샘플</b>), 한 칸이 키나 몸무게 같은 항목(<b>특성</b>)이다.</li><li><b>전처리</b>: 키는 170, 시력은 1.0처럼 숫자 크기가 제각각이면 공평하게 비교하기 어렵다. 그래서 모두 0과 1 사이로 맞추거나, 평균 0과 표준편차 1로 맞춘다.</li><li><b>훈련 데이터</b>는 교과서 문제, <b>검증 데이터</b>는 모의고사, <b>테스트 데이터</b>는 진짜 시험이다. 진짜 시험 문제를 미리 보면 실력을 알 수 없으니 테스트 데이터는 공부할 때 절대 쓰지 않는다.</li><li><b>과대적합</b>: 문제집의 답을 통째로 외웠다. 문제집은 100점인데 새 문제는 못 푼다.</li><li><b>과소적합</b>: 공부를 덜 했다. 문제집도 못 풀고 시험도 못 본다.</li><li><b>교차검증</b>: 문제가 적을 때, 문제를 5묶음으로 나눠 4묶음으로 공부하고 1묶음으로 모의고사를 본다. 모의고사 묶음을 바꿔 가며 5번 한다.</li></ul></div>
 <ul><li>특성행렬 $X$: 행은 샘플(예제), 열은 특성(feature).</li><li>전처리: 특성 값의 범위를 $[0,1]$로 바꾸거나(최소-최대 정규화 $\dfrac{x-\min}{\max-\min}$), 평균 0과 분산 1로 바꾼다(표준화 $\dfrac{x-\mu}{\sigma}$).</li><li>훈련 데이터셋: 모델을 훈련하고 최적화하는 데 쓴다.</li><li>테스트 데이터셋: 훈련에 쓰지 않고, 훈련이 끝난 모델이 새 데이터에서도 일반화되는지 평가하는 데 쓴다. 비율은 보통 7:3 또는 8:2.</li><li>검증 데이터셋: 훈련 데이터의 일부로 만든다. 테스트 전에 과대적합이나 과소적합이 있는지 확인하고 모델을 고른다(모델 선택).</li><li>$k$-교차검증: 훈련 데이터를 같은 크기 $k$개로 나누고, $k-1$개로 훈련하고 1개로 평가한다. 데이터가 부족할 때 쓴다.</li></ul>
 <div class="tw"><table><tr><th></th><th>과소적합</th><th>과대적합</th></tr><tr><td>원인</td><td>모델 용량이 작다(너무 단순)</td><td>모델 용량이 크다(잡음까지 학습)</td></tr><tr><td>훈련 성능</td><td>낮다</td><td>매우 높다</td></tr><tr><td>테스트 성능</td><td>낮다</td><td>낮다</td></tr><tr><td>예</td><td>곡선 데이터에 직선 모델</td><td>차수가 너무 높은 다항회귀, 너무 깊은 의사결정트리</td></tr></table></div>
-<h3 id="s28">12.1-③ 분류 성능 지표</h3>
+<h3 id="s32">12.1-③ 분류 성능 지표</h3>
+<div class="easy"><div class="t">쉽게 말하면</div><p>양치기 소년으로 생각한다. "늑대다!"라고 외치는 것이 <b>양성 예측</b>이다.</p>
+<div class="tw"><table><tr><th>이름</th><th>상황</th></tr><tr><td>TP (진짜 양성)</td><td>늑대가 왔고, "늑대다!"라고 외쳤다. 맞음</td></tr><tr><td>FP (가짜 양성)</td><td>늑대가 없는데 "늑대다!"라고 외쳤다. 헛경보</td></tr><tr><td>FN (가짜 음성)</td><td>늑대가 왔는데 조용히 있었다. 놓침</td></tr><tr><td>TN (진짜 음성)</td><td>늑대가 없고, 조용히 있었다. 맞음</td></tr></table></div>
+<ul><li><b>정확도</b>: 전체 중 맞힌 비율.</li><li><b>정밀도</b>: "늑대다!"라고 외친 것 중 진짜 늑대였던 비율. 헛경보가 많으면 낮다.</li><li><b>재현율</b>: 진짜 늑대가 온 것 중 알아챈 비율. 놓친 것이 많으면 낮다.</li><li><b>F1 점수</b>: 정밀도와 재현율을 하나로 합친 점수. 둘 중 하나라도 낮으면 F1도 낮다.</li></ul>
+<p>정확도만 보면 안 되는 이유: 늑대가 100일 중 5일만 온다면, 매일 조용히 있어도 95일은 맞는다. 정확도는 95%지만 늑대는 한 번도 못 잡았다(재현율 0).</p></div>
 <div class="tw"><table><tr><th></th><th>예측 양성</th><th>예측 음성</th></tr><tr><td>실제 양성</td><td>TP</td><td>FN</td></tr><tr><td>실제 음성</td><td>FP</td><td>TN</td></tr></table></div>
 <div class="dm">$$\text{정확도}=\frac{TP+TN}{TP+TN+FP+FN},\quad\text{정밀도}=\frac{TP}{TP+FP},\quad\text{재현율}=\frac{TP}{TP+FN},\quad F1=2\times\frac{\text{정밀도}\times\text{재현율}}{\text{정밀도}+\text{재현율}}$$</div>
 <ul><li>이름 읽는 법: 뒤 글자(P/N)는 모델의 예측, 앞 글자(T/F)는 그 예측이 맞았는지다. FP는 "양성이라고 예측했는데 틀림", 즉 실제는 음성.</li><li>정밀도는 양성이라고 예측한 것 중 진짜 양성의 비율, 재현율은 실제 양성 중 찾아낸 비율이다.</li></ul>
@@ -253,20 +330,25 @@ a{color:var(--accent)}
 <p>같은 위치끼리 비교하면 일치하는 것은 1, 2, 5, 8, 9, 10번째로 6개. 정확도 $=\tfrac{6}{10}=0.6$.</p></div>
 <div class="ex"><div class="t">예제 12-2. 혼동행렬, 정밀도, 재현율, F1</div><p>$y=[1,0,0,1,1,1,0,1,1,1]$, $\hat y=[0,1,1,1,1,0,1,0,1,0]$</p>
 <ol><li>쌍별 분류: FN, FP, FP, TP, TP, FN, FP, FN, TP, FN.</li><li>개수: $TP=3$, $FN=4$, $FP=3$, $TN=0$. 합 10.</li><li>정밀도 $=\tfrac{3}{3+3}=0.5$.</li><li>재현율 $=\tfrac{3}{3+4}=\tfrac37\approx0.43$.</li><li>$F1=2\times\dfrac{0.5\times\frac37}{0.5+\frac37}=2\times\dfrac{3/14}{13/14}=\dfrac{6}{13}\approx0.46$.</li></ol></div>
-<h3 id="s29">12.1-④ 회귀 성능 지표</h3>
+<h3 id="s33">12.1-④ 회귀 성능 지표</h3>
+<div class="easy"><div class="t">쉽게 말하면</div><p>숫자를 맞히는 문제에서는 "얼마나 빗나갔나"로 점수를 매긴다. 빗나간 양(오차)은 정답 − 예측이다. $y$는 정답, $\hat y$(와이 햇)는 예측, $\bar y$(와이 바)는 정답들의 평균, $N$은 개수다.</p>
+<ul><li><b>MAE</b>: 빗나간 크기(부호를 뗀 값)의 평균.</li><li><b>MSE</b>: 빗나간 양을 제곱해서 평균. 크게 틀린 것에 벌점을 훨씬 많이 준다.</li><li><b>RMSE</b>: MSE에 루트를 씌워 원래 단위로 되돌린 것.</li><li><b>$R^2$</b>: "아무 생각 없이 평균값으로만 찍는 것보다 얼마나 나은가". 1이면 완벽, 0이면 평균으로 찍는 것과 같음, 음수면 그보다도 못함.</li></ul></div>
 <div class="dm">$$MAE=\frac1N\sum\lvert y_i-\hat y_i\rvert,\quad MSE=\frac1N\sum(y_i-\hat y_i)^2,\quad RMSE=\sqrt{MSE}$$</div>
 <div class="dm">$$R^2=1-\frac{SSE}{SST},\quad SSE=\frac1N\sum(y_i-\hat y_i)^2=MSE,\quad SST=\frac1N\sum(y_i-\bar y)^2$$</div>
 <ul><li>MAE, MSE, RMSE는 작을수록 좋다. $R^2$은 1에 가까울수록 좋고, 평균으로만 예측하는 모델이 0이며, 그보다 나쁘면 음수다.</li></ul>
 <div class="co how"><b>공식 쓰는 법</b>① 오차 $y_i-\hat y_i$를 한 줄로 적는다. ② 절댓값의 평균이 MAE, 제곱의 평균이 MSE. ③ $\bar y$를 구하고 $(y_i-\bar y)^2$의 평균이 SST. ④ $R^2=1-\tfrac{MSE}{SST}$.</div>
 <div class="ex"><div class="t">예제 12-3. 회귀 성능 지표</div><p>$y=[1,0,0,1,1,1,0,1,1,1]$, $\hat y=[1,-2,1,1,3,-1,0,3,5,1]$</p>
 <ol><li>오차 $y-\hat y$: $0,2,-1,0,-2,2,0,-2,-4,0$.</li><li>절댓값 합 $2+1+2+2+2+4=13$. $MAE=1.3$.</li><li>제곱 합 $4+1+4+4+4+16=33$. $MSE=3.3$, $RMSE=\sqrt{3.3}\approx1.82$.</li><li>$\bar y=\tfrac{7}{10}=0.7$. $SST=\tfrac{7(0.3)^2+3(0.7)^2}{10}=\tfrac{0.63+1.47}{10}=0.21$.</li><li>$R^2=1-\tfrac{3.3}{0.21}\approx-14.71$. 음수이므로 평균으로 찍는 것보다 못한 모델이다.</li></ol></div>
-<h3 id="s30">12.2 분류 알고리즘 요약</h3>
+<h3 id="s34">12.2 분류 알고리즘 요약</h3>
+<div class="easy"><div class="t">쉽게 말하면</div><ul><li><b>$k$-최근접 이웃</b>: 전학 온 아이가 어느 모둠인지 모를 때, 가장 가까이 앉은 $k$명을 보고 많은 쪽 모둠이라고 정한다.</li><li><b>의사결정트리</b>: 스무고개다. "남자인가?", "나이가 9.5살 이상인가?"처럼 예/아니요 질문을 차례로 던져 답에 도착한다.</li><li><b>불순도</b>: 한 상자에 빨간 구슬과 파란 구슬이 얼마나 섞여 있나. 한 색만 있으면 0, 반반이면 가장 크다.</li><li><b>정보 이득</b>: 질문 하나로 상자를 둘로 나눴더니 얼마나 덜 섞이게 됐나. 클수록 좋은 질문이다.</li><li><b>랜덤 포레스트</b>: 스무고개 나무를 여러 그루 만들어 각자 답하게 하고 다수결로 정한다.</li></ul></div>
 <ul><li>$k$-최근접 이웃($k$-NN): 게으른 학습기. 학습은 훈련 데이터를 저장하는 것으로 끝난다. ① $k$와 거리 기준 선택 ② 새 샘플에서 가장 가까운 $k$개 찾기 ③ 다수결. 장점은 단순하고 훈련이 빠르다는 것, 단점은 분류가 느리고 메모리를 많이 쓴다는 것. $k$에 따라 결과가 달라진다.</li><li>의사결정트리: 루트노드(부모 없음), 부모노드, 자식노드, 리프노드(자식 없음). 해석이 직관적이지만 깊어질수록 과대적합되기 쉽다.</li><li>정보 이득: $IG(D_p,f)=I(D_p)-\sum_j\dfrac{N_j}{N_p}I(D_j)$. 불순도는 지니 $I_G=1-\sum_ip(i\mid t)^2$ 또는 엔트로피 $I_H=-\sum_ip(i\mid t)\log_2p(i\mid t)$.</li><li>랜덤 포레스트: 의사결정트리 여러 개의 앙상블. 여러 분류기의 예측을 결합해 더 정확한 예측을 만든다.</li></ul>
 <div class="ex"><div class="t">예제 12-5. 정보 이득</div><p>부모 $(50,50)$, 자식 $(40,10)$과 $(10,40)$</p>
 <ol><li>부모: $p=(0.5,0.5)$. $I_G=1-0.25-0.25=0.5$, $I_H=1$.</li><li>자식(둘이 대칭): $p=(0.8,0.2)$. $I_G=1-0.64-0.04=0.32$, $I_H=-0.8\log_20.8-0.2\log_20.2\approx0.72$.</li><li>가중치는 각각 $\tfrac{50}{100}$. $IG_G=0.5-(0.5\cdot0.32+0.5\cdot0.32)=0.18$, $IG_H=1-0.72=0.28$.</li></ol></div>
-<h3 id="s31">12.3 회귀분석 알고리즘 요약</h3>
+<h3 id="s35">12.3 회귀분석 알고리즘 요약</h3>
+<div class="easy"><div class="t">쉽게 말하면</div><p>11장은 공식 한 번으로 직선을 구했다. 12장은 같은 직선을 <b>조금씩 고쳐 가며</b> 찾는다. 아무 직선에서 시작해 "얼마나 틀렸나"(비용함수 $J$)를 재고, 9장의 경사 하강법으로 틀린 정도가 줄어드는 쪽으로 기울기와 높이를 조금 옮긴다. 이것을 반복한다. $w$(가중치)는 11장의 $\beta$와 같은 역할이다.</p></div>
 <ul><li>단순 선형회귀 $\hat y=w_0+w_1x$. $w_0$는 편향, 회귀직선과 샘플 사이의 거리는 오차(잔차).</li><li>다중 선형회귀의 가정: ① 특성과 목표변수 사이의 선형 관계 ② 특성끼리 높은 상관관계가 없음 ③ 오차가 정규분포.</li><li>학습: 비용함수 $J(w)=\dfrac{1}{2N}\sum(\hat y_i-y_i)^2$ (MSE에 편의상 $\tfrac12$)를 경사 하강법으로 최소화한다. 9장의 $w\leftarrow w-\eta\nabla J$가 그대로 쓰인다. 학습으로 구한 직선은 정리 11-4의 해와 약간 다를 수 있다.</li><li>다항회귀: 비선형 데이터에 쓴다. 차수가 낮으면 과소적합, 높으면 과대적합.</li></ul>
-<h3 id="s32">12.4 군집화와 주성분분석 요약</h3>
+<h3 id="s36">12.4 군집화와 주성분분석 요약</h3>
+<div class="easy"><div class="t">쉽게 말하면</div><ul><li><b>$k$-평균</b>: 운동장에 깃발 $k$개를 아무 데나 꽂는다. 아이들은 가장 가까운 깃발로 모인다. 깃발을 모인 아이들의 한가운데로 옮긴다. 다시 가까운 깃발로 모인다. 깃발이 더 안 움직일 때까지 반복한다.</li><li><b>주성분분석</b>: 입체 물건을 사진 한 장으로 찍는다면, 모양이 가장 잘 드러나는(가장 넓게 퍼져 보이는) 방향에서 찍어야 한다. 그 방향이 주성분이고, 계산으로는 공분산행렬의 가장 큰 고윳값에 해당하는 고유벡터다.</li></ul></div>
 <ul><li>$k$-평균 군집화: ① 중심점 $k$개를 랜덤 선택 ② 각 샘플을 가장 가까운 중심점에 할당 ③ 할당된 샘플의 평균으로 중심점 이동 ④ 변화가 없을 때까지 반복. 군집 내 오차제곱합 $SSE=\sum_i\sum_jw_{i,j}\lVert\mathbf{x}_i-\boldsymbol\mu_j\rVert_2^2$을 줄인다. $k$를 직접 정해야 한다.</li><li>$k$-평균++: 초기 중심점을 서로 멀리 떨어지게 잡아 더 일관된 결과를 낸다.</li><li>차원 축소: 특성 선택은 원본 특성 일부를 고르고, 특성 추출은 새 특성 공간으로 변환한다.</li><li>주성분분석(PCA): 분산이 가장 큰 방향을 찾아 투영한다. 주성분끼리는 직교하므로 상관관계가 없다. 순서: 표준화, 공분산행렬, 고윳값과 고유벡터, 고윳값 내림차순 정렬, 상위 $k$개 고유벡터 선택, 투영행렬 $W$ 구성, 변환.</li><li>예제 12-11: 두 특성이 양의 상관이므로 표준화 후 공분산행렬은 $\begin{bmatrix}1&amp;r\\r&amp;1\end{bmatrix}$ ($r&gt;0$) 꼴이고 최대 고윳값 $1+r$의 고유벡터는 $\tfrac{1}{\sqrt2}(1,1)$. 투영행렬 $W=\begin{bmatrix}\tfrac{1}{\sqrt2}&amp;\tfrac{1}{\sqrt2}\end{bmatrix}$.</li></ul>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
