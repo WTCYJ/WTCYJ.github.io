@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>인공지능 수학 기말 공식 모음</title>
+<meta name="claude:search" content="인공지능 수학 기말고사 범위의 공식만 모은 암기용 표다. 편미분과 경사 하강법, 확률과 확률분포, 상관분석과 회귀분석, 머신러닝 성능 지표의 공식을 이름, 공식, 한 줄 메모 세 칸으로 정리했다. 위쪽 목차로 단원을 오가며 보는 요약표 형식이다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{ /* layout: sticky chapter bar on top, one reading column, callouts by role */
+  --bg:#f6f7f4; --surface:#ffffff; --ink:#1c2430; --muted:#5d6878; --line:#d9ded6;
+  --accent:#1f6f5c; --accent-soft:#e3f1ec; --warn:#a4491c; --warn-soft:#fbeee4;
+  --how:#2b4f8f; --how-soft:#e8eef9;
+  --display:"Noto Serif KR","Nanum Myeongjo",serif; --body:"IBM Plex Sans KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ color-scheme:dark;
+  --bg:#12171c; --surface:#1a2128; --ink:#e6eaee; --muted:#9aa6b3; --line:#2c363f;
+  --accent:#6fd0b4; --accent-soft:#18322c; --warn:#f0a070; --warn-soft:#3a2518; --how:#93b4f0; --how-soft:#1c2a44; } }
+:root[data-theme="dark"]{ color-scheme:dark;
+  --bg:#12171c; --surface:#1a2128; --ink:#e6eaee; --muted:#9aa6b3; --line:#2c363f;
+  --accent:#6fd0b4; --accent-soft:#18322c; --warn:#f0a070; --warn-soft:#3a2518; --how:#93b4f0; --how-soft:#1c2a44; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4rem}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.75}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);
+  display:flex;gap:.25rem;flex-wrap:wrap;padding:.5rem 1rem;align-items:center}
+nav.bar b{font-family:var(--display);margin-right:.75rem}
+nav.bar a{color:var(--muted);text-decoration:none;padding:.2rem .6rem;border-radius:999px;font-size:.9rem}
+nav.bar a:hover,nav.bar a:focus-visible{background:var(--accent-soft);color:var(--accent);outline:none}
+main{max-width:48rem;margin:0 auto;padding:1.5rem 1rem 5rem}
+header.top h1{font-family:var(--display);font-size:2rem;line-height:1.3;margin:1rem 0 .25rem;text-wrap:balance}
+header.top p{color:var(--muted);margin:.25rem 0 1.5rem}
+h2{font-family:var(--display);font-size:1.6rem;margin:3.5rem 0 1rem;padding-bottom:.4rem;border-bottom:2px solid var(--accent);text-wrap:balance}
+h3{font-family:var(--display);font-size:1.25rem;margin:2.5rem 0 .75rem;color:var(--accent);text-wrap:balance}
+h4{font-size:1.02rem;margin:1.6rem 0 .4rem}
+p{margin:.6rem 0}
+ul,ol{padding-left:1.4rem;margin:.5rem 0}
+li{margin:.45rem 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--accent-soft);padding:.1em .35em;border-radius:4px}
+.tw{overflow-x:auto;margin:.9rem 0}
+table{border-collapse:collapse;width:100%;background:var(--surface);font-size:.95rem}
+th,td{border:1px solid var(--line);padding:.45rem .65rem;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:600}
+.dm{overflow-x:auto;padding:.3rem 0;margin:.5rem 0}
+.co{border-left:4px solid var(--accent);background:var(--accent-soft);padding:.6rem .9rem;margin:.8rem 0;border-radius:0 6px 6px 0}
+.co>b:first-child{display:block;font-size:.8rem;letter-spacing:.04em;color:var(--accent)}
+.co.how{border-color:var(--how);background:var(--how-soft)} .co.how>b:first-child{color:var(--how)}
+.co.warn{border-color:var(--warn);background:var(--warn-soft)} .co.warn>b:first-child{color:var(--warn)}
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.8rem 1.1rem;margin:1.1rem 0}
+.ex>.t{font-weight:700;color:var(--how);margin-bottom:.3rem}
+.easy{background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:.8rem 1.1rem;margin:1.1rem 0}
+.easy>.t{font-weight:700;color:var(--accent);margin-bottom:.3rem}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.8rem 1.1rem;margin:1rem 0}
+.q .hd{display:flex;gap:.6rem;flex-wrap:wrap;align-items:baseline;margin-bottom:.2rem}
+.q .no{font-family:var(--display);font-weight:700;font-size:1.1rem;color:var(--accent)}
+.q .tp{font-size:.82rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 .6rem}
+.q .st{font-size:.82rem;color:var(--warn);font-variant-numeric:tabular-nums}
+.q .jump{margin-left:auto;font-size:.85rem}
+a{color:var(--accent)}
+.part{font-family:var(--display);font-size:1.9rem;margin:4rem 0 0;padding:1rem;background:var(--accent);color:var(--bg);border-radius:8px}
+.final{color:var(--accent);font-weight:700}
+@media print{nav.bar{display:none}.part{break-before:page}.q,.ex{break-inside:avoid}}
+</style></head><body>
+<nav class="bar" aria-label="목차"><b>공식 모음</b><a href="#fs1">9장</a><a href="#fs6">10장</a><a href="#fs11">11장</a><a href="#fs12">12장</a><a href="index.html">개념 정리 →</a><a href="workbook.html">문제집 →</a></nav>
+<main><header class="top"><h1>인공지능 수학 기말 공식 모음</h1><p>9·10·11장과 12장 머신러닝 기본 개념에서 외울 공식만 표로 모았다.</p></header>
+<div class="co how"><b>공식 쓰는 법</b>외울 것만 모았다. 표의 왼쪽은 이름, 가운데는 공식, 오른쪽은 쓸 때 기억할 한 마디다. ★ 표시는 계산 문제에 바로 쓰는 공식이다.</div>
+<h2 id="fs1">9장 편미분과 경사 하강법</h2>
+<h3 id="fs2">미분 기본 규칙</h3>
+<div class="tw"><table><tr><th>원래 식</th><th>미분</th></tr><tr><td>상수 $c$</td><td>$0$</td></tr><tr><td>$x^n$</td><td>$nx^{n-1}$</td></tr><tr><td>$e^{ax}$</td><td>$ae^{ax}$</td></tr><tr><td>$\ln x$</td><td>$\dfrac1x$</td></tr><tr><td>$\sin x$</td><td>$\cos x$</td></tr><tr><td>$\cos x$</td><td>$-\sin x$</td></tr><tr><td>시그모이드 $\sigma(x)=\dfrac{1}{1+e^{-x}}$</td><td>$\sigma'(x)=\sigma(x)(1-\sigma(x))$</td></tr></table></div>
+<h3 id="fs3">편미분, 그래디언트, 방향도함수</h3>
+<div class="tw"><table><tr><th>이름</th><th>공식</th><th>메모</th></tr><tr><td>편도함수</td><td>$\dfrac{\partial f}{\partial x_i}=\lim_{h\to0}\dfrac{f(\dots,x_i+h,\dots)-f(\dots,x_i,\dots)}{h}$</td><td>나머지 글자는 숫자 취급</td></tr><tr><td>그래디언트</td><td>$\nabla f=\left(\dfrac{\partial f}{\partial x_1},\dots,\dfrac{\partial f}{\partial x_n}\right)$</td><td>편미분을 순서대로 묶음</td></tr><tr><td>방향도함수(정의)</td><td>$D_{\mathbf{u}}f=\lim_{h\to0}\dfrac{f(\mathbf{x}+h\mathbf{u})-f(\mathbf{x})}{h}$</td><td>$\mathbf{u}$는 길이 1</td></tr><tr><td>★ 방향도함수(계산)</td><td>$D_{\mathbf{u}}f=\nabla f\cdot\mathbf{u}$</td><td>방향을 먼저 길이로 나눈다</td></tr><tr><td>벡터의 길이</td><td>$\lVert(a,b)\rVert=\sqrt{a^2+b^2}$</td><td></td></tr><tr><td>★ 최대와 최소</td><td>$\max D_{\mathbf{u}}f=\lVert\nabla f\rVert$, $\min D_{\mathbf{u}}f=-\lVert\nabla f\rVert$</td><td>방향은 $\pm\dfrac{\nabla f}{\lVert\nabla f\rVert}$</td></tr><tr><td>★ 경사 하강법</td><td>$\mathbf{x}_{\text{new}}=\mathbf{x}_{\text{old}}-\eta\nabla f(\mathbf{x}_{\text{old}})$</td><td>$\eta$는 학습률</td></tr></table></div>
+<h3 id="fs4">극한, 연속, 연쇄법칙</h3>
+<div class="tw"><table><tr><th>이름</th><th>공식</th><th>메모</th></tr><tr><td>연속</td><td>$\lim_{\mathbf{x}\to\mathbf{a}}f(\mathbf{x})=f(\mathbf{a})$</td><td>극한값 = 함숫값</td></tr><tr><td>극한의 성질</td><td>합, 차, 곱, 몫, 상수배의 극한 = 각 극한끼리 계산</td><td>몫은 분모 극한 $\ne0$</td></tr><tr><td>★ 연쇄법칙 1</td><td>$\dfrac{dz}{dt}=\dfrac{\partial f}{\partial x}\dfrac{dx}{dt}+\dfrac{\partial f}{\partial y}\dfrac{dy}{dt}$</td><td>길마다 곱하고 더한다</td></tr><tr><td>★ 연쇄법칙 2</td><td>$\dfrac{\partial z}{\partial u}=\dfrac{\partial f}{\partial x}\dfrac{\partial x}{\partial u}+\dfrac{\partial f}{\partial y}\dfrac{\partial y}{\partial u}$</td><td>$v$도 같은 모양</td></tr></table></div>
+<h3 id="fs5">라그랑주, 헤시안, 정부호</h3>
+<div class="tw"><table><tr><th>이름</th><th>공식</th><th>메모</th></tr><tr><td>★ 라그랑주 승수법</td><td>$\nabla f=\lambda\nabla g$ 그리고 $g=0$</td><td>후보점의 $f$값을 비교</td></tr><tr><td>제약이 여러 개</td><td>$\nabla f=\lambda_1\nabla g_1+\dots+\lambda_k\nabla g_k$</td><td></td></tr><tr><td>★ 헤시안</td><td>$H=\begin{bmatrix}f_{xx}&amp;f_{xy}\\f_{yx}&amp;f_{yy}\end{bmatrix}$</td><td>$f_{xy}=f_{yx}$</td></tr><tr><td>이차형식</td><td>$\mathbf{x}^{\mathsf T}A\mathbf{x}=ax^2+2bxy+dy^2$</td><td>$A=\begin{bmatrix}a&amp;b\\b&amp;d\end{bmatrix}$</td></tr><tr><td>★ 고윳값($2\times2$)</td><td>$\lambda^2-(a+d)\lambda+(ad-b^2)=0$</td><td>대각합, 행렬식</td></tr><tr><td>양의 정부호</td><td>$\mathbf{x}^{\mathsf T}A\mathbf{x}&gt;0$, 고윳값 모두 양수</td><td>준정부호는 $\ge0$</td></tr><tr><td>음의 정부호</td><td>$\mathbf{x}^{\mathsf T}A\mathbf{x}&lt;0$, 고윳값 모두 음수</td><td>준정부호는 $\le0$</td></tr><tr><td>★ 극소</td><td>$\nabla f(P)=\mathbf{0}$, $H$ 양의 정부호</td><td>그릇 바닥</td></tr><tr><td>★ 극대</td><td>$\nabla f(P)=\mathbf{0}$, $H$ 음의 정부호</td><td>언덕 꼭대기</td></tr><tr><td>★ 안장점</td><td>$\nabla f(P)=\mathbf{0}$, $\det H&lt;0$</td><td>말안장</td></tr></table></div>
+<h2 id="fs6">10장 확률과 확률분포</h2>
+<h3 id="fs7">확률과 베이즈 정리</h3>
+<div class="tw"><table><tr><th>이름</th><th>공식</th><th>메모</th></tr><tr><td>확률</td><td>$P(A)=\dfrac{\lvert A\rvert}{\lvert S\rvert}$</td><td>원하는 경우 ÷ 전체 경우</td></tr><tr><td>★ 조건부 확률</td><td>$P(B\mid A)=\dfrac{P(A\cap B)}{P(A)}$</td><td>세로줄 뒤가 조건</td></tr><tr><td>상호 배타</td><td>$P(A\cap B)=0$</td><td>동시에 안 일어남</td></tr><tr><td>★ 독립</td><td>$P(A\cap B)=P(A)P(B)$</td><td>$P(B\mid A)=P(B)$와 같은 말</td></tr><tr><td>합의 공식</td><td>$P(A\cup B)=P(A)+P(B)-P(A\cap B)$</td><td></td></tr><tr><td>★ 베이즈 정리</td><td>$P(A\mid B)=\dfrac{P(B\mid A)P(A)}{P(B)}$</td><td>사후 = 우도 × 사전 ÷ 주변우도</td></tr><tr><td>★ 분모 구하기</td><td>$P(B)=P(B\mid A)P(A)+P(B\mid A^c)P(A^c)$</td><td></td></tr></table></div>
+<h3 id="fs8">기댓값과 분산</h3>
+<div class="tw"><table><tr><th>이름</th><th>공식</th><th>메모</th></tr><tr><td>★ 기댓값</td><td>$E(X)=\sum x_ip_i$</td><td>값 × 확률의 합</td></tr><tr><td>★ 분산</td><td>$V(X)=E(X^2)-E(X)^2$</td><td>제곱의 평균 − 평균의 제곱</td></tr><tr><td>표준편차</td><td>$SD(X)=\sigma=\sqrt{V(X)}$</td><td></td></tr><tr><td>일차식</td><td>$E(aX+b)=aE(X)+b$, $V(aX+b)=a^2V(X)$</td><td>더한 수는 분산에 영향 없음</td></tr><tr><td>합의 기댓값</td><td>$E(X\pm Y)=E(X)\pm E(Y)$</td><td>항상 성립</td></tr><tr><td>합의 분산(독립)</td><td>$V(X\pm Y)=V(X)+V(Y)$</td><td>빼도 더한다</td></tr></table></div>
+<h3 id="fs9">분포 세 가지</h3>
+<div class="tw"><table><tr><th>이름</th><th>확률</th><th>평균</th><th>분산</th></tr><tr><td>★ 이항분포 $B(n,p)$</td><td>$P(X=x)={}_nC_x\,p^xq^{n-x}$, $q=1-p$</td><td>$np$</td><td>$npq$</td></tr><tr><td>★ 푸아송분포 $P(\lambda)$</td><td>$P(X=k)=\dfrac{\lambda^ke^{-\lambda}}{k!}$</td><td>$\lambda$</td><td>$\lambda$</td></tr><tr><td>★ 정규분포 $N(\mu,\sigma^2)$</td><td>$f(x)=\dfrac{1}{\sqrt{2\pi}\,\sigma}e^{-\frac12\left(\frac{x-\mu}{\sigma}\right)^2}$</td><td>$\mu$</td><td>$\sigma^2$</td></tr><tr><td>표준정규분포 $N(0,1)$</td><td>$f(z)=\dfrac{1}{\sqrt{2\pi}}e^{-\frac{z^2}{2}}$</td><td>$0$</td><td>$1$</td></tr></table></div>
+<h3 id="fs10">연속분포와 정규분포 계산</h3>
+<div class="tw"><table><tr><th>이름</th><th>공식</th><th>메모</th></tr><tr><td>조합</td><td>${}_nC_x=\dfrac{n!}{x!(n-x)!}$</td><td>${}_5C_2=10$</td></tr><tr><td>연속확률</td><td>$P(a\le X\le b)=\int_a^bf(x)\,dx$, $\int_{-\infty}^{\infty}f(x)\,dx=1$</td><td>넓이</td></tr><tr><td>연속 기댓값</td><td>$E(X)=\int xf(x)\,dx$, $E(X^2)=\int x^2f(x)\,dx$</td><td></td></tr><tr><td>적분 규칙</td><td>$\int x^n\,dx=\dfrac{x^{n+1}}{n+1}$</td><td>위 끝 값 − 아래 끝 값</td></tr><tr><td>정규분포 성질</td><td>최댓값 $f(\mu)=\dfrac{1}{\sqrt{2\pi}\sigma}$, 변곡점 $\mu\pm\sigma$, $f'(x)=-\dfrac{x-\mu}{\sigma^2}f(x)$</td><td>$x=\mu$ 대칭</td></tr><tr><td>★ 표준화</td><td>$Z=\dfrac{X-\mu}{\sigma}$</td><td>평균에서 표준편차 몇 개</td></tr><tr><td>★ 68–95–99</td><td>$\mu\pm\sigma$: 68%, $\mu\pm2\sigma$: 95%, $\mu\pm3\sigma$: 99%</td><td>한쪽 꼬리 16%, 2.5%</td></tr><tr><td>푸아송 근사</td><td>$n\ge1000$, $p\le0.01$이면 $B(n,p)\approx P(np)$</td><td></td></tr><tr><td>★ 정규 근사</td><td>$n$이 크면 $B(n,p)\approx N(np,\;np(1-p))$</td><td></td></tr><tr><td>★ 중심극한정리</td><td>$\bar X\approx N\left(\mu,\dfrac{\sigma^2}{n}\right)$, $Z=\dfrac{\bar X-\mu}{\sigma/\sqrt n}$</td><td>표준편차는 $\sigma/\sqrt n$</td></tr></table></div>
+<h2 id="fs11">11장 상관분석과 회귀분석</h2>
+<div class="tw"><table><tr><th>이름</th><th>공식</th><th>메모</th></tr><tr><td>★ 공분산</td><td>$\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)$</td><td>곱의 평균 − 평균의 곱</td></tr><tr><td>공분산 성질</td><td>$\operatorname{Cov}(X,X)=V(X)$, $\operatorname{Cov}(X,a)=0$</td><td></td></tr><tr><td>★ 일차변환</td><td>$\operatorname{Cov}(aX+b,cY+d)=ac\operatorname{Cov}(X,Y)$</td><td>더한 수는 사라짐</td></tr><tr><td>★ 합의 분산</td><td>$V(aX+bY)=a^2V(X)+b^2V(Y)+2ab\operatorname{Cov}(X,Y)$</td><td>독립이면 끝 항 0</td></tr><tr><td>★ 상관계수</td><td>$\rho=\operatorname{Corr}(X,Y)=\dfrac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y}$</td><td>$-1\le\rho\le1$</td></tr><tr><td>상관계수 성질</td><td>$\operatorname{Corr}(aX+b,cY+d)=\pm\operatorname{Corr}(X,Y)$</td><td>$ac&gt;0$이면 $+$, $ac&lt;0$이면 $-$</td></tr><tr><td>독립</td><td>독립이면 $\operatorname{Cov}=0$, $\operatorname{Corr}=0$</td><td>역은 성립 안 함</td></tr><tr><td>★ 회귀 공식</td><td>$\hat{\boldsymbol\beta}=(A^{\mathsf T}A)^{-1}A^{\mathsf T}\mathbf{b}$</td><td>$A$의 첫 열은 1</td></tr><tr><td>★ 단순회귀 재료</td><td>$A^{\mathsf T}A=\begin{bmatrix}n&amp;\sum x\\\sum x&amp;\sum x^2\end{bmatrix}$, $A^{\mathsf T}\mathbf{b}=\begin{bmatrix}\sum y\\\sum xy\end{bmatrix}$</td><td>합 네 개만 구한다</td></tr><tr><td>★ 역행렬($2\times2$)</td><td>$\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}^{-1}=\dfrac{1}{ad-bc}\begin{bmatrix}d&amp;-b\\-c&amp;a\end{bmatrix}$</td><td></td></tr><tr><td>정규방정식</td><td>$A^{\mathsf T}(\mathbf{b}-A\hat{\boldsymbol\beta})=\mathbf{0}\iff A^{\mathsf T}A\hat{\boldsymbol\beta}=A^{\mathsf T}\mathbf{b}$</td><td>잔차가 $\operatorname{Col}(A)$에 수직</td></tr></table></div>
+<h2 id="fs12">12장 머신러닝 기본 개념</h2>
+<h3 id="fs13">분류 지표</h3>
+<div class="tw"><table><tr><th>이름</th><th>공식</th><th>메모</th></tr><tr><td>★ 정확도</td><td>$\dfrac{TP+TN}{TP+TN+FP+FN}$</td><td>전체 중 맞힌 비율</td></tr><tr><td>★ 정밀도</td><td>$\dfrac{TP}{TP+FP}$</td><td>양성이라 한 것 중 진짜</td></tr><tr><td>★ 재현율</td><td>$\dfrac{TP}{TP+FN}$</td><td>실제 양성 중 찾은 것</td></tr><tr><td>★ F1 점수</td><td>$2\times\dfrac{\text{정밀도}\times\text{재현율}}{\text{정밀도}+\text{재현율}}$</td><td></td></tr></table></div>
+<h3 id="fs14">회귀 지표</h3>
+<div class="tw"><table><tr><th>이름</th><th>공식</th><th>메모</th></tr><tr><td>★ MAE</td><td>$\dfrac1N\sum\lvert y_i-\hat y_i\rvert$</td><td>오차 크기의 평균</td></tr><tr><td>★ MSE</td><td>$\dfrac1N\sum(y_i-\hat y_i)^2$</td><td>오차 제곱의 평균</td></tr><tr><td>★ RMSE</td><td>$\sqrt{MSE}$</td><td></td></tr><tr><td>★ $R^2$</td><td>$1-\dfrac{SSE}{SST}$, $SSE=MSE$, $SST=\dfrac1N\sum(y_i-\bar y)^2$</td><td>1에 가까울수록 좋음</td></tr></table></div>
+<h3 id="fs15">그 밖의 공식</h3>
+<div class="tw"><table><tr><th>이름</th><th>공식</th><th>메모</th></tr><tr><td>최소-최대 정규화</td><td>$\dfrac{x-\min}{\max-\min}$</td><td>범위를 0과 1 사이로</td></tr><tr><td>표준화</td><td>$\dfrac{x-\mu}{\sigma}$</td><td>평균 0, 분산 1</td></tr><tr><td>정보 이득</td><td>$IG=I(D_p)-\sum_j\dfrac{N_j}{N_p}I(D_j)$</td><td>부모 불순도 − 자식 가중평균</td></tr><tr><td>지니 불순도</td><td>$I_G=1-\sum_ip_i^2$</td><td>반반이면 0.5</td></tr><tr><td>엔트로피</td><td>$I_H=-\sum_ip_i\log_2p_i$</td><td>반반이면 1</td></tr><tr><td>유클리드 거리 제곱</td><td>$d(\mathbf{x},\mathbf{y})=\sum_i(x_i-y_i)^2$</td><td>k-NN, k-평균</td></tr><tr><td>k-평균 SSE</td><td>$\sum_i\sum_jw_{i,j}\lVert\mathbf{x}_i-\boldsymbol\mu_j\rVert^2$</td><td>군집 안의 흩어짐</td></tr><tr><td>단순 선형회귀 모델</td><td>$\hat y=w_0+w_1x$</td><td>$w_0$는 편향</td></tr><tr><td>회귀 비용함수</td><td>$J(w)=\dfrac{1}{2N}\sum(\hat y_i-y_i)^2$</td><td>경사 하강법으로 줄인다</td></tr><tr><td>PCA 투영</td><td>$\mathbf{z}=W\mathbf{x}$</td><td>$W$는 큰 고윳값의 고유벡터들</td></tr></table></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});</script>
+</body></html>
