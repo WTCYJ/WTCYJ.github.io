@@ -1,5 +1,5 @@
 title: "MONKEY PATCH"
-tagline: "코드를 만들고, 뜯어보고, 끝까지 기록합니다"
+tagline: "의지를 가져라, SeiKa!"
 description: "개발, 웹, 시스템, 리버싱, 포렌식, 안드로이드, 논문과 기술 기록을 다루는 보안 블로그"
 url: "https://wtcyj.github.io"
 baseurl: ""
@@ -45,3 +45,6 @@ kramdown:
   syntax_highlighter: rouge
 
 future: true
+
+# 사이트에서 재생 권한이 있는 음원을 지정합니다. 비워 두면 전투 중 SoundCloud 스트리밍을 사용합니다.
+# battle_music: "/assets/audio/battle.ogg"

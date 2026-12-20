@@ -1,60 +1,33 @@
 (() => {
-  const storageKey = 'monkey-patch-theme';
-  const media = window.matchMedia('(prefers-color-scheme: dark)');
-
-  const readSavedTheme = () => {
-    try {
-      const value = window.localStorage.getItem(storageKey);
-      return value === 'light' || value === 'dark' ? value : null;
-    } catch {
-      return null;
-    }
-  };
-
-  const saveTheme = (theme) => {
-    try {
-      window.localStorage.setItem(storageKey, theme);
-    } catch {
-      // 저장소를 사용할 수 없는 환경에서도 현재 페이지의 전환은 유지합니다.
-    }
-  };
-
-  const preferredTheme = () => readSavedTheme() ?? (media.matches ? 'dark' : 'light');
-
-  const applyTheme = (theme) => {
-    const isDark = theme === 'dark';
-    document.documentElement.dataset.theme = theme;
-    document.documentElement.style.colorScheme = theme;
-
-    const toggle = document.querySelector('#theme-toggle');
-    if (toggle) {
-      toggle.setAttribute('aria-pressed', String(isDark));
-      toggle.setAttribute('aria-label', isDark ? '라이트 모드로 전환' : '다크 모드로 전환');
-      toggle.querySelector('.theme-icon').textContent = isDark ? '☀' : '☾';
-      toggle.querySelector('.theme-label').textContent = isDark ? 'light' : 'dark';
-    }
-
-    const themeColor = document.querySelector('meta[name="theme-color"]');
-    themeColor?.setAttribute('content', isDark ? '#161815' : '#f7f4ea');
-  };
-
-  applyTheme(preferredTheme());
-
+  const key = 'monkey-patch-pixel-theme';
+  function render(value) {
+    const light = value === 'light';
+    document.documentElement.dataset.theme = light ? 'light' : 'dark';
+    document.querySelector('meta[name="theme-color"]').content = light ? '#faf8ff' : '#05040c';
+    const toggle = document.getElementById('theme-toggle');
+    if (toggle) toggle.setAttribute('aria-label', light ? '다크 모드로 전환' : '라이트 모드로 전환');
+  }
+  function restore() {
+    try { render(localStorage.getItem(key)); } catch { render('dark'); }
+  }
+  restore();
+  window.addEventListener('storage', restore);
   document.addEventListener('DOMContentLoaded', () => {
-    applyTheme(preferredTheme());
-
-    document.querySelector('#theme-toggle')?.addEventListener('click', () => {
-      const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      saveTheme(nextTheme);
-      applyTheme(nextTheme);
+    restore();
+    if (document.body.classList.contains('player-only')) return;
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      render(next);
+      try { localStorage.setItem(key, next); } catch {}
     });
-  });
-
-  media.addEventListener?.('change', (event) => {
-    if (!readSavedTheme()) applyTheme(event.matches ? 'dark' : 'light');
-  });
-
-  window.addEventListener('storage', (event) => {
-    if (event.key === storageKey) applyTheme(preferredTheme());
+    const search = document.querySelector('.tools .find');
+    const input = document.getElementById('q');
+    document.addEventListener('keydown', e => {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input, textarea, [contenteditable], dialog')) return;
+      e.preventDefault();
+      if (input) input.focus();
+      else location.href = search.href;
+    });
+    if (input && location.hash === '#q') input.focus({preventScroll:true});
   });
 })();
