@@ -4,28 +4,17 @@ layout: default
 
 {% assign c = site.data.categories | where: "key", page.category | first %}
 
+
 <article class="post-layout">
   <header class="post-header">
-    <div class="post-heading-copy">
-      <a href="{{ '/category/' | append: c.slug | append: '/' | relative_url }}" class="post-tag tag-{{ c.color | default: 'cocoa' }}">{{ page.category }}</a>
-      <h1 class="post-title">{{ page.title }}</h1>
-      <div class="post-meta">
-        <span>{{ page.date | date: "%Y.%m.%d" }}</span>
-        {% if page.author %}<span>{{ page.author }}</span>{% endif %}
-        {% if page.tags.size > 0 %}<span>{{ page.tags | join: " / " }}</span>{% endif %}
-      </div>
-    </div>
-    <figure class="post-mood">
-      <img src="{{ '/assets/img/monkey-patch/pout-monkey.png' | relative_url }}" alt="입을 내민 원숭이">
-      <figcaption>오늘도 하나 뜯어봄.</figcaption>
-    </figure>
+    <a class="topic" href="{{ '/category/' | append: c.slug | append: '/' | relative_url }}">{{ page.category }} {% include icon.html id="chev" %}</a>
+    <h1>{{ page.title | escape }}</h1>
+    <p>{{ page.date | date: "%Y.%m.%d" }} · {{ page.author | default: site.author.name }}</p>
+    <div class="hash-list">{% for tag in page.tags %}<span>#{{ tag | escape }}</span>{% endfor %}</div>
   </header>
-
   <div class="post-body">{{ content }}</div>
-
   <footer class="post-footer">
-    <a href="javascript:history.back()" class="back-btn">← 뒤로</a>
-    <a href="{{ '/posts/' | relative_url }}" class="back-btn">전체 글</a>
-    <a href="#" class="back-btn">↑ top</a>
+    <a href="{{ '/posts/' | relative_url }}">← 전체 글</a>
+    <a href="#">↑ 맨 위로</a>
   </footer>
 </article>

@@ -1,74 +1,46 @@
 ---
 layout: default
-title: About
+title: 소개
 permalink: /about/
 ---
 
 {% assign p = site.data.profile %}
 
+
 <div class="about-layout">
-
-  <div class="about-head">
-    <img class="about-avatar" src="{{ '/assets/img/monkey-patch/pout-monkey.png' | relative_url }}" alt="입을 내민 원숭이">
-    <div>
-      <h1 class="about-name">{{ p.name }}{% if p.real_name %} <span class="about-realname">{{ p.real_name }}</span>{% endif %}</h1>
-      <div class="about-role">{{ p.role }}</div>
-      {% if p.affiliations.size > 0 %}
-        <div class="profile-affil">
-          {% for a in p.affiliations %}<span>{{ a }}</span>{% endfor %}
-        </div>
-      {% endif %}
+  <header class="sheet">
+    <div class="avatar-grid"><img class="about-avatar" src="{{ '/assets/pixel/traveler.png' | relative_url }}" alt=""></div>
+    <div class="sheet-info">
+      <div class="role">SECURITY RESEARCHER &amp; EDUCATOR</div>
+      <h1>{{ p.real_name }} <span>@{{ p.name }}</span></h1>
+      <p>{{ p.role }}</p>
     </div>
-  </div>
-
-  {% if p.tags.size > 0 %}
-    <div class="hash-list" style="margin-bottom:1.5rem;">
-      {% for t in p.tags %}<span class="hash-tag">#{{ t }}</span>{% endfor %}
-    </div>
-  {% endif %}
-
-  <p class="about-bio">{{ p.bio }}</p>
-
-  {% if p.now.size > 0 %}
-  <div class="section-header">
-    <span class="section-label">now — 하고 있는 것</span>
-    <div class="section-line"></div>
-  </div>
-
-  <div class="now-list">
-    {% for n in p.now %}
-      <div class="now-item">
-        <span class="now-dot"></span>
-        <div>
-          <div class="now-text">{{ n.text }}</div>
-          {% if n.note and n.note != '' %}<div class="now-note">{{ n.note }}</div>{% endif %}
-        </div>
+  </header>
+  <p class="bio"><b>*</b> {{ p.bio }}</p>
+  <section>
+    <h2 class="section-header">{% include icon.html id="folder" %} 경력 및 소속</h2>
+    {% for job in p.career %}
+      <div class="career">
+        {% include icon.html id=job.icon %}
+        <div>{{ job.title }} {% if job.status %}<small{% if job.status == '현직' %} class="active"{% endif %}>{{ job.status }}</small>{% endif %}</div>
+        <span>{{ job.org }}</span>
       </div>
     {% endfor %}
-  </div>
-  {% endif %}
-
-  {% if p.timeline.size > 0 %}
-  <div class="section-header" style="margin-top:2.5rem;">
-    <span class="section-label">timeline — 이력</span>
-    <div class="section-line"></div>
-  </div>
-
-  <div class="timeline">
-    {% for t in p.timeline %}
-      <div class="tl-item">
-        <div class="tl-period">{{ t.period }}</div>
-        <div class="tl-title">{{ t.title }}</div>
-        {% if t.org and t.org != '' %}<div class="tl-org">{{ t.org }}</div>{% endif %}
-        {% if t.desc and t.desc != '' %}<div class="tl-desc">{{ t.desc }}</div>{% endif %}
+  </section>
+  <section>
+    <h2 class="section-header">{% include icon.html id="star" %} 수상 및 활동</h2>
+    {% for award in p.awards %}
+      <div class="career">
+        {% include icon.html id="star" %}
+        <div>{{ award.title }} <strong>{{ award.result }}</strong></div>
+        <span>{{ award.org }}</span>
       </div>
     {% endfor %}
-  </div>
-  {% endif %}
+  </section>
 
   {% if p.skills.size > 0 %}
   <div class="section-header" style="margin-top:2rem;">
-    <span class="section-label">skills</span>
+    <span class="section-label">기술</span>
     <div class="section-line"></div>
   </div>
 
@@ -83,14 +55,14 @@ permalink: /about/
   {% endif %}
 
   <div class="section-header" style="margin-top:2.5rem;">
-    <span class="section-label">categories — 무엇을 쓰는가</span>
+    <span class="section-label">카테고리</span>
     <div class="section-line"></div>
   </div>
 
   <div class="categories-grid">
     {% for c in site.data.categories %}
-      <a href="/category/{{ c.slug }}/" class="cat-card" data-color="{{ c.color }}">
-        <span class="cat-icon">{{ c.icon }}</span>
+      <a href="{{ '/category/' | append: c.slug | append: '/' | relative_url }}" class="cat-card" data-color="{{ c.color }}">
+        {% include icon.html id=c.slug %}
         <div class="cat-name">{{ c.name }}</div>
         <div class="cat-count">{{ site.posts | where: "category", c.key | size }} posts</div>
       </a>
@@ -98,13 +70,13 @@ permalink: /about/
   </div>
 
   <div class="section-header">
-    <span class="section-label">contact</span>
+    <span class="section-label">링크</span>
     <div class="section-line"></div>
   </div>
 
   <div class="link-list">
     {% for l in p.links %}
-      <a href="{{ l.url }}" class="btn-neon"{% if l.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ l.name }} ↗</a>
+      <a href="{{ l.url | relative_url }}" class="btn-neon"{% if l.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ l.name }} ↗</a>
     {% endfor %}
   </div>
 

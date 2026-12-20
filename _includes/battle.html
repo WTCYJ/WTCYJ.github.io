@@ -1,0 +1,59 @@
+<section class="encounter wrap" id="battle" aria-label="WA! Sans">
+  <div class="foe-grid"><img src="{{ '/assets/pixel/sans.png' | relative_url }}" alt="샌즈" loading="lazy"></div>
+  <div class="invite">
+    <h2>{% include icon.html id="star" %} WA! Sans</h2>
+    <p>* 끔찍한 시간을 보내고 싶어?</p>
+    <button class="fight-btn" type="button" data-battle>{% include icon.html id="heart" %} 전투 시작</button>
+    <a class="prize" href="{{ '/assets/pixel/sans.png' | relative_url }}" download="Sans.png" hidden>샌즈 PNG ↓</a>
+  </div>
+</section>
+<dialog id="duel" aria-label="샌즈와의 전투">
+  <div class="battle-body" tabindex="-1">
+    <div class="fight-top">
+      <b id="turn">TURN 01</b>
+      <div class="enemy-hp">샌즈 회피 <progress max="10" value="0"></progress><span>0 / 10</span></div>
+      <button id="battle-track" title="전투 음악 (M)" aria-label="전투 음악" aria-pressed="true">OST</button>
+      <button id="battle-audio" aria-label="효과음">♪</button>
+      <button type="button" class="open-mix" aria-haspopup="dialog" aria-controls="mixer" aria-label="소리 설정" title="소리 설정 (V)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 4h3V2h5v2h10v2H9v2H4V6H1zM1 13h10v-2h5v2h3v2h-3v2h-5v-2H1z"/></svg></button>
+      <button id="freeze" aria-label="일시 정지" title="일시 정지 (P)">Ⅱ</button>
+      <button class="quit" aria-label="전투 나가기" title="나가기 (Esc)">×</button>
+    </div>
+    <div class="stage">
+      <div class="phase"><small id="pattern-num"></small><strong id="pattern"></strong></div>
+      <div class="opponent"><img src="{{ '/assets/pixel/sans.png' | relative_url }}" alt="샌즈"><i class="slash" aria-hidden="true"></i><span id="damage"></span></div>
+      <p id="bubble"></p>
+    </div>
+    <div class="arena">
+      <canvas width="400" height="174" id="field" aria-label="전투 영역. 방향키 또는 터치로 하트를 움직이세요."></canvas>
+      <div id="message" aria-live="polite"></div>
+      <div id="choices" hidden></div>
+      <div id="time-left" hidden></div>
+    </div>
+    <div class="player-bar"><b>SeiKa</b><span>LV 19</span> <label for="health">HP</label><progress max="92" value="92" id="health"></progress><b id="life"></b><span id="stock"></span></div>
+    <div id="commands">
+      <button data-act="0"><svg viewBox="0 0 16 16"><path d="M13 0h3v3L7 12l2 2-1 1-3-2-3 3-2-2 3-3-2-3 1-1 2 2z"/></svg>공격</button>
+      <button data-act="1"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 0l7 3v6l-3 4-4 3-4-3-3-4V3zM8 3L4 5v4l4 4z"/></svg>행동</button>
+      <button data-act="2"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M5 0h6v2h-1v3h2v2h2v7h-2v2H4v-2H2V7h2V5h2V2H5zM7 4v3H5v2h6V7H9V4z"/></svg>아이템</button>
+      <button data-act="3"><svg viewBox="0 0 16 16"><path d="M7 0h2v4h1v2h2v1h4v2h-4v1h-2v2H9v4H7v-4H6v-2H4V9H0V7h4V6h2V4h1z"/></svg>자비</button>
+    </div>
+    <div id="combat-controls" hidden><button class="fight-btn" id="special"></button></div>
+    <div id="end-controls" hidden>
+      <a class="prize fight-btn" href="{{ '/assets/pixel/sans.png' | relative_url }}" download="Sans.png">샌즈 PNG 저장 ↓</a>
+      <button class="fight-btn" id="again">다시 도전</button>
+      <button class="quit fight-btn">돌아가기</button>
+    </div>
+    <div id="hero-stat"></div>
+    <p id="help"></p>
+    <div id="duel-stream" hidden>
+      <div id="cloud-player"></div>
+      <div id="cloud-error" hidden>
+        음악을 불러오지 못했습니다.
+        <button type="button" id="cloud-pick">음원 선택</button>
+        <a href="https://soundcloud.com/angrysausage/toby-fox-undertale" target="_blank" rel="noopener noreferrer">SoundCloud ↗</a>
+      </div>
+    </div>
+  </div>
+  <audio id="duel-bgm" preload="none" loop data-track="{% if site.battle_music %}{{ site.battle_music | relative_url | escape }}{% endif %}"></audio>
+  <input id="duel-file" type="file" accept="audio/*,.ogg" hidden>
+</dialog>
+<script defer src="{{ '/assets/js/battle.js' | relative_url }}"></script>

@@ -1,0 +1,7 @@
+{% assign post = include.entry %}
+<a class="row" href="{{ post.url | relative_url }}"
+  {% if include.search %}data-category="{{ post.category | escape }}" data-search="{{ post.title | append: ' ' | append: post.category | downcase | escape }} {{ post.tags | join: ' ' | downcase | escape }} {{ post.excerpt | strip_html | downcase | escape }}"{% endif %}>
+  <div class="meta"><span>{{ post.category }}</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time></div>
+  <h3>{{ post.title | escape }}</h3>
+  {% include icon.html id="chev" %}
+</a>

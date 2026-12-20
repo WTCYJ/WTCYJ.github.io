@@ -1,92 +1,33 @@
-# ────────────────────────────────────────────────
-#  프로필 / 이력 — 이 파일만 고치면 about 페이지와
-#  사이드바 프로필 카드가 같이 바뀝니다.
-#  (항목을 지우면 해당 섹션 자체가 안 보입니다)
-# ────────────────────────────────────────────────
-
-initials: "Se"          # 아바타에 들어갈 글자
-name: "SeiKa"            # 핸들 / 활동명
+name: "SeiKa"
 real_name: "김예준"
-role: "컨설턴트"
-tagline: "보안과 개발을 탐구하고 기록합니다."
+role: "AND-LAB 연구소장 · 컨설턴트 · 전문강사"
+bio: "보안 연구와 교육을 합니다. 직접 실험하며 배운 웹과 모바일 보안, 개발 이야기를 이곳에 기록합니다."
+career:
+  - title: AND-LAB 연구소장
+    org: AND-LAB
+    icon: system
+  - title: HSPACE KNIGHTS 해킹팀 소속
+    org: HSPACE
+    icon: reversing
+  - title: 컨설턴트 · 전문강사
+    org: 유니브 컨설팅
+    status: 현직
+    icon: folder
+  - title: SW 입시센터 강사
+    org: 메가스터디 SW 입시센터
+    status: 전직
+    icon: book
+  - title: 청소년 IT 학술대회 및 대학생 IT 논문 경진대회 심사위원
+    org: KITPA
+    icon: paper
+awards:
+  - title: 화이트햇스쿨 4기
+    org: KISA
+    result: TOP 20
+  - title: HSPACE KNIGHTS FRONTIER 2기 우수 수료
+    org: HSPACE
+    result: 1등
 
-# 소속 (프로필 카드에 줄바꿈으로 표시)
-affiliations:
-  - "가천대학교 스마트보안학과"
-  - "화이트햇스쿨"
-  - "유니브 컨설팅"
-  - "HSPACE KNIGHTS"
-
-# 프로필 해시태그
-tags:
-  - "정보보안"
-  - "면접컨설팅"
-  - "자료구조/알고리즘"
-  - "자소서관리"
-
-bio: >
-  웹/모바일 취약점 분석, CTF, 버그바운티, 보안 도구 개발을 하고 있습니다.
-  실습하고 분석한 것들을 정리해 이 블로그에 남깁니다.
-
-# ── 지금 하고 있는 것 ──────────────────────────
-now:
-  - text: "화이트햇스쿨 4기"
-    note: "2026.06 — 정보보안 교육 과정 참여 중"
-  - text: "유니브 컨설팅 컨설턴트"
-    note: "2026.08 — 마이스터고·특목고 입시 및 대입 입시 준비"
-  - text: "HSPACE Knight Frontier 2기"
-    note: "2026.04 —"    # 활동 내용을 뒤에 덧붙일 수 있습니다
-  - text: "HSPACE KNIGHTS"
-    note: "2026.10 —"
-
-# ── 이력 (최신순) ──────────────────────────────
-timeline:
-  - period: "2026.10 —"
-    title: "HSPACE Knights"
-    org: "HSPACE"
-    desc: ""
-  - period: "2026.09 —"
-    title: "안드로이드 학습 LAB 팀장"
-    org: ""
-    desc: "안드로이드 해킹 기초·모의해킹 교육, 프로젝트 피드백."
-  - period: "2026.08"
-    title: "청소년 IT 학술대회 및 대학생 IT 논문 경진대회 심사위원"
-    org: "한국정보기술진흥원"
-    desc: "학생 논문·발표 질의 및 점수 채점."
-  - period: "2026.07 – 09"
-    title: "Digital Forensics Challenge 2026"
-    org: "국가정보원"
-    desc: "학생팀 7등."
-  - period: "2026.06"
-    title: "한국 인공지능 올림피아드(KOAI) STAFF"
-    org: "한국정보기술진흥원"
-    desc: "참가자 관리, 대회 진행 및 질의응답."
-  - period: "2026.06 —"
-    title: "화이트햇스쿨 4기"
-    org: "KISA"
-    desc: ""
-  - period: "2026.08 —"
-    title: "컨설턴트"
-    org: "유니브 컨설팅"
-    desc: "마이스터고·특목고 입시 및 대입 입시 준비."
-  - period: "2026.04 —"
-    title: "HSPACE Knight Frontier 2기"
-    org: "HSPACE"
-    desc: "우수 수료."
-  - period: "2025.12 – 2026.07"
-    title: "메가스터디 SW 입시센터 강사"
-    org: "메가스터디 SW 입시센터"
-    desc: "고등 입시부 — 대회·활동 준비 지도 및 개념 풀이."
-  - period: "재학 중"
-    title: "스마트보안학과"
-    org: "가천대학교"
-    desc: "정보보안 전공."
-  - period: "2026"
-    title: "기술 블로그 운영"
-    org: "wtcyj.github.io"
-    desc: "취약점 분석, CTF 라이트업, 논문 리뷰를 기록."
-
-# ── 기술 스택 ──────────────────────────────────
 skills:
   - group: "language"
     items: ["Python", "C / C++", "JavaScript", "Solidity", "Bash", "Rust", "Go", "Ruby", "Java"]

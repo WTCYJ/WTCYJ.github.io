@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f7f4ea">
-  <title>{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+  <meta name="theme-color" content="#05040c">
+  <title>{% if page.title %}{{ page.title | escape }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
   <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/controls.js' | relative_url }}"></script>
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
-  <meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
+  <meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 | escape }}{% else %}{{ site.description }}{% endif %}">
+  {% if page.layout == "post" %}
   <script>
     MathJax = {
       tex: {
@@ -22,50 +24,80 @@
     };
   </script>
   <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  {% endif %}
+  {% if page.url == '/' %}<link rel="stylesheet" href="{{ '/assets/css/battle.css' | relative_url }}">{% endif %}
+  <link rel="icon" href="{{ '/assets/pixel/heart.svg' | relative_url }}">
 </head>
 <body>
 
-<header class="site-header">
-  <div class="header-top">
-    <a href="{{ '/' | relative_url }}" class="nav-logo" aria-label="MONKEY PATCH 홈">
-      <img src="{{ '/assets/img/monkey-patch/pout-monkey.png' | relative_url }}" alt="" class="nav-monkey">
-      <span><strong class="logo-text">MONKEY PATCH</strong><small>SECURITY · BUILD · RESEARCH</small></span>
-    </a>
-    <nav class="utility-nav" aria-label="유틸리티 메뉴">
-      <a href="{{ '/' | relative_url }}">home</a>
-      <a href="{{ '/posts/' | relative_url }}">posts</a>
-      <a href="{{ '/about/' | relative_url }}">about</a>
-      <a href="https://github.com/WTCYJ" target="_blank" rel="noopener">github</a>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="다크 모드로 전환" aria-pressed="false">
-        <span class="theme-icon" aria-hidden="true">☾</span>
-        <span class="theme-label">dark</span>
-      </button>
-    </nav>
+
+{% include symbols.html %}
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+{% assign home = false %}{% if page.url == '/' %}{% assign home = true %}{% endif %}
+<header class="{% if home %}start{% else %}compact{% endif %}">
+  <div class="wrap bar">
+    <a class="brand" href="{{ '/' | relative_url }}">{% include icon.html id="heart" %} {{ site.data.profile.name }}</a>
+    <div class="tools">
+      <a class="github" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener">GitHub {% include icon.html id="out" %}</a>
+      <button type="button" id="record" aria-controls="music" aria-expanded="false" aria-label="Undertale OST 켜기" title="Undertale OST (M)"><span class="disc"></span><span>OST</span></button>
+      <button type="button" id="effects" aria-label="효과음" aria-pressed="true" title="효과음 켜기 / 끄기"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M1 7h4V5h2V3h3v14H7v-2H5v-2H1z"/><path class="waves" d="M12 7h2v6h-2zm3-3h2v2h-2zm2 2h2v8h-2zm-2 8h2v2h-2z"/><path class="muted" d="M12 7h2v2h-2zm4 0h2v2h-2zm-2 2h2v2h-2zm-2 2h2v2h-2zm4 0h2v2h-2z"/></svg></button>
+      <button type="button" class="open-mix" aria-haspopup="dialog" aria-controls="mixer" aria-label="소리 설정" title="소리 설정 (V)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 4h3V2h5v2h10v2H9v2H4V6H1zM1 13h10v-2h5v2h3v2h-3v2h-5v-2H1z"/></svg></button>
+      <a class="find" href="{{ '/posts/' | relative_url }}#q" aria-label="검색" title="검색 (/)">{% include icon.html id="search" %}</a>
+      <button type="button" id="theme-toggle" aria-label="화면 밝기 전환">{% include icon.html id="sun" %}{% include icon.html id="moon" %}</button>
+    </div>
   </div>
-  <nav class="category-nav" aria-label="글 카테고리">
-    {% for c in site.data.categories %}
-      <a href="{{ '/category/' | append: c.slug | append: '/' | relative_url }}"{% if page.cat_key == c.key or page.category == c.key %} class="is-current"{% endif %}>{{ c.name }}</a>
-    {% endfor %}
+  {% if home %}
+  <div class="intro">
+    <div class="fireflies" aria-hidden="true">{% for i in (1..17) %}<i></i>{% endfor %}</div>
+    <h1><img src="{{ '/assets/pixel/title.svg' | relative_url }}" alt="{{ site.title }}"></h1>
+    <p class="speech"><b aria-hidden="true">*</b> {{ site.tagline }} <span aria-hidden="true"></span></p>
+  </div>
+  {% endif %}
+  <nav class="wrap actions" aria-label="주 메뉴">
+    <a href="{{ '/' | relative_url }}"{% if home %} aria-current="page"{% endif %}>{% include icon.html id="home" %} 홈</a>
+    <a href="{{ '/posts/' | relative_url }}"{% if page.url == '/posts/' or page.layout == 'post' %} class="current"{% endif %}>{% include icon.html id="book" %} 전체 글</a>
+    <a href="{{ '/' | relative_url }}#categories"{% if page.layout == 'category' %} class="current"{% endif %}>{% include icon.html id="folder" %} 카테고리</a>
+    <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>{% include icon.html id="user" %} 소개</a>
   </nav>
+  {% if home %}<div class="below-menu"><div class="keymap"><span><kbd>←</kbd> <kbd>→</kbd> 이동</span><span><kbd>Enter</kbd> 선택</span><span><kbd>M</kbd> 음악</span></div><button type="button" class="battle-link" title="전투 시작 (B)" data-battle>{% include icon.html id="star" %} 전투 시작</button></div>{% endif %}
 </header>
-
-{% if page.url == '/' or page.url == '/posts/' or page.layout == 'category' %}
-  <div class="shell">
-    {% include sidebar.html %}
-    <main>{{ content }}</main>
+<aside id="music" aria-label="음악 플레이어" hidden>
+  <div class="music-top"><span class="disc"></span><div><b>Undertale</b><small>Toby Fox · OST 071</small></div><button type="button" class="open-mix" aria-haspopup="dialog" aria-controls="mixer" aria-label="소리 설정" title="소리 설정 (V)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 4h3V2h5v2h10v2H9v2H4V6H1zM1 13h10v-2h5v2h3v2h-3v2h-5v-2H1z"/></svg></button><button class="close" aria-label="음악 끄기" type="button">×</button></div>
+  <div id="stream"></div>
+  <p id="music-status" role="status"></p>
+  <div class="music-links"><a href="https://tobyfox.bandcamp.com/track/undertale" target="_blank" rel="noopener">Bandcamp ↗</a><a id="detach" href="{{ '/' | relative_url }}?player=1" target="_blank" rel="noopener">별도 창 ↗</a><button type="button" id="pick">내 음원 선택</button></div>
+  <input id="music-file" type="file" accept="audio/*" hidden>
+  <audio id="audio" controls loop hidden></audio>
+</aside>
+<dialog id="mixer" aria-labelledby="mixer-title">
+  <div class="mix-heading">
+    <h2 id="mixer-title">{% include icon.html id="heart" %} 소리 설정</h2>
+    <button type="button" id="mix-close" aria-label="설정 닫기" title="닫기 (Esc)">×</button>
   </div>
-{% else %}
-  <div class="shell shell--solo">{{ content }}</div>
-{% endif %}
-
-<footer class="site-footer">
-  <div><strong>MONKEY PATCH</strong> · Security &amp; Technology Research</div>
-  <div class="footer-links">© 2026 {{ site.data.profile.name }} · <a href="https://github.com/WTCYJ/WTCYJ.github.io">source</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></div>
-  <details class="photo-credit">
-    <summary>사진 출처</summary>
-    <span><a href="https://commons.wikimedia.org/wiki/File:Orangutan_face_in_S%C3%A3o_Paulo_Zoo.jpg">Wilfredor · CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Rhesus_macaque_closeup.jpg">Adhish dulal · CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:A_monkey_yawning_in_India,_2012.jpg">Pramodv1993 · CC BY-SA 4.0</a> · 원인을 찾은 원숭이 짤: 사용자 제공</span>
-  </details>
+  <div class="mix-row">
+    <label for="mix-music">블로그 OST</label><output for="mix-music">60%</output>
+    <input id="mix-music" type="range" min="0" max="100" value="60" autofocus>
+  </div>
+  <div class="mix-row">
+    <label for="mix-battle">전투 OST</label><output for="mix-battle">60%</output>
+    <input id="mix-battle" type="range" min="0" max="100" value="60">
+  </div>
+  <div class="mix-row">
+    <label for="mix-effects">효과음</label><output for="mix-effects">75%</output>
+    <input id="mix-effects" type="range" min="0" max="100" value="75">
+  </div>
+  <div class="mix-actions">
+    <button type="button" id="mix-reset">기본값</button>
+    <button type="button" id="mix-done">확인</button>
+  </div>
+</dialog>
+<main id="main"{% unless page.url == '/' %} class="wrap inner"{% endunless %}>{{ content }}</main>
+<footer class="wrap site-foot">
+  <span>© {{ site.time | date: "%Y" }} {{ site.data.profile.name }} · {{ site.title }}</span>
+  <a href="https://github.com/{{ site.author.github }}/{{ site.author.github }}.github.io">GitHub</a>
+  <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+  <a href="#" aria-label="맨 위로">↑ TOP</a>
 </footer>
-
 </body>
 </html>

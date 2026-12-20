@@ -1,48 +1,11 @@
-{% assign p = site.data.profile %}
-<aside class="sidebar">
-  <section class="paper-panel profile-card">
-    <span class="tape" aria-hidden="true"></span>
-    <div class="panel-kicker">LAB NOTE 01</div>
-    <img src="{{ '/assets/img/monkey-patch/pout-monkey.png' | relative_url }}" alt="입을 내민 원숭이" class="profile-avatar">
-    <div class="profile-name">{{ p.name }}{% if p.real_name %} <span>{{ p.real_name }}</span>{% endif %}</div>
-    <div class="profile-role">{{ p.role }}</div>
-    <p class="profile-tagline">오늘도 하나 뜯어봄.</p>
-    {% if p.affiliations.size > 0 %}<div class="profile-affil">{% for a in p.affiliations %}<span>{{ a }}</span>{% endfor %}</div>{% endif %}
-    <div class="profile-links">
-      <a href="{{ '/about/' | relative_url }}" class="text-link">about →</a>
-      {% for l in p.links %}<a href="{{ l.url }}" class="text-link"{% if l.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ l.name }}</a>{% endfor %}
-    </div>
-  </section>
-
-  <section class="paper-panel">
-    <div class="panel-kicker">SEARCH</div>
-    <form class="search-box" action="{{ '/posts/' | relative_url }}" method="get" role="search">
-      <input type="search" name="q" class="search-input" placeholder="글 검색..." aria-label="글 검색">
-      <button type="submit" class="search-go" aria-label="검색">검색</button>
-    </form>
-  </section>
-
-  <section class="paper-panel">
-    <div class="panel-kicker">8 CATEGORIES</div>
-    <div class="side-list">
-      {% for c in site.data.categories %}
-        <a href="{{ '/category/' | append: c.slug | append: '/' | relative_url }}" class="side-item" data-color="{{ c.color }}">
-          <span class="si-icon">{{ c.icon }}</span><span class="si-name">{{ c.name }}</span><span class="si-count">{{ site.posts | where: 'category', c.key | size }}</span>
-        </a>
-      {% endfor %}
-    </div>
-  </section>
-
-  <figure class="mood-card">
-    <img src="{{ '/assets/img/monkey-patch/found-it-monkey.png' | relative_url }}" alt="원인을 알아낸 듯 위를 바라보는 원숭이 짤">
-    <figcaption>원인을 찾았을 때의 표정</figcaption>
-  </figure>
-
-  <section class="paper-panel panel--archive">
-    <div class="panel-kicker">ARCHIVE</div>
-    <div class="side-list">
-      {% assign years = site.posts | group_by_exp: 'post', "post.date | date: '%Y'" %}
-      {% for y in years %}<a href="{{ '/posts/' | relative_url }}" class="side-item"><span class="si-icon">↳</span><span class="si-name">{{ y.name }}</span><span class="si-count">{{ y.items | size }}</span></a>{% endfor %}
-    </div>
-  </section>
+<aside class="categories" aria-labelledby="topics" id="categories">
+  <h2 id="topics">{% include icon.html id="folder" %} 카테고리</h2>
+  {% assign more = site.data.categories | slice: 8, 100 | map: "key" %}
+  {% for c in site.data.categories %}
+    {% if forloop.index == 9 %}<details{% if more contains page.cat_key %} open{% endif %}><summary>더 보기</summary>{% endif %}
+    <a href="{{ '/category/' | append: c.slug | append: '/' | relative_url }}"{% if c.key == page.cat_key %} aria-current="page"{% endif %}>
+      {% include icon.html id=c.slug %} {{ c.name }} <span>{{ site.posts | where: 'category', c.key | size }}</span>
+    </a>
+  {% endfor %}
+  {% if site.data.categories.size > 8 %}</details>{% endif %}
 </aside>
